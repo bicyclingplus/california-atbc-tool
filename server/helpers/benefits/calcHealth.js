@@ -24,7 +24,7 @@ const _calcMMET = (travel, estimate, speed, mmet) => {
 
 const calcHealth = (travel, population) => {
 
-  const modes = ['bike', 'pedestrian', 'total'];
+  const modes = ['bike', 'pedestrian'];
   const result = {};
 
   result.mmet = {};
@@ -36,11 +36,19 @@ const calcHealth = (travel, population) => {
   for(const estimate of ESTIMATES) {
     const bike = _calcMMET(travel.bike, estimate, BIKE_SPEED, BIKE_MMET);
     const walk = _calcMMET(travel.pedestrian, estimate, WALK_SPEED, WALK_MMET);
-    const total = bike + walk;
 
     result.mmet.bike[estimate] = bike;
     result.mmet.pedestrian[estimate] = walk;
-    result.mmet.total[estimate] = total;
+  }
+
+  result.total = {};
+
+  for(const estimate of ESTIMATES) {
+    const bike = result.mmet.bike[estimate];
+    const walk = result.mmet.pedestrian[estimate];
+    const total = bike + walk;
+
+    result.total[estimate] = total;
   }
 
   result.capita = {};

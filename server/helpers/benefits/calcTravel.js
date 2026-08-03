@@ -196,19 +196,6 @@ const _calc = (
     project_length,
     num_intersections);
 
-  // combine the projected bike and ped travel
-  // for the total projected travel in the project
-  // this is not displayed, but it's used in the
-  // safety benefits calculations
-  travel.totalProjected = {};
-
-  for(let k of ESTIMATES) {
-    travel.totalProjected[k] = (
-      travel.bike.projected[k] +
-      travel.pedestrian.projected[k]
-    );
-  }
-
   return travel;
 };
 
@@ -226,21 +213,14 @@ const calcTravelMiles = (
   result.miles = _calc(selectedInfrastructure, travel.miles,
             project_length, num_intersections);
 
-  // result.capita = _calc(selectedInfrastructure, travel.capita,
-  //           project_length, num_intersections);
-
-  result.jobs = _calc(selectedInfrastructure, travel.jobs,
-            project_length, num_intersections);
-
-
-  result.percent_increase = {};
+  result.percent = {};
 
   for(const mode of ['bike', 'pedestrian']) {
 
-    result.percent_increase[mode] = {};
+    result.percent[mode] = {};
 
     for(const estimate of ESTIMATES) {
-      result.percent_increase[mode][estimate] = (
+      result.percent[mode][estimate] = (
         (
           (
             result.miles[mode].projected[estimate]

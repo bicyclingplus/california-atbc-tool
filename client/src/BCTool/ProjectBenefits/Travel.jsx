@@ -58,7 +58,7 @@ const Travel = (props) => {
             <div className="travel-title">Biking Miles Traveled</div>
             <div className="travel-sub">Estimated Average Daily Bike Miles Traveled (BMT)</div>
           </div>
-          <div className="pct-badge">↑ {readableNumber(benefits.percent_increase.bike.mean)}% Daily BMT</div>
+          <div className="pct-badge">↑ {readableNumber(benefits.percent.bike.mean)}% Daily BMT</div>
         </div>
 
         <div className="exist-row">
@@ -170,7 +170,7 @@ const Travel = (props) => {
             <div className="travel-title">Walking Miles Traveled</div>
             <div className="travel-sub">Estimated Average Daily Walk Miles Traveled (WMT)</div>
           </div>
-          <div className="pct-badge walk">↑ {readableNumber(benefits.percent_increase.pedestrian.mean)}% Daily WMT</div>
+          <div className="pct-badge walk">↑ {readableNumber(benefits.percent.pedestrian.mean)}% Daily WMT</div>
         </div>
 
         <div className="exist-row">
