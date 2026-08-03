@@ -23,7 +23,6 @@ const SafetyQuantitative = (props) => {
 
       { subtype !== "pedestrian-only" ?
       <div className="crash-block">
-        <div className="crash-title">Crash Rate: TODO</div>
         <div className="crash-block-wrap">
           <div className="crash-icon-side">
             <svg viewBox="0 0 24 24" fill="#f59f3a">
@@ -38,7 +37,7 @@ const SafetyQuantitative = (props) => {
               <thead>
                 <tr>
                   <th></th>
-                  <th>Annual benefit</th>
+                  <th>Annual reduction in relative risk<span className="sub">(incidents/person)</span></th>
                   <th>Annual benefit per person</th>
                 </tr>
               </thead>
@@ -67,7 +66,6 @@ const SafetyQuantitative = (props) => {
 
       { subtype !== "bike-only" ?
       <div className="crash-block">
-        <div className="crash-title">Crash Rate: TODO</div>
         <div className="crash-block-wrap">
           <div className="crash-icon-side">
             <svg viewBox="0 0 24 24" fill="#f59f3a">
@@ -80,7 +78,7 @@ const SafetyQuantitative = (props) => {
               <thead>
                 <tr>
                   <th></th>
-                  <th>Annual benefit</th>
+                  <th>Annual reduction in relative risk<span className="sub">(incidents/person)</span></th>
                   <th>Annual benefit per person</th>
                 </tr>
               </thead>

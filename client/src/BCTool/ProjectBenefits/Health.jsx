@@ -29,11 +29,11 @@ const HealthBenefits = (props) => {
     <div className="mmet-row">
       <div className="mmet-card">
         <div className="lbl">Annual MMET increase</div>
-        <div className="val">{readableNumber(benefits.total.mean)}</div>
+        <div className="val">{readableNumber(benefits.mmet.total.mean)}</div>
       </div>
       <div className="mmet-card">
         <div className="lbl">Annual MMET increase per person</div>
-        <div className="val">{readableNumber(benefits.total.mean, 1)}</div>
+        <div className="val">{readableNumber(benefits.capita.total.mean, 1)}</div>
       </div>
       <table className="mmet-tbl">
         <thead>

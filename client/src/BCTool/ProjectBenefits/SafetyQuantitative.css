@@ -42,6 +42,12 @@
 .crash-tbl td.bold {
   font-weight: 700;
 }
+.crash-tbl thead th .sub {
+  font-weight: 400;
+  font-size: 11px;
+  color: #6b7c8c;
+  display: block;
+}
 .crash-block-wrap {
   display: flex;
   align-items: flex-start;
