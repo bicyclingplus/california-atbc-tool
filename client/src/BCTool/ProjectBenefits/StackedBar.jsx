@@ -31,9 +31,15 @@ const StackedBar = (props) => {
   } = props;
 
   return (
-    <div style={{}}>
+    <div style={{
+      position: "relative",
+      height: "350px",
+      width: "100%",
+    }}>
       <Bar
         options={{
+          responsive: true,
+          maintainAspectRatio: false,
           scales: {
             x: {
               stacked: true,
@@ -62,8 +68,11 @@ const StackedBar = (props) => {
               }
             },
             datalabels: {
-              formatter: (value, context) => readableNumber(value),
-              display: function(context) {
+              font: {
+                weight: 'bold',
+              },
+              formatter: value => readableNumber(value),
+              display: context => {
                 const value = context.dataset.data[context.dataIndex];
 
                 // the other datasets besides existing will be 0 for the
@@ -79,8 +88,19 @@ const StackedBar = (props) => {
                 const height = (context.chart.height / range) * value;
 
                 return height > 20;
-              }
-            }
+              },
+              color: context => {
+                // light bkgd -> dark text #1d2939
+                // dark bkgd -> light text #ffffff
+                if(context.datasetIndex === 0) return "#1d2939";
+                return "#ffffff";
+              },
+            },
+            tooltip: {
+              callbacks: {
+                label: context => `${context.dataset.label}: ${readableNumber(context.parsed.y)}`,
+              },
+            },
           },
         }}
         data={{
