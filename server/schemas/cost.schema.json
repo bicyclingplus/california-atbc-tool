@@ -1,0 +1,5 @@
+{
+	"$id": "schemas/cost.schema.json",
+	"title": "Cost",
+	"type": "number"
+}

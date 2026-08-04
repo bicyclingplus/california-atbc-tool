@@ -54,6 +54,9 @@
 		},
 		"safety": {
 			"$ref": "safetyinputs.schema.json"
+		},
+		"cost": {
+			"$ref": "cost.schema.json"
 		}
 	},
 	"required": [
@@ -69,6 +72,7 @@
 		"selectedIntersectionIds",
 		"userWays",
 		"userIntersections",
-		"safety"
+		"safety",
+		"cost"
 	]
 }

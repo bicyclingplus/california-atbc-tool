@@ -17,6 +17,7 @@ const calcAll = async (
   selectedInfrastructure,
   selectedNonInfrastructure,
   safety,
+  cost,
 ) => {
 
   const reach = await calcReach(
@@ -69,6 +70,7 @@ const calcAll = async (
     userIntersections,
     reach,
     benefits,
+    cost,
   );
 
   return {

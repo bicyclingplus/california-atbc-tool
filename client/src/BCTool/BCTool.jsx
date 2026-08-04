@@ -336,6 +336,7 @@ class BCTool extends React.Component {
       subtype,
       transit,
       safety,
+      cost,
 
       //reach
       selectedWays,
@@ -364,6 +365,7 @@ class BCTool extends React.Component {
         timeframe,
         transit,
         safety,
+        cost,
 
         //reach
         selectedWayIds: selectedWays.map(el => el.properties.edge_uid),

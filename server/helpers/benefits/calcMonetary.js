@@ -19,6 +19,7 @@ const calcMonetary = async (
   userIntersections,
   reach,
   benefits,
+  cost,
 ) => {
 
   const monetary = {};
@@ -51,6 +52,15 @@ const calcMonetary = async (
     bike_pop_factors,
     walk_pop_factors,
   );
+
+  monetary.total = (
+    monetary.health.total.mean +
+    monetary.safety.mean +
+    monetary.emissions.ghg.mean +
+    monetary.emissions.air_quality.mean
+  );
+
+  monetary.ratio = monetary.total / cost;
 
   // console.log(util.inspect(monetary, { showHidden: true, depth: null, colors: true }));
 

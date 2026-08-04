@@ -36,6 +36,7 @@ const schemas = [
 	require('./transit.schema.json'),
 	require('./type.schema.json'),
 	require('./year.schema.json'),
+	require('./cost.schema.json'),
 
 	// benefits
 	require('./benefits.schema.json'),

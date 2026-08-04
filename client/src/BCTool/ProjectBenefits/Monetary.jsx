@@ -10,15 +10,6 @@ const Monetary = (props) => {
     cost,
   } = props;
 
-  const total = (
-    benefits.health.total.mean +
-    benefits.safety.mean +
-    benefits.emissions.ghg.mean +
-    benefits.emissions.air_quality.mean
-  );
-
-  const ratio = total / cost;
-
   return(
     <>
     <div className="section-bar">Section 1: <strong>Project-Level Monetary Benefits</strong></div>
@@ -29,7 +20,7 @@ const Monetary = (props) => {
         <div className="ratio-card">
           <div className="lbl">Benefit-cost ratio</div>
           <div className="val">
-            <span>{readableNumber(ratio)} : 1</span>
+            <span>{readableNumber(benefits.ratio)} : 1</span>
             <span className="gauge">
               <svg viewBox="0 0 56 32">
                 <path
@@ -48,7 +39,7 @@ const Monetary = (props) => {
         </div>
         <div className="ratio-card light">
           <div className="lbl">Total quantified benefit ({timeframe} yr)</div>
-          <div className="val">{moneyFmt(total, 0)}</div>
+          <div className="val">{moneyFmt(benefits.total, 0)}</div>
         </div>
       </div>
 
