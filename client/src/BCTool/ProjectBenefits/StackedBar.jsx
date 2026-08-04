@@ -99,7 +99,7 @@ const StackedBar = (props) => {
             tooltip: {
               boxPadding: 5,
               callbacks: {
-                label: context => `${context.dataset.label}: ${readableNumber(context.parsed.y)}`,
+                label: context => `${context.dataset.label}: ${readableNumber(context.parsed.y, 0)}`,
               },
               usePointStyle: true,
             },
