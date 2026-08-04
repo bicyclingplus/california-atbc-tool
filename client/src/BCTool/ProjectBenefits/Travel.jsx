@@ -1,6 +1,7 @@
 import React, {useRef, useEffect} from 'react';
-import Tooltip from 'bootstrap/js/dist/tooltip';
+import BootstrapTooltip from 'bootstrap/js/dist/tooltip';
 
+import StackedBar from './StackedBar';
 import { readableNumber } from '../helpers/formatting';
 
 import 'bootstrap-icons/font/bootstrap-icons.css';
@@ -18,7 +19,7 @@ const Travel = (props) => {
   useEffect(() => {
     let tooltip = null;
     if(!tooltipRef.current) return;
-    tooltip = new Tooltip(tooltipRef.current);
+    tooltip = new BootstrapTooltip(tooltipRef.current);
 
     return () => {
       if(!tooltip) return;
@@ -109,50 +110,16 @@ const Travel = (props) => {
         </table>
       </div>
 
-      <div>
-        <div className="chart-legend">
-          <span className="legend-item"><span className="legend-dot" style={{background: "#cfd6df"}}></span>Existing</span>
-          <span className="legend-item"><span className="legend-dot" style={{background: "#1b4d2b"}}></span>Car Shift</span>
-          <span className="legend-item"><span className="legend-dot" style={{background: "#2d7a47"}}></span>Route Shift</span>
-          <span className="legend-item"><span className="legend-dot" style={{background: "#52a86d"}}></span>Induced Travel</span>
-          <span className="legend-item"><span className="legend-dot" style={{background: "#52a86d"}}></span>Shift from Other Modes</span>
-        </div>
-        <div className="chart-area">
-          <div className="chart-yaxis">
-            <span>0</span>
-            <span>200</span>
-            <span>400</span>
-            <span>600</span>
-            <span>800</span>
-          </div>
-          <div className="chart-body">
-            <div className="bar-wrap">
-              <div className="stack-seg top" style={{height: "36.6%", background: "#cfd6df"}}>
-                {readableNumber(benefits.miles.bike.existing.mean)}
-              </div>
-              <div className="bar-label">Existing</div>
-            </div>
-            <div className="bar-wrap">
-              <div className="stack-seg top white-text" style={{height: "5.7%", background: "#85d49f"}}>
-                {readableNumber(benefits.miles.bike.otherShift.mean)}
-              </div>
-              <div className="stack-seg white-text" style={{height: "5.7%", background: "#52a86d"}}>
-                {readableNumber(benefits.miles.bike.inducedTravel.mean)}
-              </div>
-              <div className="stack-seg white-text" style={{height: "28.7%", background: "#2d7a47"}}>
-                {readableNumber(benefits.miles.bike.routeShift.mean)}
-              </div>
-              <div className="stack-seg white-text" style={{height: "8.7%", background: "#1b4d2b"}}>
-                {readableNumber(benefits.miles.bike.carShift.mean)}
-              </div>
-              <div className="stack-seg" style={{height: "36.6%", background: "#cfd6df"}}>
-                {readableNumber(benefits.miles.bike.existing.mean)}
-              </div>
-              <div className="bar-label">Existing + Increase</div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <StackedBar
+        data={benefits.miles.bike}
+        colors={{
+          "existing": "#cfd6df",
+          "carShift": "#1b4d2b",
+          "routeShift": "#2d7a47",
+          "inducedTravel": "#52a86d",
+          "otherShift": "#85d49f",
+        }}
+      />
     </div>
     : null }
 
@@ -217,38 +184,16 @@ const Travel = (props) => {
         </table>
       </div>
 
-      <div>
-        <div className="chart-legend">
-          <span className="legend-item"><span className="legend-dot" style={{background: "#cfd6df"}}></span>Existing</span>
-          <span className="legend-item"><span className="legend-dot" style={{background: "#3b1762"}}></span>Car Shift</span>
-          <span className="legend-item"><span className="legend-dot" style={{background: "#6a319a"}}></span>Route Shift</span>
-          <span className="legend-item"><span className="legend-dot" style={{background: "#a460d4"}}></span>Induced Travel</span>
-          <span className="legend-item"><span className="legend-dot" style={{background: "#d196f3"}}></span>Shift from Other Modes</span>
-        </div>
-        <div className="chart-area">
-          <div className="chart-yaxis">
-            <span>0</span>
-            <span>1000</span>
-            <span>2000</span>
-            <span>3000</span>
-            <span>4000</span>
-          </div>
-          <div className="chart-body">
-            <div className="bar-wrap">
-              <div className="stack-seg top" style={{height: "91.7%", background: "#cfd6df"}}>{readableNumber(benefits.miles.pedestrian.existing.mean)}</div>
-              <div className="bar-label">Existing</div>
-            </div>
-            <div className="bar-wrap">
-              <div className="stack-seg top" style={{height: "3.2%", background: "#d196f3"}}></div>
-              <div className="stack-seg" style={{height: "0.7%", background: "#a460d4"}}></div>
-              <div className="stack-seg" style={{height: "0.5%", background: "#6a319a"}}></div>
-              <div className="stack-seg" style={{height: "2.2%", background: "#3b1762"}}></div>
-              <div className="stack-seg" style={{height: "91.7%", background: "#cfd6df"}}>{readableNumber(benefits.miles.pedestrian.existing.mean)}</div>
-              <div className="bar-label">Existing + Increase</div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <StackedBar
+        data={benefits.miles.pedestrian}
+        colors={{
+          "existing": "#cfd6df",
+          "carShift": "#3b1762",
+          "routeShift": "#6a319a",
+          "inducedTravel": "#a460d4",
+          "otherShift": "#d196f3",
+        }}
+      />
     </div>
     : null }
 
