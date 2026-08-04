@@ -229,6 +229,7 @@ class BCTool extends React.Component {
     if(((this.state.type === 'infrastructure' || this.state.type === 'both') &&
         this.state.subtype &&
         this.state.transit &&
+        this.state.cost &&
         hasMapSelections) ||
         this.state.type === 'non-infrastructure') {
       canSelectElements = true;
@@ -414,7 +415,7 @@ class BCTool extends React.Component {
   updateCost = (e) => {
     this.setState({
       cost: parseFloat(e.target.value),
-    });
+    }, this.updateStatuses);
   };
 
   updateType = (e) => {

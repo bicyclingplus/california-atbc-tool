@@ -70,7 +70,7 @@ class ProjectForm extends React.Component {
             </div>
           </div>
           <div className="row mb-2">
-            <label htmlFor="project-cost" className="col-sm-4 col-form-label text-end">Project Cost</label>
+            <label htmlFor="project-cost" className="col-sm-4 col-form-label text-end">Project Cost *</label>
             <div className="col-sm-8">
               <div className="input-group">
                 <span className="input-group-text">$</span>
