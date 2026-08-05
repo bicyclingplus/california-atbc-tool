@@ -102,7 +102,7 @@ const calcEmissions = (county, year, vmt, population) => {
     results.capita[item] = {};
     for(const estimate of ESTIMATES) {
       const reduction = results.reductions[item][estimate];
-      const pop = population.total[estimate];
+      const pop = population.increase.total[estimate];
       const capita = reduction / pop;
       results.capita[item][estimate] = capita;
     }

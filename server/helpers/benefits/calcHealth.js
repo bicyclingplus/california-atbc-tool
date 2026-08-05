@@ -49,7 +49,7 @@ const calcHealth = (travel, population) => {
 
     for(const estimate of ESTIMATES) {
       const mmet = result.mmet[mode][estimate];
-      const pop = population[mode][estimate];
+      const pop = population.increase[mode][estimate];
       const capita = mmet / pop;
 
       result.capita[mode][estimate] = capita;

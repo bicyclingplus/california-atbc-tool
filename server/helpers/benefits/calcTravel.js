@@ -260,7 +260,7 @@ const calcTravelCapita = (travel, population) => {
       for(const estimate of ESTIMATES) {
 
         const miles = travel[mode][column][estimate];
-        const pop = population[mode][estimate];
+        const pop = population.increase[mode][estimate];
         const capita = miles / pop;
 
         result[mode][column][estimate] = capita;

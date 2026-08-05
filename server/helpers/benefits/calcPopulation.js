@@ -6,22 +6,36 @@ import {
 
 const calcPopulation = (travel_benefits) => {
 
-  const population = {
-    bike: {},
-    pedestrian: {},
-    total: {},
+  const result = {};
+  const pop_types = ['existing', 'increase', 'projected'];
+  const pop_type_to_prop = {
+    existing: 'existing',
+    increase: 'total',
+    projected: 'projected',
   };
 
-  for(const estimate of ESTIMATES) {
-    const bike_pop = travel_benefits.bike.total[estimate] / AVG_BIKE_DIST;
-    const walk_pop = travel_benefits.pedestrian.total[estimate] / AVG_WALK_DIST;
+  for(const pop_type of pop_types) {
+    result[pop_type] = {
+      bike: {},
+      pedestrian: {},
+      total: {},
+    };
 
-    population.bike[estimate] = bike_pop;
-    population.pedestrian[estimate] = walk_pop;
-    population.total[estimate] = bike_pop + walk_pop;
+    const prop = pop_type_to_prop[pop_type];
+
+    for(const estimate of ESTIMATES) {
+
+      const bike_pop = travel_benefits.bike[prop][estimate] / AVG_BIKE_DIST;
+      const walk_pop = travel_benefits.pedestrian[prop][estimate] / AVG_WALK_DIST;
+      const total_pop = bike_pop + walk_pop;
+
+      result[pop_type].bike[estimate] = bike_pop;
+      result[pop_type].pedestrian[estimate] = walk_pop;
+      result[pop_type].total[estimate] = total_pop;
+    }
   }
 
-  return population;
+  return result;
 };
 
 export default calcPopulation;

@@ -78,6 +78,7 @@ const calc = (
   bike_pop_factors,
   walk_pop_factors,
 ) => {
+
   const monetary = {}
 
   const {

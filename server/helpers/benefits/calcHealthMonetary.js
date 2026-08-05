@@ -154,8 +154,8 @@ const calc = (
     const result = _calc(
       project_time_frame,
       county_life_expectancy,
-      population.bike[estimate],
-      population.pedestrian[estimate],
+      population.increase.bike[estimate],
+      population.increase.pedestrian[estimate],
       health_benefits.bike[estimate],
       health_benefits.pedestrian[estimate],
       bike_pop_factors,

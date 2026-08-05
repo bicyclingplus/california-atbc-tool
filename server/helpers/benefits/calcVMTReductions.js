@@ -38,7 +38,7 @@ const calcVMTReductions = (travel, transit, population) => {
     );
 
     const reduction = combined * 365;
-    const pop = population.total[estimate];
+    const pop = population.increase.total[estimate];
     const capita = reduction / pop;
 
     results.reduction[estimate] = reduction;

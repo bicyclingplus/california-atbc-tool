@@ -2,7 +2,7 @@ import React from 'react';
 
 import { readableNumber } from '../helpers/formatting';
 
-const Increase = (props) => {
+const Population = (props) => {
 
   const {
     benefits,
@@ -15,7 +15,7 @@ const Increase = (props) => {
       <div className="stat-card plain">
         <div className="stat-text">
           <div className="lbl">Total daily increase in users</div>
-          <div className="val">{readableNumber(benefits.total.mean)}</div>
+          <div className="val">{readableNumber(benefits.increase.total.mean)}</div>
         </div>
       </div>
 
@@ -31,7 +31,7 @@ const Increase = (props) => {
         </div>
         <div className="stat-text">
           <div className="lbl">Average daily increase in bicycle users</div>
-          <div className="val">{readableNumber(benefits.bike.mean)}</div>
+          <div className="val">{readableNumber(benefits.increase.bike.mean)}</div>
         </div>
       </div>
       : null }
@@ -46,7 +46,7 @@ const Increase = (props) => {
         </div>
         <div className="stat-text">
           <div className="lbl">Average daily increase in pedestrians</div>
-          <div className="val">{readableNumber(benefits.pedestrian.mean)}</div>
+          <div className="val">{readableNumber(benefits.increase.pedestrian.mean)}</div>
         </div>
       </div>
       : null }
@@ -57,4 +57,4 @@ const Increase = (props) => {
 
 };
 
-export default Increase;
+export default Population;

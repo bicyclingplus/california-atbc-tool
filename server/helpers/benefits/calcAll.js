@@ -61,7 +61,6 @@ const calcAll = async (
     safety,
   );
 
-  // leave off for now, but it is integrated end to end
   benefits.monetary = await calcMonetary(
     year,
     timeframe,

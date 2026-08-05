@@ -1,6 +1,6 @@
 import React, {useRef, useEffect} from 'react';
 
-import Increase from './Increase';
+import Population from './Population';
 import SafetyQuantitative from './SafetyQuantitative';
 import Emissions from './Emissions';
 import Health from './Health';
@@ -21,7 +21,7 @@ const Quantitative = (props) => {
       Section 3: <strong>Project-Level Quantitative Benefits</strong>
     </div>
 
-    <Increase
+    <Population
       benefits={benefits.population}
       subtype={subtype}
     />
