@@ -2,6 +2,7 @@ import calcReach from './calcReach.js';
 import calcDemand from './calcDemand.js';
 import calcBenefits from './calcBenefits.js';
 import calcMonetary from './calcMonetary.js';
+import calcBlocks from './calcBlocks.js';
 
 const calcAll = async (
   selectedWayIds,
@@ -34,6 +35,14 @@ const calcAll = async (
     totalIntersections,
     hasOnlyUserMapSelections,
   } = reach;
+
+  // decorate the user features with the same
+  // properties as network features so they
+  // can be included in benefit calculations
+  await calcBlocks(
+    userWays,
+    userIntersections,
+  );
 
   const existingTravel = await calcDemand(
     selectedWays,

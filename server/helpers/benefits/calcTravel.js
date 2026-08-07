@@ -45,7 +45,7 @@ const _calcTravelMode = (
   travel.existing = {};
 
   for(let k of ESTIMATES) {
-    travel.existing[k] = existingTravel.mean;
+    travel.existing[k] = existingTravel;
   }
 
   // build a list of all increases for the selected
@@ -210,7 +210,7 @@ const calcTravelMiles = (
   c.setPrepends('travel', 'projected', ['travel']);
   c.setPrepends('travel', 'adjustments', ['travel']);
 
-  result.miles = _calc(selectedInfrastructure, travel.miles,
+  result.miles = _calc(selectedInfrastructure, travel,
             project_length, num_intersections);
 
   result.percent = {};
