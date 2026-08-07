@@ -1,17 +1,13 @@
 import { createRequire } from "module";
 import { MongoClient, ObjectId } from 'mongodb';
-
-import avgProp from './avgProp.js';
-import c from '../collector.js';
-
 import util from 'util';
+import * as turf from "@turf/turf";
 
+import c from '../collector.js';
 import {
   BIKE_WEIGHT,
   PED_WEIGHT,
 } from './constants.js';
-
-import * as turf from "@turf/turf";
 
 const FEET_PER_KM = 3280.84;
 const FEET_PER_MI = 5280;

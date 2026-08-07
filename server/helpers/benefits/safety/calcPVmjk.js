@@ -1,0 +1,151 @@
+import { createRequire } from "module";
+
+import {
+  COLUMNS,
+  MODES,
+  LOCATION_TYPES,
+  ESTIMATES,
+  SCALING_FACTORS,
+} from '../constants.js';
+import z from '../../collector.js';
+import calcLength from './calcLength.js';
+import calcShare from '../calcShare.js';
+import getElement from '../getElement.js';
+
+const require = createRequire(import.meta.url);
+const travel_volume = require('../../../data/travel_volume.json');
+const infrastructure = require('../../../data/infrastructure.json');
+
+const calcPVmjk = (
+  EVmj,
+  selectedInfrastructure,
+  project_length,
+  num_intersections,
+) => {
+
+  // init object for projected volume
+  // each value starts as existing volume
+  const PVmjk = {};
+
+  for(const m of MODES) {
+    PVmjk[m] = {};
+
+    for(const j of LOCATION_TYPES) {
+
+      PVmjk[m][j] = {}
+
+      for(const k of ESTIMATES) {
+        PVmjk[m][j][k] = EVmj[m][j];
+      }
+    }
+  }
+
+  const length_to_use = calcLength(
+    selectedInfrastructure,
+    project_length,
+  );
+
+  // for selected elements go through travel volume benefits and apply
+  for(const i in selectedInfrastructure) {
+
+    const element = getElement(i);
+
+    // unknown (probably removed) element
+    if(element === null) {
+        continue;
+    }
+
+    // skip, no benefits for this element
+    if(!(i in travel_volume)) {
+        continue;
+    }
+
+    for(const m of MODES) {
+
+      // skip, no benefits for this mode
+      if(!(m in travel_volume[i])) {
+          continue;
+      }
+
+      const benefit = travel_volume[i][m];
+
+      for(const T in SCALING_FACTORS) {
+
+        const value = selectedInfrastructure[i][T];
+
+        // skip, no value for this improvement type
+        if(value === 0) {
+            continue;
+        }
+
+        const { share } = calcShare(
+          element,
+          value,
+          length_to_use,
+          num_intersections,
+        );
+
+        for(const j of LOCATION_TYPES) {
+          for(const k of ESTIMATES) {
+
+            // this is from the NCmoj equation
+            // Vmj + Vmj * Ei * (Ni / L) * I
+            const adjustment = (
+              EVmj[m][j] *
+              (benefit[k] / 100) *
+              share *
+              SCALING_FACTORS[T]
+            );
+
+            PVmjk[m][j][k] += adjustment;
+
+            // debug
+            const {
+              calc_units,
+              units,
+            } = element;
+
+            z.put('safety', 'vmj_adjustments', [
+              i,
+              calc_units,
+              units,
+
+              T,
+              value,
+
+              'removed',
+              m,
+              j,
+              k,
+
+              EVmj[m][j],
+              (benefit[k] / 100),
+              share,
+              SCALING_FACTORS[T],
+              adjustment,
+            ]);
+          }
+        }
+      }
+    }
+  }
+
+  // debug
+  for(const m of MODES) {
+    for(const j of LOCATION_TYPES) {
+      for(const k of ESTIMATES) {
+        z.put('safety', 'vmj_projected', [
+          'removed',
+          m,
+          j,
+          k,
+          PVmjk[m][j][k],
+        ]);
+      }
+    }
+  }
+
+  return PVmjk;
+}
+
+export default calcPVmjk;

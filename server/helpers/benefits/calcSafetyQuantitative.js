@@ -12,11 +12,14 @@ import z from '../collector.js';
 import calcDiscount from './calcDiscount.js';
 
 // safety helpers
-import calcEVcmj from './safety/calcEVcmj.js';
-import calcPVcmjk from './safety/calcPVcmjk.js';
+import calcECCmoj from './safety/calcECCmoj.js';
+import calcEVmj from './safety/calcEVmj.js';
+import calcPVmjk from './safety/calcPVmjk.js';
 import calcNCmojk from './safety/calcNCmojk.js';
-import { calcECmoj, calcECmoj_debug } from './safety/calcECmoj.js';
-import calcECCcmoj from './safety/calcECCcmoj.js';
+import {
+  calcECmoj,
+  calcECmoj_debug
+} from './safety/calcECmoj.js';
 import columizeSafetyInputs from './safety/columizeSafetyInputs.js';
 
 // per column safety benefits calculation
@@ -44,14 +47,12 @@ const _calc = (
   project_time_frame,
   project_length,
   num_intersections,
-  discount=true
 ) => {
 
   // init objects
   // existing crashes split by m, o, j
   // new crashes split by m, o, j, k
   // change split by m, o, k (rolls up j)
-  // discount split by m, o, k (discounted version of change)
   // start each change at zero as they are running totals
   const ECmoj = {};
   const NCmojk = {};
@@ -175,31 +176,6 @@ const _calc = (
     }
   }
 
-  // calculate discount over project timespan
-  // this is opposite of all the other benefits
-  for(let m of MODES) {
-    for(let o of OUTCOMES) {
-      for(let k of ESTIMATES) {
-        if(discount) {
-          projected[m][o][k] = calcDiscount(change[m][o][k], project_time_frame);
-        }
-        else {
-          projected[m][o][k] = change[m][o][k];
-        }
-      }
-    }
-  }
-
-  if(z.enabled) {
-    for(let m of MODES) {
-      for(let o of OUTCOMES) {
-        for(let k of ESTIMATES) {
-          z.put('safety', 'projected', [m, o, k, projected[m][o][k]]);
-        }
-      }
-    }
-  }
-
   // calc before crash outcomes per 1000 volume by mode and outcome
   // calc after crash outcomes per 1000 volume by mode and outcome
   for(let m of MODES) {
@@ -283,66 +259,50 @@ const calcSafetyQuantitative = (
   project_length,
   num_intersections,
   safety_inputs,
-  project_time_frame) => {
+  project_time_frame,
+  userWays,
+  userIntersections,
+) => {
 
   // need a lookup of model crashes by c/m/o/j
   // column, mode, outcome, and location type
-  const ECCcmoj = calcECCcmoj(ways, intersections);
+  const ECCmoj = calcECCmoj(
+    ways,
+    intersections,
+    userWays,
+    userIntersections,
+  );
 
   // need a lookup for existing volume by c/m/j
   // column, mode, and location type
-  const EVcmj = calcEVcmj(ways, intersections);
+  const EVmj = calcEVmj(
+    ways,
+    intersections,
+    userWays,
+    userIntersections,
+  );
 
-  // need a lookup for projected volume by c/m/j/k
+  // need a lookup for projected volume by m/j/k
   // column, mode, location type, and estimate
-  const PVcmjk = calcPVcmjk(
-    EVcmj,
+  const PVmjk = calcPVmjk(
+    EVmj,
     infrastructure,
     project_length,
-    num_intersections);
-
-  // user input does not have per capita and per jobs values so we
-  // calculate them from project averages
-  const UI = columizeSafetyInputs(safety_inputs, ways, intersections);
+    num_intersections
+  );
 
   // generate output for each set of columns in the safety benefits table
   const benefits = {};
 
-  for(let c of COLUMNS) {
-
-    z.setPrepends('safety', 'ECmoj', [c]);
-    z.setPrepends('safety', 'NCmoj', [c]);
-    z.setPrepends('safety', 'CCmojvf', [c]);
-    z.setPrepends('safety', 'CCmojvfe', [c]);
-    z.setPrepends('safety', 'reductions', [c]);
-    z.setPrepends('safety', 'CRFmoje', [c]);
-    z.setPrepends('safety', 'change', [c]);
-    z.setPrepends('safety', 'projected', [c]);
-    z.setPrepends('safety', 'before', [c]);
-    z.setPrepends('safety', 'after', [c]);
-
-    benefits[c] = _calc(
-      ECCcmoj[c],
-      EVcmj[c],
-      PVcmjk[c],
-      UI[c],
-      infrastructure,
-      project_time_frame,
-      project_length,
-      num_intersections
-    );
-  }
-
   benefits.raw = _calc(
-    ECCcmoj.safety,
-    EVcmj.safety,
-    PVcmjk.safety,
-    UI.safety,
+    ECCmoj,
+    EVmj,
+    PVmjk,
+    safety_inputs,
     infrastructure,
     project_time_frame,
     project_length,
     num_intersections,
-    false
   );
 
   return benefits;

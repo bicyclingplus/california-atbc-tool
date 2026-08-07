@@ -54,6 +54,12 @@ const postBenefits = async (req, res) => {
     cost,
   );
 
+  if(!benefits) {
+    return res.status(500).json({
+      'error': 'failed to calculate benefits',
+    });
+  }
+
   return res.json({
     benefits,
   });

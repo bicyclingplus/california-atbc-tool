@@ -3,7 +3,6 @@ import {
 	OUTCOMES,
 	LOCATION_TYPES,
 } from '../constants.js';
-import avgProp from '../avgProp.js';
 
 const _divideOrNull = (n, d) => {
 	return d !== null && d !== 0 ? n / d : null;
