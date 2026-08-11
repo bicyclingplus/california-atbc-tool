@@ -16,16 +16,7 @@ const _calcECmoj_split = (UI, ECCmoj, m, o, j) => {
   const UIy = UI[m].years[j];
   const CC = ECCmoj[m][o][j];
 
-  return (UImoj + ((5 - UIy) * CC));
-};
-
-// EXISTING CRASHES MODEL ONLY
-// ECCmoj existing crashes from model split by m/o/j
-// m mode index (bicycling/walking)
-// o outcome index (crash/injury/death)
-// j location type index (intersection/roadway)
-const _calcECmoj_model = (ECCmoj, m, o, j) => {
-  return ECCmoj[m][o][j];
+  return (UImoj + ((5 - UIy) * CC)) / 5;
 };
 
 // EXISTING CRASHES USER ONLY
@@ -66,7 +57,7 @@ const calcECmoj = (UI, ECCmoj, m, o, j) => {
   }
   // 0 or null, use model only
   else {
-    return _calcECmoj_model(ECCmoj, m, o, j);
+    return ECCmoj[m][o][j];
   }
 };
 
@@ -97,7 +88,7 @@ const calcECmoj_debug = (UI, ECCmoj, m, o, j) => {
   return {
     user: UIy && UIy > 0 ? _calcECmoj_user(UI, m, o, j) : null,
     split: split,
-    model: _calcECmoj_model(ECCmoj, m, o, j),
+    model: ECCmoj[m][o][j],
     used: used,
   }
 }

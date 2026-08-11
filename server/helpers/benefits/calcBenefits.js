@@ -25,7 +25,10 @@ const calcBenefits = (
 	hasOnlyUserMapSelections,
 	selectedWays,
 	selectedIntersections,
-	safety) => {
+	safety,
+	userWays,
+	userIntersections,
+) => {
 
 	const benefits = {};
 
@@ -63,7 +66,9 @@ const calcBenefits = (
       	project_length,
       	num_intersections,
       	safety,
-      	project_time_frame
+      	userWays,
+				userIntersections,
+				benefits.population,
       );
 	  }
 

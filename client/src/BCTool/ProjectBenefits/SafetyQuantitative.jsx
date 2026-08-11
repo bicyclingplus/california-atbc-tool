@@ -44,17 +44,17 @@ const SafetyQuantitative = (props) => {
               <tbody>
                 <tr>
                   <td>Crashes</td>
-                  <td className="bold">{readableNumber(benefits.raw.change.bicycling.crash.mean)}</td>
+                  <td className="bold">{readableNumber(benefits.diffRate.bicycling.crash.mean)}</td>
                   <td className="bold">TODO</td>
                 </tr>
                 <tr>
                   <td>Injuries</td>
-                  <td>{readableNumber(benefits.raw.change.bicycling.injury.mean)}</td>
+                  <td>{readableNumber(benefits.diffRate.bicycling.injury.mean)}</td>
                   <td>TODO</td>
                 </tr>
                 <tr>
                   <td>Deaths</td>
-                  <td>{readableNumber(benefits.raw.change.bicycling.death.mean)}</td>
+                  <td>{readableNumber(benefits.diffRate.bicycling.death.mean)}</td>
                   <td>TODO</td>
                 </tr>
               </tbody>
@@ -85,17 +85,17 @@ const SafetyQuantitative = (props) => {
               <tbody>
                 <tr>
                   <td>Crashes</td>
-                  <td className="bold">{readableNumber(benefits.raw.change.walking.crash.mean)}</td>
+                  <td className="bold">{readableNumber(benefits.diffRate.walking.crash.mean)}</td>
                   <td className="bold">TODO</td>
                 </tr>
                 <tr>
                   <td>Injuries</td>
-                  <td>{readableNumber(benefits.raw.change.walking.injury.mean)}</td>
+                  <td>{readableNumber(benefits.diffRate.walking.injury.mean)}</td>
                   <td>TODO</td>
                 </tr>
                 <tr>
                   <td>Deaths</td>
-                  <td>{readableNumber(benefits.raw.change.walking.death.mean)}</td>
+                  <td>{readableNumber(benefits.diffRate.walking.death.mean)}</td>
                   <td>TODO</td>
                 </tr>
               </tbody>

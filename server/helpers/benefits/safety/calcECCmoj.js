@@ -6,8 +6,8 @@ import {
   MODES,
   LOCATION_TYPES,
   OUTCOMES,
+  POWER_SAFETY_IN_NUMBERS,
 } from '../constants.js';
-import { calcCC } from './calcCCmojvf.js';
 
 const require = createRequire(import.meta.url);
 const Amojvf = require('../../../data/alpha_lookup.json');
@@ -46,9 +46,7 @@ const _ECC_partial = (
       console.log("ALPHA LOOKUP FAILED")
     }
 
-    const V = exposure;
-
-    ECC[m][o][j] += calcCC(A, L, V);
+    ECC[m][o][j] += Math.exp(A) * L * Math.pow(exposure, POWER_SAFETY_IN_NUMBERS);
   }
 };
 

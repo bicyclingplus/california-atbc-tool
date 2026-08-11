@@ -48,14 +48,14 @@ const calcNCmojk = (
   let CRFmojk = 1;
 
   // selected elements
-  for(let i in selectedInfrastructure) {
+  for(const i in selectedInfrastructure) {
 
     // skip, no safety benefits
     if(!(i in quantitative)) {
       continue;
     }
 
-    for(let benefit of quantitative[i]) {
+    for(const benefit of quantitative[i]) {
 
       // does this benefit apply to this mode?
       // apply combined mode benefits to both walk and bike 50%
@@ -73,13 +73,9 @@ const calcNCmojk = (
         continue;
       }
 
-      let benefit_k = benefit[k];
-
       // apply 50% of combined mode benefits
       // to bike and walk mode
-      if(m === 'combined') {
-        benefit_k *= 0.50;
-      }
+      const benefit_k = m === 'combined' ? benefit[k] * 0.50 : benefit[k];
 
       // example
       // conventional bike lane
@@ -138,7 +134,7 @@ const calcNCmojk = (
   let total = 0;
 
   // selected elements
-  for(let i in selectedInfrastructure) {
+  for(const i in selectedInfrastructure) {
 
     const element = getElement(i);
 
@@ -152,7 +148,7 @@ const calcNCmojk = (
       continue;
     }
 
-    for(let mode in travel_volume[i]) {
+    for(const mode in travel_volume[i]) {
 
       // does this benefit apply to this mode?
       if(m !== mode) {
@@ -168,7 +164,7 @@ const calcNCmojk = (
 
       // each type of improvment scales the effect
       // by a different factor
-      for(let T in SCALING_FACTORS) {
+      for(const T in SCALING_FACTORS) {
 
         // the amount of this type of improvement (length or count)
         const value = selectedInfrastructure[i][T];
@@ -183,6 +179,17 @@ const calcNCmojk = (
         const { share } = calcShare(
           element, value, length_to_use, num_intersections);
 
+        console.log('i', i)
+        console.log('m', m)
+        console.log('T', T)
+        console.log('value', value)
+        console.log('length_to_use', length_to_use)
+        console.log('num_intersections', num_intersections)
+        console.log('benefit', benefit)
+        console.log('share', share)
+        console.log('SCALING_FACTORS[T]', SCALING_FACTORS[T])
+        console.log('~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~')
+
         // accumulate the total change due to infrastructure elements
         total += benefit * share * SCALING_FACTORS[T];
 
@@ -190,7 +197,20 @@ const calcNCmojk = (
     }
   }
 
-  const NCmojk = ECmoj * (1 + Math.pow(total, POWER_SAFETY_IN_NUMBERS)) * CRFmojk;
+  const blah = 1 + Math.pow(total, POWER_SAFETY_IN_NUMBERS);
+
+  const NCmojk = ECmoj * blah * CRFmojk;
+
+  console.log('ECmoj', ECmoj)
+  console.log('m', m)
+  console.log('o', o)
+  console.log('j', j)
+  console.log('k', k)
+  console.log('total', total)
+  console.log('blah', blah)
+  console.log('CRFmojk', CRFmojk)
+  console.log('NCmojk', NCmojk)
+  console.log('======================')
 
   return NCmojk;
 }

@@ -48,7 +48,7 @@ const calcMonetary = async (
   monetary.safety = calcSafetyMonetary(
     timeframe,
     county_life_expectancy,
-    benefits.safetyQuantitative.raw.change,
+    benefits.safetyQuantitative.diff,
     bike_pop_factors,
     walk_pop_factors,
   );

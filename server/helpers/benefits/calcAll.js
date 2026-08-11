@@ -68,6 +68,8 @@ const calcAll = async (
     selectedWays,
     selectedIntersections,
     safety,
+    userWays,
+    userIntersections,
   );
 
   benefits.monetary = await calcMonetary(
