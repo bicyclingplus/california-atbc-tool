@@ -179,16 +179,16 @@ const calcNCmojk = (
         const { share } = calcShare(
           element, value, length_to_use, num_intersections);
 
-        console.log('i', i)
-        console.log('m', m)
-        console.log('T', T)
-        console.log('value', value)
-        console.log('length_to_use', length_to_use)
-        console.log('num_intersections', num_intersections)
-        console.log('benefit', benefit)
-        console.log('share', share)
-        console.log('SCALING_FACTORS[T]', SCALING_FACTORS[T])
-        console.log('~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~')
+        // console.log('i', i)
+        // console.log('m', m)
+        // console.log('T', T)
+        // console.log('value', value)
+        // console.log('length_to_use', length_to_use)
+        // console.log('num_intersections', num_intersections)
+        // console.log('benefit', benefit)
+        // console.log('share', share)
+        // console.log('SCALING_FACTORS[T]', SCALING_FACTORS[T])
+        // console.log('~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~')
 
         // accumulate the total change due to infrastructure elements
         total += benefit * share * SCALING_FACTORS[T];
@@ -201,16 +201,16 @@ const calcNCmojk = (
 
   const NCmojk = ECmoj * blah * CRFmojk;
 
-  console.log('ECmoj', ECmoj)
-  console.log('m', m)
-  console.log('o', o)
-  console.log('j', j)
-  console.log('k', k)
-  console.log('total', total)
-  console.log('blah', blah)
-  console.log('CRFmojk', CRFmojk)
-  console.log('NCmojk', NCmojk)
-  console.log('======================')
+  // console.log('ECmoj', ECmoj)
+  // console.log('m', m)
+  // console.log('o', o)
+  // console.log('j', j)
+  // console.log('k', k)
+  // console.log('total', total)
+  // console.log('blah', blah)
+  // console.log('CRFmojk', CRFmojk)
+  // console.log('NCmojk', NCmojk)
+  // console.log('======================')
 
   return NCmojk;
 }

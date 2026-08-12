@@ -126,7 +126,7 @@ const _calc = (
     }
   }
 
-  console.log(util.inspect(ECmoj, { showHidden: true, depth: null, colors: true }));
+  // console.log(util.inspect(ECmoj, { showHidden: true, depth: null, colors: true }));
   // console.log(util.inspect(NCmojk, { showHidden: true, depth: null, colors: true }));
 
   // we only need to display one number per outcome
