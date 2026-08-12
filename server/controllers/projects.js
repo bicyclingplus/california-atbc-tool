@@ -7,6 +7,7 @@ import * as turf from "@turf/turf";
 
 import schemas from '../schemas/schemas.js';
 
+import calcReach from '../helpers/benefits/calcReach.js';
 import calcAll from '../helpers/benefits/calcAll.js';
 
 const getProject = async (req, res) => {
@@ -21,13 +22,23 @@ const getProject = async (req, res) => {
         '_id': new ObjectId(req.params.projectId),
       });
 
-    if(project) {
-      return res.json(project);
+    if(!project) {
+      return res.status(404).json({
+        'message': 'Project not found',
+      });
     }
 
-    return res.status(404).json({
-      'message': 'Project not found',
-    });
+    const reach = await calcReach(
+      project.scope.segments,
+      project.scope.intersections,
+      project.scope.userSegments,
+      project.scope.userIntersections,
+    );
+
+    project.scope.segments = reach.selectedWays;
+    project.scope.intersections = reach.selectedIntersections;
+
+    return res.json(project);
   }
   catch (e) {
 
@@ -140,8 +151,8 @@ const postProject = async (req, res) => {
       safety,
     },
     scope: {
-      segments: selectedWays,
-      intersections: selectedIntersections,
+      segments: selectedWays.map(el => el.properties.edge_uid),
+      intersections: selectedIntersections.map(el => el.properties.node_id),
       userSegments: userWays,
       userIntersections,
       totalLength,
