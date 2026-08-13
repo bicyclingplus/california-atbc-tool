@@ -1,16 +1,19 @@
 # backup
-docker compose exec -T db sh -c 'mongodump --archive --gzip --username bctool --password phev' > 2026_01_28_bctool.dump
+docker compose exec -T db sh -c 'mongodump --archive --gzip --username bctool --password phev' > 2026_07_29_bctool_new.dump.gz
 
 # backup projects only
 docker compose exec -T db sh -c 'mongodump --archive --db=bctool --collection=projects --authenticationDatabase=admin --username=bctool --password=phev' > /home/matthew/2024_03_26_bctool_projects.dump
 
 # restore
-docker compose exec -T db sh -c 'mongorestore --archive --gzip --username bctool --password phev' < 2026_01_28_mongodb.dump.gz
+docker compose exec -T db sh -c 'mongorestore --archive --gzip --username bctool --password phev' < /home/matthew/2026_07_29_bctool_new.dump.gz
 
 # restore projects only
 docker compose exec -T db sh -c 'mongorestore --archive --db=bctool --collection=projects --authenticationDatabase=admin --username bctool --password phev' < 2026_01_28_bctool_projects.dump
 
 docker compose exec -T db sh -c 'mongorestore --archive --gzip --nsInclude="bctool.projects" --db=bctool --collection=projects --authenticationDatabase=admin --username bctool --password phev' < 2026_01_28_mongodb.dump.gz
+
+# restore projects from the old version of the tool to a different collection
+docker compose exec -T db sh -c 'mongorestore --archive --gzip --nsInclude="bctool.projects" --nsFrom="bctool.projects" --nsTo="bctool.projects_old" --authenticationDatabase=admin --username bctool --password phev' < 2026_07_28_bctool_old.dump.gz
 
 
 # cli
@@ -44,7 +47,7 @@ db.tracts.dropIndex("geometry_2dsphere");
 db.tracts.createIndex({"geometry": "2dsphere"});
 db.tracts.createIndex({'properties.GEOID': 1}, {unique: true});
 
-## CONTEXT BLOCKS FOR USER ADDED INTERSECTIONS/WAYS VOLUME
+## CENSUS BLOCKS FOR USER ADDED INTERSECTIONS/WAYS VOLUME
 
 db.blocks.dropIndex("geometry_2dsphere");
 

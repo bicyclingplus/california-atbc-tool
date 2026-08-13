@@ -1,7 +1,24 @@
 import * as turf from "@turf/turf";
+// import * as polyclip from "polyclip-ts"
+import GeoJSONReader from 'jsts/org/locationtech/jts/io/GeoJSONReader.js'
+import GeoJSONWriter from 'jsts/org/locationtech/jts/io/GeoJSONWriter.js'
+import GeometryFactory from 'jsts/org/locationtech/jts/geom/GeometryFactory.js'
+import UnaryUnionOp from 'jsts/org/locationtech/jts/operation/union/UnaryUnionOp.js'
 import {
   MongoClient
 } from 'mongodb';
+import util from 'util';
+
+const jsts_union = (geojson) => {
+  const reader = new GeoJSONReader();
+  const writer = new GeoJSONWriter();
+  const factory = new GeometryFactory();
+  const geometries = geojson.features.map(el => reader.read(el.geometry));
+  const collection = factory.createGeometryCollection(geometries);
+  const union = UnaryUnionOp.union(collection);
+  const geometry = writer.write(union);
+  return turf.feature(geometry);
+};
 
 const calc = async (
   userSegments,
@@ -15,22 +32,36 @@ const calc = async (
 
   // create combined feature collection
   // with the four types of features
-  const features = {
-    type: "FeatureCollection",
-    features: [
-      ...selectedWays,
-      ...selectedIntersections,
-      ...userSegments,
-      ...userIntersections,
-    ],
-  };
+  // const features = turf.truncate(
+  //   turf.featureCollection([
+  //     ...selectedWays,
+  //     ...selectedIntersections,
+  //     ...userSegments,
+  //     ...userIntersections,
+  //   ]),
+  //   {precision: 6}
+  // );
+
+  const features = turf.featureCollection([
+    ...selectedWays,
+    ...selectedIntersections,
+    ...userSegments,
+    ...userIntersections,
+  ]);
+
+  // polyclip.setPrecision(1e-13);
 
   // figure out which tracts intersect with the bike buffer
   let bike_buffer = turf.buffer(features, 1.00, {units: 'miles'});
 
+  // console.log(JSON.stringify(bike_buffer));
+
   // the buffer will be a a polygon for each feature,
   // merge into a single polygon
-  bike_buffer = turf.union(bike_buffer);
+  bike_buffer = jsts_union(bike_buffer);
+
+  // console.log(JSON.stringify(bike_buffer));
+  // process.exit();
 
   // query on the simpler geometry of the bounding box
   const bike_bbox = turf.bbox(bike_buffer);
@@ -54,7 +85,15 @@ const calc = async (
   const bike_tracts = [];
 
   for(const tract of all_tracts) {
-    if(turf.intersect(turf.featureCollection([tract, bike_buffer])) !== null) {
+
+    // const collection = turf.truncate(
+    //   turf.featureCollection([tract, bike_buffer]),
+    //   {precision: 6}
+    // );
+
+    const collection = turf.featureCollection([tract, bike_buffer]);
+
+    if(turf.intersect(collection) !== null) {
       bike_tracts.push(tract);
     }
   }
@@ -62,12 +101,20 @@ const calc = async (
   // since the walk buffer is smaller, just calculate which
   // bike tracts also intersect the walk buffer
   let walk_buffer = turf.buffer(features, 0.25, {units: 'miles'});
-  walk_buffer = turf.union(walk_buffer);
+  walk_buffer = jsts_union(walk_buffer);
 
   const walk_tracts = [];
 
   for(const tract of bike_tracts) {
-    if(turf.intersect(turf.featureCollection([tract, walk_buffer])) !== null) {
+
+    // const collection = turf.truncate(
+    //   turf.featureCollection([tract, walk_buffer]),
+    //   {precision: 6}
+    // );
+
+    const collection = turf.featureCollection([tract, walk_buffer]);
+
+    if(turf.intersect(collection) !== null) {
       walk_tracts.push(tract);
     }
   }
