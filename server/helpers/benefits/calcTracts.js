@@ -54,6 +54,9 @@ const calc = async (
   // figure out which tracts intersect with the bike buffer
   let bike_buffer = turf.buffer(features, 1.00, {units: 'miles'});
 
+  // console.log(util.inspect(features, { showHidden: true, depth: null, colors: true }));
+  // process.exit();
+
   // console.log(JSON.stringify(bike_buffer));
 
   // the buffer will be a a polygon for each feature,

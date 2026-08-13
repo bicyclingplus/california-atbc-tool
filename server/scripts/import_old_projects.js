@@ -61,7 +61,7 @@ const projects = {};
 for(const record of records) {
   const project_id = record[0];
   const feature_type = record[2];
-  const new_ids = record[4].split(';');
+  const new_ids = record[4].split(';').filter(el => el !== "");
 
   if(!(project_id in projects)) {
     projects[project_id] = {
@@ -76,6 +76,16 @@ for(const record of records) {
   else if(feature_type === "node") {
     projects[project_id].intersections.push(...new_ids);
   }
+}
+
+for(const project_id in projects) {
+  const {
+    segments,
+    intersections,
+  } = projects[project_id];
+
+  projects[project_id].segments = [...new Set(segments)];
+  projects[project_id].intersections = [...new Set(intersections)];
 }
 
 let client;
@@ -94,6 +104,7 @@ try {
       '_id': new ObjectId(project_id),
     });
 
+
     if(existing_project) {
       continue;
     }
@@ -105,6 +116,15 @@ try {
     if(old_project === null) {
       console.log(`Couldn't find project with id: ${projectId}`);
       process.exit();
+    }
+
+    if(!projects[project_id].segments.length &&
+        !projects[project_id].intersections.length &&
+        !old_project.scope.userSegments.length &&
+        !old_project.scope.userIntersections.length
+    ) {
+      console.log('no project scope!');
+      continue;
     }
 
     const {
@@ -184,10 +204,10 @@ try {
       benefits,
     };
 
-    const result = await db.collection('projects').insertOne(new_project);
-
     // console.log(util.inspect(new_project, { showHidden: true, depth: null, colors: true }));
     // process.exit();
+
+    const result = await db.collection('projects').insertOne(new_project);
 
   }
 }
