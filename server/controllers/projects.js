@@ -108,6 +108,7 @@ const postProject = async (req, res) => {
     selectedInfrastructure,
     selectedNonInfrastructure,
     safety,
+    cost,
   );
 
   const {

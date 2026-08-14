@@ -10,6 +10,7 @@
     "helmet": "^8.0.0",
     "mongodb": "^6.10.0",
     "morgan": "^1.10.0",
+    "pdfkit": "^0.19.1",
     "tqdm": "^2.0.3"
   },
   "devDependencies": {
