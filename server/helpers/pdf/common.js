@@ -1,4 +1,7 @@
 const moneyFmt = (val, places=0) => {
+
+  if(isNaN(val)) return 'ERR';
+
   return val.toLocaleString('en-US', {
     style: "currency",
     minimumFractionDigits: places,
@@ -8,6 +11,9 @@ const moneyFmt = (val, places=0) => {
 };
 
 const numFmt = (val, places=0) => {
+
+  if(isNaN(val)) return 'ERR';
+
   return val.toLocaleString('en-US', {
     style: "decimal",
     minimumFractionDigits: places,

@@ -1,5 +1,7 @@
 import { createRequire } from "module";
 
+import { ESTIMATES } from './constants.js';
+
 import calcEmissionsMonetary from './calcEmissionsMonetary.js';
 import calcHealthMonetary from './calcHealthMonetary.js';
 import calcSafetyMonetary from './calcSafetyMonetary.js';
@@ -53,14 +55,20 @@ const calcMonetary = async (
     walk_pop_factors,
   );
 
-  monetary.total = (
-    monetary.health.total.mean +
-    monetary.safety.mean +
-    monetary.emissions.ghg.mean +
-    monetary.emissions.air_quality.mean
-  );
+  monetary.total = {};
+  monetary.ratio = {};
 
-  monetary.ratio = monetary.total / cost;
+  for(const estimate of ESTIMATES) {
+    const total = (
+      monetary.health.total[estimate] +
+      monetary.safety[estimate] +
+      monetary.emissions.ghg[estimate] +
+      monetary.emissions.air_quality[estimate]
+    );
+
+    monetary.total[estimate] = total;
+    monetary.ratio[estimate] = total / cost;
+  }
 
   // console.log(util.inspect(monetary, { showHidden: true, depth: null, colors: true }));
 

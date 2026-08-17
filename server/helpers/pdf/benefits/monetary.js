@@ -29,12 +29,12 @@ const monetaryTable = (doc, project) => {
       moneyFmt(monetary.emissions.ghg.mean, 2),
     ],
     [
-      "Air Toxins reduction",
+      "Air Toxics reduction",
       moneyFmt(monetary.emissions.air_quality.mean, 2),
     ],
     [
       "Total",
-      moneyFmt(project.benefits.monetary.total, 2),
+      moneyFmt(project.benefits.monetary.total.mean, 2),
     ],
   ];
 
@@ -43,7 +43,7 @@ const monetaryTable = (doc, project) => {
 
 const monetary = (doc, project) => {
 
-  const ratio_text = numFmt(project.benefits.monetary.ratio, 3);
+  const ratio_text = numFmt(project.benefits.monetary.ratio.mean, 3);
 
   addHeading2(doc, "Section 1: Project-Level Monetary Benefits");
   doc.text(`Benefit-cost ratio: ${ratio_text} : 1`);
