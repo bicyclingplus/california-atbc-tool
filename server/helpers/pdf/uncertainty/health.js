@@ -68,10 +68,10 @@ const capitaTable = (doc, project) => {
 const health = (doc, project) => {
   addHeading2(doc, 'Physical Activity Benefit Uncertainty');
 
-  addHeading3(doc, 'Annual MMET Increase');
+  addHeading3(doc, 'Annual Increase (MMETs)');
   mmetTable(doc, project);
 
-  addHeading3(doc, 'Annual MMET Increase per Person');
+  addHeading3(doc, 'Annual Increase per Person (MMETs)');
   capitaTable(doc, project);
 };
 

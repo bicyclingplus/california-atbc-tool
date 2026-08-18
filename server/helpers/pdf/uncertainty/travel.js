@@ -63,7 +63,7 @@ const increasesMap = {
   "total": "Total",
 }
 
-const travelTable = (doc, project, modeProp) => {
+const travelTable = (doc, project, modeProp, prop, places) => {
   const headers = [
     "Source",
     "Lower",
@@ -78,9 +78,9 @@ const travelTable = (doc, project, modeProp) => {
   for(const increase of increases) {
     data.push([
       increasesMap[increase],
-      numFmt(travel.miles[modeProp][increase].lower),
-      numFmt(travel.miles[modeProp][increase].mean),
-      numFmt(travel.miles[modeProp][increase].upper),
+      numFmt(travel[prop][modeProp][increase].lower, places),
+      numFmt(travel[prop][modeProp][increase].mean, places),
+      numFmt(travel[prop][modeProp][increase].upper, places),
     ])
   }
 
@@ -91,23 +91,29 @@ const travel = (doc, project) => {
 
   addHeading2(doc, 'Travel Benefit Uncertainty');
 
-  addHeading3(doc, 'Biking Projected Miles Traveled');
+  addHeading3(doc, 'Biking Projected Miles Traveled (miles)');
   projectedTable(doc, project, 'bike');
 
   addHeading3(doc, 'Biking Percent Increase in Miles Traveled');
   percentTable(doc, project, 'bike');
 
-  addHeading3(doc, 'Biking Increases in Miles Traveled');
-  travelTable(doc, project, 'bike');
+  addHeading3(doc, 'Biking Increases in Miles Traveled (miles)');
+  travelTable(doc, project, 'bike', 'miles', 0);
 
-  addHeading3(doc, 'Walking Projected Miles Traveled');
+  addHeading3(doc, 'Biking Increases in Miles Traveled per Person (miles)');
+  travelTable(doc, project, 'bike', 'capita', 3);
+
+  addHeading3(doc, 'Walking Projected Miles Traveled (miles)');
   projectedTable(doc, project, 'pedestrian');
 
   addHeading3(doc, 'Walking Percent Increase in Miles Traveled');
   percentTable(doc, project, 'pedestrian');
 
-  addHeading3(doc, 'Walking Increases in Miles Traveled');
-  travelTable(doc, project, 'pedestrian');
+  addHeading3(doc, 'Walking Increases in Miles Traveled (miles)');
+  travelTable(doc, project, 'pedestrian', 'miles', 0);
+
+  addHeading3(doc, 'Walking Increases in Miles Traveled per Person (miles)');
+  travelTable(doc, project, 'pedestrian', 'capita', 3);
 
 };
 

@@ -44,6 +44,8 @@ const popTable = (doc, project) => {
 
 const population = (doc, project) => {
   addHeading2(doc, 'Population Uncertainty');
+
+  addHeading3(doc, 'Average Daily Increase in Users (people)');
   popTable(doc, project);
 };
 

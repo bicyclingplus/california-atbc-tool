@@ -9,6 +9,7 @@ import population from './uncertainty/population.js';
 import health from './uncertainty/health.js';
 import safety from './uncertainty/safety.js';
 import vmt from './uncertainty/vmt.js';
+import emissions from './uncertainty/emissions.js';
 
 const uncertainty = (doc, project) => {
 
@@ -21,10 +22,7 @@ const uncertainty = (doc, project) => {
   health(doc, project);
   safety(doc, project);
   vmt(doc, project);
-
-  // vmt (vmt, capita)
-  // ghg (total, reduction, capita)
-  // air quality (reduction, capita)
+  emissions(doc, project);
 };
 
 export default uncertainty;

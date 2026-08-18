@@ -83,7 +83,7 @@ const monetary = (doc, project) => {
   addHeading3(doc, 'Benefit Cost Ratio');
   ratioTable(doc, project);
 
-  addHeading3(doc, 'Monetary Benefit by Category');
+  addHeading3(doc, 'Monetary Benefit by Category (USD)');
   categoryTable(doc, project);
 };
 

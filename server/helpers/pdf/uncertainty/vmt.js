@@ -28,10 +28,10 @@ const vmtTable = (doc, project, prop) => {
 const vmt = (doc, project) => {
   addHeading2(doc, 'VMT Benefit Uncertainty');
 
-  addHeading3(doc, "Annual VMT Reductions")
+  addHeading3(doc, "Annual VMT Reductions (miles)")
   vmtTable(doc, project, 'reduction');
 
-  addHeading3(doc, "Annual VMT Reductions per Person")
+  addHeading3(doc, "Annual VMT Reductions per Person (miles)")
   vmtTable(doc, project, 'capita');
 };
 
