@@ -1,6 +1,5 @@
 import {
   MongoClient,
-  ObjectId
 } from 'mongodb';
 import Ajv from 'ajv';
 import * as turf from "@turf/turf";
@@ -9,51 +8,7 @@ import schemas from '../schemas/schemas.js';
 
 import calcReach from '../helpers/benefits/calcReach.js';
 import calcAll from '../helpers/benefits/calcAll.js';
-
-const getProject = async (req, res) => {
-  const client = new MongoClient(process.env.MONGO_URI);
-
-  try {
-
-    const project = await client
-      .db('bctool')
-      .collection('projects')
-      .findOne({
-        '_id': new ObjectId(req.params.projectId),
-      });
-
-    if(!project) {
-      return res.status(404).json({
-        'message': 'Project not found',
-      });
-    }
-
-    const reach = await calcReach(
-      project.scope.segments,
-      project.scope.intersections,
-      project.scope.userSegments,
-      project.scope.userIntersections,
-    );
-
-    project.scope.segments = reach.selectedWays;
-    project.scope.intersections = reach.selectedIntersections;
-
-    return res.json(project);
-  }
-  catch (e) {
-
-    if(e.name === 'BSONError') {
-      return res.status(400).json({
-        'message': 'Invalid project id',
-      });
-    }
-
-    throw(e);
-  }
-  finally {
-    await client.close();
-  }
-};
+import create from '../helpers/pdf/create.js';
 
 const postProject = async (req, res) => {
   const ajv = new Ajv({schemas});
@@ -180,16 +135,27 @@ const postProject = async (req, res) => {
     return res.json({
       message: 'Project added successfully',
       id: result.insertedId,
-      date,
     });
-
   }
   finally {
     await client.close();
   }
 };
 
+const getProject = (req, res) => {
+  return res.json(req.locals.project);
+};
+
+const getProjectPDF = (req, res) => {
+
+  res.setHeader('Content-Type', 'application/pdf');
+  res.setHeader('Content-Disposition', 'attachment; filename="caltrans-bc-tool-export.pdf"');
+
+  create(req.locals.project, res);
+};
+
 export {
-  getProject,
   postProject,
+  getProject,
+  getProjectPDF,
 };

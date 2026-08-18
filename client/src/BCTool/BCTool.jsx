@@ -21,8 +21,6 @@ import ProjectBenefits from './ProjectBenefits/ProjectBenefits';
 import BenefitsButton from './benefits-button';
 import ExportButton from './export-button';
 
-import ExportPDF from './helpers/export';
-
 // const Modal = require('bootstrap/js/dist/modal');
 import Modal from 'bootstrap/js/dist/modal';
 
@@ -318,7 +316,13 @@ class BCTool extends React.Component {
       .then((res) => res.json())
       .then(
         (result) => {
-            ExportPDF(this.state, result.id, result.date);
+          const link = document.createElement('a');
+          link.href = `/api/projects/pdf/${result.id}`;
+          link.download = 'caltrans-bc-tool-export.pdf';
+          link.target = '_blank';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
         },
         (error) => {
           console.log(error);

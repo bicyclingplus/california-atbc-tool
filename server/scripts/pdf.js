@@ -4,15 +4,10 @@
 // TODO HANDLE NON INFRASTRUCTURE
 
 import fs from 'fs';
-import pdfkit from 'pdfkit';
 import { MongoClient, ObjectId } from 'mongodb';
 import dotenv from 'dotenv';
 
-import details from '../helpers/pdf/details.js';
-import reach from '../helpers/pdf/reach.js';
-import elements from '../helpers/pdf/elements.js';
-import benefits from '../helpers/pdf/benefits.js';
-import uncertainty from '../helpers/pdf/uncertainty.js';
+import create from '../helpers/pdf/create.js';
 
 dotenv.config({ path: '../.env'});
 
@@ -36,18 +31,9 @@ try {
     process.exit();
   }
 
-  const doc = new pdfkit();
+  const stream = fs.createWriteStream('output.pdf');
 
-  doc.pipe(fs.createWriteStream('output.pdf'));
-
-  details(doc, project);
-  reach(doc, project);
-  elements(doc, project);
-  benefits(doc, project);
-  uncertainty(doc, project);
-
-  doc.end();
-
+  create(project, stream);
 }
 finally {
   await client.close();
