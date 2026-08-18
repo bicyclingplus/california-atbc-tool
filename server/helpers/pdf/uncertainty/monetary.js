@@ -31,7 +31,7 @@ const ratioTable = (doc, project) => {
 // TODO DRY
 const categoryTable = (doc, project) => {
   const headers = [
-    "Category",
+    "",
     "Lower",
     "Mean",
     "Upper",

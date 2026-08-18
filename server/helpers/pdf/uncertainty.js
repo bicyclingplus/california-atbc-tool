@@ -4,6 +4,11 @@ import {
 } from './common.js';
 
 import monetary from './uncertainty/monetary.js';
+import travel from './uncertainty/travel.js';
+import population from './uncertainty/population.js';
+import health from './uncertainty/health.js';
+import safety from './uncertainty/safety.js';
+import vmt from './uncertainty/vmt.js';
 
 const uncertainty = (doc, project) => {
 
@@ -11,12 +16,12 @@ const uncertainty = (doc, project) => {
   addHeading1(doc, "Project Level Benefit Uncertainty");
 
   monetary(doc, project);
+  travel(doc, project);
+  population(doc, project);
+  health(doc, project);
+  safety(doc, project);
+  vmt(doc, project);
 
-  // monetary (ratio, by category)
-  // travel (projected, increase miles, increase capita for walk / bike)
-  // population
-  // health (mmet, capita)
-  // safety (diffRate, TODO)
   // vmt (vmt, capita)
   // ghg (total, reduction, capita)
   // air quality (reduction, capita)
