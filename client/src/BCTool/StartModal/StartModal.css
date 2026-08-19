@@ -1,0 +1,20 @@
+#bc-tool-start {
+  background-image:  url('../../assets/splashpage.jpg');
+  background-position:  center;
+  background-size: 100% auto;
+}
+
+#bc-tool-start .modal-header {
+  border-bottom-width: 0.5rem;
+}
+
+#bc-tool-start .modal-title {
+  font-size: 1.75rem;
+}
+
+#bc-tool-start .modal-content {
+  background-color: #022851;
+  color: white;
+  border: 0;
+  border-radius: 0;
+}

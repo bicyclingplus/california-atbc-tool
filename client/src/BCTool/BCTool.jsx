@@ -20,6 +20,7 @@ import SelectedInfrastructure from './SelectedInfrastructure/SelectedInfrastruct
 import ProjectBenefits from './ProjectBenefits/ProjectBenefits';
 import BenefitsButton from './benefits-button';
 import ExportButton from './export-button';
+import StartModal from './StartModal/StartModal';
 
 // const Modal = require('bootstrap/js/dist/modal');
 import Modal from 'bootstrap/js/dist/modal';
@@ -38,10 +39,6 @@ class BCTool extends React.Component {
   }
 
   componentDidMount() {
-
-    this.startModal = new Modal(document.getElementById('bc-tool-start'), {
-      backdrop: 'static',
-    });
 
     this.warningModal = new Modal(document.getElementById('bc-tool-warning'), {
       backdrop: 'static',
@@ -134,18 +131,18 @@ class BCTool extends React.Component {
       benefits: {},
       showBenefits: false,
       inputsChanged: false,
+
+      showStartModal: true,
     };
   }
 
   initProject = () => {
     this.setState(this.createDefaultProjectState(), () => {
-      this.startModal.show();
       this.props.projectStarted();
     });
   }
 
   componentWillUnmount() {
-    this.startModal.dispose();
     this.warningModal.dispose();
   }
 
@@ -459,27 +456,24 @@ class BCTool extends React.Component {
     }, this.updateStatuses);
   }
 
-  updateCounty = (e) => {
+  updateCounty = (newCounty) => {
 
-    let selectedCounty;
+    for(const county of this.state.counties) {
+      if(county.name === newCounty) {
+        const bounds = [
+          [county.ymin, county.xmin],
+          [county.ymax, county.xmax],
+        ];
 
-    for(let c of this.state.counties) {
-      if(c.name === e.target.value) {
-        selectedCounty = c;
+        this.setState({
+          county: county.name,
+          initialBounds: bounds,
+          showStartModal: false,
+        });
+
+        return;
       }
     }
-
-    let bounds = [
-      [selectedCounty.ymin, selectedCounty.xmin],
-      [selectedCounty.ymax, selectedCounty.xmax],
-    ];
-
-    this.setState({
-      county: selectedCounty.name,
-      initialBounds: bounds,
-    }, () => {
-      this.startModal.hide();
-    });
   };
 
   updateSelectedWaysAndIntersections = (selectedWays, selectedIntersections) => {
@@ -567,15 +561,9 @@ class BCTool extends React.Component {
     });
   };
 
-  updateProjectID = (e) => {
-    this.setState({
-      projectID: e.target.value,
-    });
-  };
+  loadProject = (projectId) => {
 
-  loadProject = () => {
-
-    let url = `/api/projects/${this.state.projectID}`;
+    const url = `/api/projects/${projectId}`;
 
     fetch(url)
       .then((response) => {
@@ -587,6 +575,7 @@ class BCTool extends React.Component {
       .then(result => {
 
           this.setState({
+            projectID: projectId,
             name: result.details.name,
             developer: result.details.developer,
             cost: result.details.cost,
@@ -611,9 +600,9 @@ class BCTool extends React.Component {
             projectBounds: result.scope.bounds,
 
             benefits: result.benefits,
+            showStartModal: false,
           }, () => {
             this.updateStatuses();
-            this.startModal.hide();
           });
         }
       )
@@ -727,49 +716,20 @@ class BCTool extends React.Component {
     }
   }
 
+  aggregateProjects = (projectIds) => {
+    console.log(projectIds);
+  }
+
   render() {
     return (
       <>
-      <div className="modal fade" id="bc-tool-start">
-        <div className="modal-dialog modal-dialog-centered">
-          <div className="modal-content">
-            <div className="modal-header text-center">
-              <h5 className="modal-title" id="startModalTitle">California Active Transportation Benefit-Cost Tool</h5>
-            </div>
-            <div className="modal-body">
-              <p><strong><em>Note: this is a preview version of the tool from the current development cycle. Not everything is finished and functional.</em></strong></p>
-              <p>This tool has been developed by the UC Davis <a href="https://bicyclingplus.ucdavis.edu/" target="_blank" rel="noreferrer">Bicycling<span className="fst-italic">Plus</span> Research Collaborative</a> to estimate expected benefits of proposed active transportation projects. It can help government agencies, practitioners, and community members understand project-specific cost effectiveness and explore options for improving project design.</p>
-              <p><a href="/Caltrans ATP BC Tool Technical Documentation Final Draft (v2).pdf" target="_blank" rel="noreferrer">Technical Documentation</a></p>
-              <p><a href="/Litreview.pdf" target="_blank" rel="noreferrer">Literature Review</a></p>
-              <p>Choose a county below to begin.</p>
-
-
-              <select id="county" className="form-select mt-4" value={this.state.county} onChange={this.updateCounty}>
-                <option value='' disabled>Select County</option>
-                {
-                  this.state.counties.map((county) => (
-                    <option key={county.name} value={county.name}>{county.name}</option>
-                  ))
-                }
-              </select>
-
-              <p className="mt-4">Last updated July 28, 2026</p>
-
-              <hr />
-
-              <form>
-                <div className="mb-3">
-                  <label htmlFor="project-id" className="form-label">Project ID</label>
-                  <input type="text" className="form-control" id="project-id" value={this.state.projectID} onChange={this.updateProjectID} />
-                </div>
-                <div>
-                  <button type="button" className="btn btn-secondary" onClick={this.loadProject}>Load Project</button>
-                </div>
-              </form>
-            </div>
-          </div>
-        </div>
-      </div>
+      <StartModal
+        counties={this.state.counties}
+        onClickStartProject={this.updateCounty}
+        onClickLoadProject={this.loadProject}
+        onClickAggregateProjects={this.aggregateProjects}
+        shown={this.state.showStartModal}
+      />
 
       <div className="modal" tabIndex="-1" id="bc-tool-warning">
         <div className="modal-dialog">
