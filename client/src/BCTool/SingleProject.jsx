@@ -65,7 +65,7 @@ class SingleProject extends React.Component {
 
   onInfrastructureChange = (shortname, value) => {
 
-    let selectedInfrastructure = structuredClone(this.state.selectedInfrastructure);
+    const selectedInfrastructure = structuredClone(this.state.selectedInfrastructure);
 
     if(value) {
       if(!(shortname in selectedInfrastructure)) {
@@ -113,8 +113,8 @@ class SingleProject extends React.Component {
     let hasMultiSelected = false;
 
     outer:
-    for(let category of this.state.infrastructure.categories) {
-      for(let item of category.items) {
+    for(const category of this.state.infrastructure.categories) {
+      for(const item of category.items) {
         if(item.shortname in this.state.selectedInfrastructure && category.shortname === 'multi') {
           hasMultiSelected = true;
           break outer;
@@ -160,7 +160,7 @@ class SingleProject extends React.Component {
 
   onInfrastructureValueChange = (shortname, type, value) => {
 
-    let selectedInfrastructure = structuredClone(this.state.selectedInfrastructure);
+    const selectedInfrastructure = structuredClone(this.state.selectedInfrastructure);
 
     selectedInfrastructure[shortname][type] = value;
 
@@ -459,7 +459,10 @@ class SingleProject extends React.Component {
   };
 
   updateMapSelectionMode = () => {
-    let { selection, isAddingUserWay } = this.state;
+    const {
+      selection,
+      isAddingUserWay,
+    } = this.state;
 
     if(selection === 'way' && isAddingUserWay) {
       this.showUserWayWarning();
@@ -472,7 +475,10 @@ class SingleProject extends React.Component {
   };
 
   updateMapEditingMode = () => {
-    let { mode, isAddingUserWay } = this.state;
+    const {
+      mode,
+      isAddingUserWay,
+    } = this.state;
 
     if(mode === "add" && isAddingUserWay) {
       this.showUserWayWarning();
@@ -549,8 +555,8 @@ class SingleProject extends React.Component {
 
   updateSafety = (mode, item, location_type, value) => {
 
-    let safety = structuredClone(this.state.safety);
-    let parsed = parseInt(value);
+    const safety = structuredClone(this.state.safety);
+    const parsed = parseInt(value);
 
     if(!isNaN(parsed)) {
 

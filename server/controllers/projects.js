@@ -1,5 +1,6 @@
 import {
   MongoClient,
+  ObjectId,
 } from 'mongodb';
 import Ajv from 'ajv';
 import * as turf from "@turf/turf";
@@ -9,6 +10,8 @@ import schemas from '../schemas/schemas.js';
 import calcReach from '../helpers/benefits/calcReach.js';
 import calcAll from '../helpers/benefits/calcAll.js';
 import create from '../helpers/pdf/create.js';
+
+import util from 'util';
 
 const postProject = async (req, res) => {
   const ajv = new Ajv({schemas});
@@ -154,8 +157,72 @@ const getProjectPDF = (req, res) => {
   create(req.locals.project, res);
 };
 
+const postAggegate = async (req, res) => {
+
+  const client = new MongoClient(process.env.MONGO_URI);
+
+  try {
+
+    const projects = [];
+
+    for(const projectId of req.body.projectIds) {
+      const project = await client
+        .db('bctool')
+        .collection('projects')
+        .findOne({
+          '_id': new ObjectId(projectId),
+        });
+
+      if(project) {
+        projects.push(project);
+      }
+    }
+
+    const data = {
+      monetary: [],
+    };
+
+    for(const project of projects) {
+      data.monetary.push([
+        project._id,
+        project.benefits.monetary.total.mean,
+        project.benefits.monetary.health.total.mean,
+        project.benefits.monetary.safety.mean,
+        project.benefits.monetary.emissions.ghg.mean,
+        project.benefits.monetary.emissions.air_quality.mean,
+      ]);
+    }
+
+    const totals = ['Total'];
+    for(let i = 1; i < data.monetary[0].length; i++) {
+      totals.push(data.monetary.reduce((sum, current) => sum + current[i], 0))
+    }
+
+    data.monetary.push(totals);
+
+    console.log(util.inspect(data, { showHidden: true, depth: null, colors: true }));
+    console.log(util.inspect(totals, { showHidden: true, depth: null, colors: true }));
+    return res.json(data);
+
+  }
+  catch (e) {
+
+    if(e.name === 'BSONError') {
+      return res.status(400).json({
+        'message': 'Invalid project id',
+      });
+    }
+
+    throw(e);
+  }
+  finally {
+    await client.close();
+  }
+};
+
 export {
   postProject,
   getProject,
   getProjectPDF,
+  postAggegate,
 };

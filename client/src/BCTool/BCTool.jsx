@@ -126,9 +126,31 @@ const BCTool = (props) => {
     }
   };
 
-  const aggregateProjects = (projectIds) => {
-    changeData(projectIds);
-    changeStep('multi');
+  const aggregateProjects = async (projectIds) => {
+
+    const split = projectIds.split('\n');
+    const parsedProjectIds = split.map(el => el.trim());
+
+    const url = `/api/projects/aggregate`;
+
+    try {
+      const result = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          projectIds: parsedProjectIds,
+        }),
+      });
+      const data = await result.json();
+
+      changeData(data);
+      changeStep('multi');
+    }
+    catch {
+      console.log('Bad project ids');
+    }
   };
 
   const loadCountiesAsync = async () => {
