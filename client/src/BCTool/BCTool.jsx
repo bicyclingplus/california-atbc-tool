@@ -2,17 +2,13 @@ import React, {useState, useEffect} from 'react';
 
 import StartModal from './StartModal/StartModal';
 import SingleProject from './SingleProject';
+import MultiProject from './MultiProject';
 
 import {
   MODES,
   LOCATION_TYPES,
   OUTCOMES,
 } from './helpers/constants';
-
-// show start modal
-// handle the selection
-// single/load
-// multi
 
 const BCTool = (props) => {
 
@@ -27,6 +23,8 @@ const BCTool = (props) => {
 
   const startProject = (county) => {
 
+    // build the object for the user safety
+    // inputs with all zeroes
     const safety = {};
 
     for(const mode of MODES) {
@@ -42,19 +40,16 @@ const BCTool = (props) => {
       }
     }
 
-    let countyBounds;
+    // the initial map bounds will be the bounding box
+    // of the selected county
+    const currentCounty = dropdowns.counties.counties.find(el => el.name === county);
+    const countyBounds = [
+      [currentCounty.ymin, currentCounty.xmin],
+      [currentCounty.ymax, currentCounty.xmax],
+    ];
 
-    for(const current of dropdowns.counties.counties) {
-      if(countyBounds) break;
 
-      if(current.name === county) {
-        countyBounds = [
-          [current.ymin, current.xmin],
-          [current.ymax, current.xmax],
-        ];
-      }
-    }
-
+    // defaults for a new project
     const project = {
       projectID: '',
       name: '',
@@ -172,15 +167,15 @@ const BCTool = (props) => {
     return (
       <SingleProject
         dropdowns={dropdowns}
-        project={data}
+        data={data}
       />
     )
   }
-  // else if(step === 'multi') {
-  //   return (
-  //     <MultiProject projectIds={projectIds} />
-  //   )
-  // }
+  else if(step === 'multi') {
+    return (
+      <MultiProject data={data} />
+    )
+  }
 
 };
 

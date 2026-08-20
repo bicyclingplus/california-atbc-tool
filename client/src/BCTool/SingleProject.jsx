@@ -5,12 +5,6 @@ import 'bootstrap/js/dist/button';
 
 import './BCTool.css';
 
-import {
-  MODES,
-  LOCATION_TYPES,
-  OUTCOMES,
-} from './helpers/constants';
-
 import ProjectForm from './ProjectForm/ProjectForm';
 import ProjectSummary from './ProjectSummary/ProjectSummary';
 import ProjectMap from './ProjectMap/ProjectMap';
@@ -31,20 +25,18 @@ class SingleProject extends React.Component {
 
     const {
       dropdowns,
-      project,
+      data,
     } = props;
 
     const {
       infrastructure,
       nonInfrastructure,
-      counties,
     } = dropdowns;
 
     this.state = {
       infrastructure,
       nonInfrastructure,
-      counties,
-      ...project,
+      ...data,
 
       // interface default state
       mode: "existing",
