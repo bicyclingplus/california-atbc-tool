@@ -20,26 +20,22 @@ import Training from './Training/Training';
 
 function App() {
 
-  const [newProject, setNewProject] = useState(true);
-  let navigate = useNavigate();
+  const [step, setStep] = useState('start');
+  const [data, setData] = useState(null);
 
-  const startNewProject = () => {
-    setNewProject(true);
-    navigate('tool');
-  }
-
-  const projectStarted = () => {
-    setNewProject(false);
+  const startOver = () => {
+    setStep('start');
+    setData(null);
   }
 
   return (
     <div>
-      <Header startNewProject={startNewProject} />
+      <Header startNewProject={startOver} />
 
       <main role="main" className="main">
         <Routes>
-          <Route index element={<BCTool newProject={newProject} projectStarted={projectStarted}/>} />
-          <Route path="tool" element={<BCTool newProject={newProject} projectStarted={projectStarted}/>} />
+          <Route index element={<BCTool step={step} data={data} changeStep={setStep} changeData={setData} />} />
+          <Route path="tool" element={<BCTool step={step} data={data} changeStep={setStep} changeData={setData} />} />
           <Route path="technicaldocs" element={<TechnicalDocumentation />} />
           <Route path="litreview" element={<LiteratureReview />} />
           <Route path="about" element={<About />} />

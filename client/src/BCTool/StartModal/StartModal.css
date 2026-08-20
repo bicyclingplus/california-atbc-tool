@@ -1,7 +1,8 @@
-#bc-tool-start {
+.start-modal-backdrop.show {
   background-image:  url('../../assets/splashpage.jpg');
   background-position:  center;
   background-size: 100% auto;
+  opacity: 1;
 }
 
 #bc-tool-start .modal-header {

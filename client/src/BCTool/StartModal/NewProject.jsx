@@ -1,12 +1,12 @@
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
 
 const NewProject = (props) => {
 
   const {
-    counties,
     onClickStartProject,
   } = props;
 
+  const [counties, setCounties] = useState([]);
   const [county, setCounty] = useState('');
 
   const onChange = (e) => {
@@ -18,6 +18,26 @@ const NewProject = (props) => {
 
     onClickStartProject(county);
   };
+
+  const loadCountiesAsync = async () => {
+    const url = `/api/dropdowns`;
+
+    try {
+      const result = await fetch(url);
+      const data = await result.json();
+
+      setCounties(data.counties.counties);
+    }
+    catch {
+      console.log('Error loading dropdowns');
+    }
+  };
+
+  useEffect(() => {
+    loadCountiesAsync();
+  }, []);
+
+  if(!counties.length) return;
 
   return (
     <>
