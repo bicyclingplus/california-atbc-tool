@@ -31,8 +31,7 @@ class SingleProject extends React.Component {
 
     const {
       dropdowns,
-      county,
-      startOver,
+      project,
     } = props;
 
     const {
@@ -41,30 +40,21 @@ class SingleProject extends React.Component {
       counties,
     } = dropdowns;
 
-    this.startOver = startOver;
-
-    let bounds;
-
-    if(county) {
-      for(const current of counties.counties) {
-        if(bounds) break;
-
-        if(current.name === county) {
-          bounds = [
-            [current.ymin, current.xmin],
-            [current.ymax, current.xmax],
-          ];
-        }
-      }
-    }
-
     this.state = {
       infrastructure,
       nonInfrastructure,
       counties,
-      ...this.createDefaultProjectState(),
-      county: county ?? '',
-      initialBounds: bounds ?? [],
+      ...project,
+
+      // interface default state
+      mode: "existing",
+      selection: "way",
+      isAddingUserWay: false,
+      numWaypoints: 0,
+      shouldResetMap: false,
+      shouldCancelWay: false,
+      shouldFinishWay: 0,
+      inputsChanged: false,
     };
   }
 
@@ -72,71 +62,9 @@ class SingleProject extends React.Component {
     this.warningModal = new Modal(document.getElementById('bc-tool-warning'), {
       backdrop: 'static',
     });
-  }
 
-  createDefaultProjectState = () => {
-
-    let safety = {};
-
-    for(let mode of MODES) {
-      safety[mode] = {};
-
-      for(let item of [...OUTCOMES, 'years']) {
-
-        safety[mode][item] = {}
-
-        for(let location_type of LOCATION_TYPES) {
-          safety[mode][item][location_type] = 0;
-        }
-      }
-    }
-
-    return {
-
-      projectID: '',
-      name: '',
-      developer: '',
-      cost: '',
-      type: '',
-      subtype: '',
-      county: '',
-      timeframe: 20,
-      year: new Date().getFullYear(),
-      transit: '',
-      safety: safety,
-
-      initialBounds: [],
-      projectBounds: null,
-      selectedWays: [],
-      selectedIntersections: [],
-      userWays: [],
-      userIntersections: [],
-      totalLength: 0,
-      totalIntersections: 0,
-      isAddingUserWay: false,
-      selection: "way",
-      mode: "existing",
-      numWaypoints: 0,
-      shouldResetMap: false,
-      shouldCancelWay: false,
-      shouldFinishWay: 0,
-
-      selectedNonInfrastructure: [],
-      hasSelectedNonInfrastructure: false,
-
-      selectedInfrastructure: {},
-      hasSelectedInfrastructure: false,
-      hasMultiSelected: false,
-      canSelectElements: false,
-      hasOnlyUserMapSelections: false,
-      hasMapSelections: false,
-
-      benefits: {},
-      showBenefits: false,
-      inputsChanged: false,
-
-      showStartModal: true,
-    };
+    // set initial statuses
+    this.updateStatuses();
   }
 
   componentWillUnmount() {
@@ -202,14 +130,14 @@ class SingleProject extends React.Component {
       }
     }
 
-    let hasMapSelections = Boolean(
+    const hasMapSelections = Boolean(
       this.state.selectedIntersections.length ||
       this.state.selectedWays.length ||
       this.state.userWays.length ||
       this.state.userIntersections.length
     );
 
-    let hasOnlyUserMapSelections = Boolean(
+    const hasOnlyUserMapSelections = Boolean(
       !this.state.selectedIntersections.length &&
       !this.state.selectedWays.length &&
       (this.state.userWays.length ||
@@ -418,8 +346,8 @@ class SingleProject extends React.Component {
 
   updateType = (e) => {
 
-    let type = e.target.value;
-    let stateUpdate = {
+    const type = e.target.value;
+    const stateUpdate = {
       type: type,
       inputsChanged: true,
     };
@@ -478,14 +406,14 @@ class SingleProject extends React.Component {
 
   updateMapSelections = () => {
 
-    let {
+    const {
       selectedWays,
       selectedIntersections,
       userWays,
       userIntersections,
     } = this.state;
 
-    let url = `/api/reach`;
+    const url = `/api/reach`;
 
     fetch(url, {
       method: 'POST',
@@ -536,56 +464,6 @@ class SingleProject extends React.Component {
       timeframe: parseInt(e.target.value),
       inputsChanged: true,
     });
-  };
-
-  loadProject = (projectId) => {
-
-    const url = `/api/projects/${projectId}`;
-
-    fetch(url)
-      .then((response) => {
-        if(!response.ok) {
-          throw new Error();
-        }
-        return response.json();
-      })
-      .then(result => {
-
-          this.setState({
-            projectID: projectId,
-            name: result.details.name,
-            developer: result.details.developer,
-            cost: result.details.cost,
-            type: result.details.type,
-            subtype: result.details.subtype,
-            county: result.details.county,
-            timeframe: result.details.timeframe,
-            year: result.details.year,
-            transit: result.details.transit,
-            safety: result.details.safety,
-
-            selectedNonInfrastructure: result.elements.nonInfrastructure,
-            selectedInfrastructure: result.elements.infrastructure,
-
-            selectedWays: result.scope.segments,
-            selectedIntersections: result.scope.intersections,
-            userWays: result.scope.userSegments,
-            userIntersections: result.scope.userIntersections,
-            totalLength: result.scope.totalLength,
-            totalIntersections: result.scope.totalIntersections,
-            initialBounds: result.scope.bounds,
-            projectBounds: result.scope.bounds,
-
-            benefits: result.benefits,
-            showStartModal: false,
-          }, () => {
-            this.updateStatuses();
-          });
-        }
-      )
-      .catch(error => {
-        console.log('Bad project id');
-      });
   };
 
   updateMapSelectionMode = () => {

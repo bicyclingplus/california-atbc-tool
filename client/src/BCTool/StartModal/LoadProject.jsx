@@ -12,8 +12,8 @@ const LoadProject = (props) => {
     setProjectId(e.target.value);
   };
 
-  const onClick = () => {
-    onClickLoadProject(projectId);
+  const onClick = async () => {
+    await onClickLoadProject(projectId);
   };
 
   return (

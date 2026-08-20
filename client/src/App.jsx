@@ -4,6 +4,7 @@ import { Outlet, useNavigate } from "react-router-dom";
 import {
   Routes,
   Route,
+  Navigate,
 } from "react-router-dom";
 
 import 'bootstrap/dist/css/bootstrap.min.css';
@@ -28,14 +29,21 @@ function App() {
     setData(null);
   }
 
+  const tool = <BCTool
+    step={step}
+    data={data}
+    changeStep={setStep}
+    changeData={setData}
+  />;
+
   return (
     <div>
       <Header startNewProject={startOver} />
 
       <main role="main" className="main">
         <Routes>
-          <Route index element={<BCTool step={step} data={data} changeStep={setStep} changeData={setData} />} />
-          <Route path="tool" element={<BCTool step={step} data={data} changeStep={setStep} changeData={setData} />} />
+          <Route index element={<Navigate to="tool" replace />} />
+          <Route path="tool" element={tool} />
           <Route path="technicaldocs" element={<TechnicalDocumentation />} />
           <Route path="litreview" element={<LiteratureReview />} />
           <Route path="about" element={<About />} />

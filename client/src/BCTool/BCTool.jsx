@@ -3,6 +3,12 @@ import React, {useState, useEffect} from 'react';
 import StartModal from './StartModal/StartModal';
 import SingleProject from './SingleProject';
 
+import {
+  MODES,
+  LOCATION_TYPES,
+  OUTCOMES,
+} from './helpers/constants';
+
 // show start modal
 // handle the selection
 // single/load
@@ -20,13 +26,109 @@ const BCTool = (props) => {
   const [dropdowns, setDropdowns] = useState(null);
 
   const startProject = (county) => {
-    changeData(county);
-    changeStep('new');
+
+    const safety = {};
+
+    for(const mode of MODES) {
+      safety[mode] = {};
+
+      for(const item of [...OUTCOMES, 'years']) {
+
+        safety[mode][item] = {}
+
+        for(const location_type of LOCATION_TYPES) {
+          safety[mode][item][location_type] = 0;
+        }
+      }
+    }
+
+    let countyBounds;
+
+    for(const current of dropdowns.counties.counties) {
+      if(countyBounds) break;
+
+      if(current.name === county) {
+        countyBounds = [
+          [current.ymin, current.xmin],
+          [current.ymax, current.xmax],
+        ];
+      }
+    }
+
+    const project = {
+      projectID: '',
+      name: '',
+      developer: '',
+      cost: '',
+      type: '',
+      subtype: '',
+      county,
+      timeframe: 20,
+      year: new Date().getFullYear(),
+      transit: '',
+      safety,
+
+      selectedInfrastructure: {},
+      selectedNonInfrastructure: [],
+
+      selectedWays: [],
+      selectedIntersections: [],
+      userWays: [],
+      userIntersections: [],
+      totalLength: 0,
+      totalIntersections: 0,
+      initialBounds: countyBounds,
+      projectBounds: null,
+
+      benefits: {},
+    };
+
+    changeData(project);
+    changeStep('single');
   };
 
-  const loadProject = (projectId) => {
-    changeData(projectId);
-    changeStep('load');
+  const loadProject = async (projectId) => {
+
+    const url = `/api/projects/${projectId}`;
+
+    try {
+      const results = await fetch(url);
+      const data = await results.json();
+
+      const project = {
+        projectID: projectId,
+        name: data.details.name,
+        developer: data.details.developer,
+        cost: data.details.cost,
+        type: data.details.type,
+        subtype: data.details.subtype,
+        county: data.details.county,
+        timeframe: data.details.timeframe,
+        year: data.details.year,
+        transit: data.details.transit,
+        safety: data.details.safety,
+
+        selectedNonInfrastructure: data.elements.nonInfrastructure,
+        selectedInfrastructure: data.elements.infrastructure,
+
+        selectedWays: data.scope.segments,
+        selectedIntersections: data.scope.intersections,
+        userWays: data.scope.userSegments,
+        userIntersections: data.scope.userIntersections,
+        totalLength: data.scope.totalLength,
+        totalIntersections: data.scope.totalIntersections,
+        initialBounds: data.scope.bounds,
+        projectBounds: data.scope.bounds,
+
+        benefits: data.benefits,
+      };
+
+      changeData(project);
+      changeStep('single');
+    }
+    catch {
+      console.log('Bad project id');
+    }
   };
 
   const aggregateProjects = (projectIds) => {
@@ -52,6 +154,8 @@ const BCTool = (props) => {
     loadCountiesAsync();
   }, []);
 
+  if(!dropdowns) return;
+
   if(step === 'start') {
     return (
       <>
@@ -59,23 +163,19 @@ const BCTool = (props) => {
         onClickStartProject={startProject}
         onClickLoadProject={loadProject}
         onClickAggregateProjects={aggregateProjects}
+        counties={dropdowns.counties.counties}
       />
       </>
     );
   }
-  else if(step === 'new') {
+  else if(step === 'single') {
     return (
       <SingleProject
         dropdowns={dropdowns}
-        county={data}
+        project={data}
       />
     )
   }
-  // else if(step === 'load') {
-  //   return (
-  //     <SingleProject projectId={projectId} />
-  //   )
-  // }
   // else if(step === 'multi') {
   //   return (
   //     <MultiProject projectIds={projectIds} />
