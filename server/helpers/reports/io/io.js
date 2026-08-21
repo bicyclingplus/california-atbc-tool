@@ -33,7 +33,10 @@ const io = async (ids) => {
 
   try {
 
-    client = new MongoClient(process.env.MONGO_URI);
+    client = new MongoClient(process.env.MONGO_URI, {
+      // directConnection: true,
+    });
+
     const db = client.db('bctool');
     const projects = db.collection('projects');
     const ways = db.collection('ways');

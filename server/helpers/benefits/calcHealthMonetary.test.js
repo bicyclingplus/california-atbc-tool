@@ -76,4 +76,6 @@ test('health output matches R script', async () => {
   expect(result.walking).toBe(6478452.690438762);
   expect(result.total).toBe(9901927.967635483);
 
+  client.close();
+
 }, 20000);

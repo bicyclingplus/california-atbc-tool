@@ -6,9 +6,11 @@ import {
 import calcReach from '../helpers/benefits/calcReach.js';
 
 const validProject = async (req, res, next) => {
-  const client = new MongoClient(process.env.MONGO_URI);
+  let client;
 
   try {
+
+    client = new MongoClient(process.env.MONGO_URI);
 
     const project = await client
       .db('bctool')
@@ -48,7 +50,7 @@ const validProject = async (req, res, next) => {
     throw(e);
   }
   finally {
-    await client.close();
+    await client?.close();
   }
 }
 

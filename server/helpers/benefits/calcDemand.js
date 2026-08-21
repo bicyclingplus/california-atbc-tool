@@ -50,9 +50,12 @@ const _adj_selected_segments_avg_length = async (intersection, selectedWays) => 
 
   // need to get ways adjacent to selected intersections
   // and intersections adjacent to selected ways
-  const client = new MongoClient(process.env.MONGO_URI);
+
+  let client;
 
   try {
+
+    client = new MongoClient(process.env.MONGO_URI);
 
     const database = client.db('bctool');
     const collection = database.collection('ways');
@@ -87,7 +90,7 @@ const _adj_selected_segments_avg_length = async (intersection, selectedWays) => 
 
   }
   finally {
-    await client.close();
+    await client?.close();
   }
 };
 

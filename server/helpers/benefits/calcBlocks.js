@@ -8,9 +8,11 @@ const _getFeatureBlocks = async (features) => {
 
   const blocks = [];
 
-  const client = new MongoClient(process.env.MONGO_URI);
+  let client;
 
   try {
+
+    client = new MongoClient(process.env.MONGO_URI);
 
     const database = client.db('bctool');
     const collection = database.collection('blocks');
@@ -32,7 +34,7 @@ const _getFeatureBlocks = async (features) => {
 
   }
   finally {
-    await client.close();
+    await client?.close();
   }
 }
 

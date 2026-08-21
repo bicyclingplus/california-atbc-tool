@@ -70,61 +70,69 @@ const calc = async (
   const bike_bbox = turf.bbox(bike_buffer);
   const bike_bbox_poly = turf.bboxPolygon(bike_bbox);
 
-  const client = new MongoClient(process.env.MONGO_URI);
+  let client;
 
-  const all_tracts = await client
-    .db('bctool')
-    .collection('tracts')
-    .find({
-      geometry: {
-        "$geoIntersects": {
-          "$geometry": bike_bbox_poly.geometry,
-        }
-      },
-    })
-    .toArray();
+  try {
 
-  // figure out which tracts are within the bike buffer
-  const bike_tracts = [];
+    client = new MongoClient(process.env.MONGO_URI);
 
-  for(const tract of all_tracts) {
+    const all_tracts = await client
+      .db('bctool')
+      .collection('tracts')
+      .find({
+        geometry: {
+          "$geoIntersects": {
+            "$geometry": bike_bbox_poly.geometry,
+          }
+        },
+      })
+      .toArray();
 
-    // const collection = turf.truncate(
-    //   turf.featureCollection([tract, bike_buffer]),
-    //   {precision: 6}
-    // );
+    // figure out which tracts are within the bike buffer
+    const bike_tracts = [];
 
-    const collection = turf.featureCollection([tract, bike_buffer]);
+    for(const tract of all_tracts) {
 
-    if(turf.intersect(collection) !== null) {
-      bike_tracts.push(tract);
+      // const collection = turf.truncate(
+      //   turf.featureCollection([tract, bike_buffer]),
+      //   {precision: 6}
+      // );
+
+      const collection = turf.featureCollection([tract, bike_buffer]);
+
+      if(turf.intersect(collection) !== null) {
+        bike_tracts.push(tract);
+      }
+    }
+
+    // since the walk buffer is smaller, just calculate which
+    // bike tracts also intersect the walk buffer
+    let walk_buffer = turf.buffer(features, 0.25, {units: 'miles'});
+    walk_buffer = jsts_union(walk_buffer);
+
+    const walk_tracts = [];
+
+    for(const tract of bike_tracts) {
+
+      // const collection = turf.truncate(
+      //   turf.featureCollection([tract, walk_buffer]),
+      //   {precision: 6}
+      // );
+
+      const collection = turf.featureCollection([tract, walk_buffer]);
+
+      if(turf.intersect(collection) !== null) {
+        walk_tracts.push(tract);
+      }
+    }
+
+    return {
+      bike: bike_tracts,
+      walk: walk_tracts,
     }
   }
-
-  // since the walk buffer is smaller, just calculate which
-  // bike tracts also intersect the walk buffer
-  let walk_buffer = turf.buffer(features, 0.25, {units: 'miles'});
-  walk_buffer = jsts_union(walk_buffer);
-
-  const walk_tracts = [];
-
-  for(const tract of bike_tracts) {
-
-    // const collection = turf.truncate(
-    //   turf.featureCollection([tract, walk_buffer]),
-    //   {precision: 6}
-    // );
-
-    const collection = turf.featureCollection([tract, walk_buffer]);
-
-    if(turf.intersect(collection) !== null) {
-      walk_tracts.push(tract);
-    }
-  }
-
-  return {
-    bike: bike_tracts,
-    walk: walk_tracts,
+  finally {
+    await client?.close();
   }
 }
 

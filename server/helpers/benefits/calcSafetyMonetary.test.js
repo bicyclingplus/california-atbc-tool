@@ -73,4 +73,6 @@ test('safety output matches R script', async () => {
   );
 
   expect(result).toBe(1318136.4859324922);
+
+  client.close();
 }, 20000);

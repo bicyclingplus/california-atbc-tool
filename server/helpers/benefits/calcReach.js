@@ -9,9 +9,12 @@ const calcReach = async (
   userIntersections,
 ) => {
 
-  const client = new MongoClient(process.env.MONGO_URI);
+  let client;
 
   try {
+
+    client = new MongoClient(process.env.MONGO_URI);
+
     const db = client.db('bctool');
 
     const waysQuery = {
@@ -59,7 +62,7 @@ const calcReach = async (
     };
   }
   finally {
-    await client.close();
+    await client?.close();
   }
 };
 
