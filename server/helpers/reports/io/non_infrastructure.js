@@ -9,7 +9,7 @@ export default (project_id, elements) => {
 
   const data = []
 
-  for(let element of elements) {
+  for(const element of elements) {
   	data.push([
   		project_id,
   		element,

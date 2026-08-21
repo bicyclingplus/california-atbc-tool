@@ -22,6 +22,8 @@ import IO_Emissions from './emissions.js';
 import IO_Physical from './physical.js';
 import IO_General from './general.js';
 import IO_Qualitative from './qualitative.js';
+import IO_Population from './population.js';
+import IO_Monetary from './monetary.js';
 
 const io = async (ids) => {
 
@@ -114,8 +116,7 @@ const io = async (ids) => {
           project.elements.nonInfrastructure,
         );
 
-        // // OUTPUTS
-
+        // OUTPUTS
         IO_Reach(
           projectId,
           reach.totalLength,
@@ -126,32 +127,48 @@ const io = async (ids) => {
         // for these because they all rely on properties
         // from network features
         if(!reach.hasOnlyUserMapSelections) {
+
+          IO_Monetary(
+            projectId,
+            benefits.monetary
+          );
+
           IO_Travel(
             projectId,
             benefits.travel
           );
-          // IO_Quantitative(
-          //   projectId,
-          //   benefits.safetyQuantitative,
-          // );
-          // IO_VMT(
-          //   projectId,
-          //   benefits.vmtReductions,
-          // );
-          // IO_Emissions(
-          //   projectId,
-          //   benefits.emissions,
-          // );
-          // IO_Physical(
-          //   projectId,
-          //   benefits.health,
-          // );
+
+          IO_Population(
+            projectId,
+            benefits.population
+          );
+
+          IO_Physical(
+            projectId,
+            benefits.health,
+          );
+
+          IO_Quantitative(
+            projectId,
+            benefits.safetyQuantitative,
+          );
+
+          IO_VMT(
+            projectId,
+            benefits.vmt,
+          );
+
+          IO_Emissions(
+            projectId,
+            benefits.emissions,
+          );
         }
 
         IO_General(
           projectId,
           benefits.projectQualitative,
         );
+
         IO_Qualitative(
           projectId,
           benefits.safetyQualitative,

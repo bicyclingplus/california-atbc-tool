@@ -27,9 +27,9 @@ export default (project_id, benefits) => {
 
   const data = []
 
-  for(let mode of ['pedestrian', 'bike']) {
-    for(let item of items) {
-      for(let estimate of ESTIMATES) {
+  for(const mode of ['pedestrian', 'bike']) {
+    for(const item of items) {
+      for(const estimate of ESTIMATES) {
         data.push([
           project_id,
           'miles',
@@ -50,9 +50,9 @@ export default (project_id, benefits) => {
     'total',
   ];
 
-  for(let mode of ['pedestrian', 'bike']) {
-    for(let item of items2) {
-      for(let estimate of ESTIMATES) {
+  for(const mode of ['pedestrian', 'bike']) {
+    for(const item of items2) {
+      for(const estimate of ESTIMATES) {
         data.push([
           project_id,
           'capita',
@@ -65,8 +65,8 @@ export default (project_id, benefits) => {
     }
   }
 
-  for(let mode of ['pedestrian', 'bike']) {
-    for(let estimate of ESTIMATES) {
+  for(const mode of ['pedestrian', 'bike']) {
+    for(const estimate of ESTIMATES) {
       data.push([
         project_id,
         'percent',

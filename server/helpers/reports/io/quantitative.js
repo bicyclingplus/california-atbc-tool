@@ -20,36 +20,20 @@ export default (project_id, benefits) => {
 
   const data = [];
 
-  for(let column of COLUMNS) {
+  for(const item of ['diff', 'diffRate']) {
 
-    for(let mode of MODES) {
-      for(let outcome of OUTCOMES) {
-        data.push([
-          project_id,
-          column,
-          'before',
-          mode,
-          outcome,
-          'N/A',
-          benefits[column].before[mode][outcome],
-        ]);
-      }
-    }
-
-    for(let item of ['after', 'change']) {
-      for(let mode of MODES) {
-        for(let outcome of OUTCOMES) {
-          for(let estimate of ESTIMATES) {
-            data.push([
-              project_id,
-              column,
-              item,
-              mode,
-              outcome,
-              estimate,
-              benefits[column][item][mode][outcome][estimate],
-            ]);
-          }
+    for(const mode of MODES) {
+      for(const outcome of OUTCOMES) {
+        for(const estimate of ESTIMATES) {
+          data.push([
+            project_id,
+            'reduction',
+            item,
+            mode,
+            outcome,
+            estimate,
+            benefits[item][mode][outcome][estimate],
+          ]);
         }
       }
     }

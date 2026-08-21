@@ -11,8 +11,8 @@ export default (project_id, elements) => {
 
   const data = [];
 
-  for(let element of elements) {
-    for(let benefit of element.benefits) {
+  for(const element of elements) {
+    for(const benefit of element.benefits) {
       data.push([
         project_id,
         element.shortname,

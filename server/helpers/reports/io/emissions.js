@@ -17,28 +17,28 @@ export default (project_id, benefits) => {
 
   const data = []
 
-  for(let column of ['miles', 'capita', 'jobs']) {
-    for(let emission_type of EMISSION_TYPES) {
-      for(let estimate of ESTIMATES) {
+  for(const column of ['reductions', 'capita']) {
+    for(const emission_type of EMISSION_TYPES) {
+      for(const estimate of ESTIMATES) {
         data.push([
           project_id,
           column,
           emission_type,
           estimate,
-          benefits[column].reductions[emission_type][estimate],
+          benefits[column][emission_type][estimate],
         ]);
       }
     }
+  }
 
-    for(let estimate of ESTIMATES) {
-      data.push([
-        project_id,
-        column,
-        'equivalent',
-        estimate,
-        benefits[column].equivalent[estimate],
-      ]);
-    }
+  for(const estimate of ESTIMATES) {
+    data.push([
+      project_id,
+      'equivalent',
+      '',
+      estimate,
+      benefits.equivalent[estimate],
+    ]);
   }
 
   writeOrAppendCSV('io', 'output_emissions', headers, data);

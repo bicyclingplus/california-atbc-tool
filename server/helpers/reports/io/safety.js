@@ -17,9 +17,9 @@ export default (project_id, safety) => {
 
   const data = [];
 
-  for(let mode of MODES) {
-    for(let outcome of OUTCOMES) {
-      for(let location of LOCATION_TYPES) {
+  for(const mode of MODES) {
+    for(const outcome of OUTCOMES) {
+      for(const location of LOCATION_TYPES) {
         data.push([
           project_id,
           mode,

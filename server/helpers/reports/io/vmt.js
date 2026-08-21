@@ -15,8 +15,8 @@ export default (project_id, benefits) => {
 
   const data = []
 
-  for(let column of ['miles', 'capita', 'jobs']) {
-    for(let estimate of ESTIMATES) {
+  for(const column of ['reduction', 'capita']) {
+    for(const estimate of ESTIMATES) {
       data.push([
         project_id,
         column,

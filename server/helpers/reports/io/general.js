@@ -10,7 +10,7 @@ export default (project_id, benefits) => {
 
   const data = [];
 
-  for(let benefit of benefits) {
+  for(const benefit of benefits) {
   	data.push([
   		project_id,
   		benefit.name,
