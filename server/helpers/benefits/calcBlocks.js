@@ -162,6 +162,12 @@ const calcBlocks = async (ways, intersections) => {
   // for intersections, avg of the prop of the
   // connected ways
   for(const intersection of intersections) {
+
+    if(!intersection.properties.parent) {
+      console.log('standalone user intersection! ignoring!')
+      continue;
+    }
+
     const parent = ways.find(el => el.properties.id === intersection.properties.parent);
     intersection.properties.pred_bike_vol = parent.properties.pred_bike_vol;
   }
