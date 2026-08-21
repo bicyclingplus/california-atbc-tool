@@ -16,31 +16,65 @@ export default (project_id, benefits) => {
   ];
 
   const items = [
-  'existing',
-  'carShift',
-  'routeShift',
-  'inducedTravel',
-  'otherShift',
-  'total',
-  'projected'
-];
+    'existing',
+    'carShift',
+    'routeShift',
+    'inducedTravel',
+    'otherShift',
+    'total',
+    'projected',
+  ];
 
   const data = []
 
-  for(let column of ['miles', 'capita', 'jobs']) {
-    for(let mode of ['pedestrian', 'bike']) {
-      for(let item of items) {
-        for(let estimate of ESTIMATES) {
-          data.push([
-            project_id,
-            column,
-            mode,
-            item,
-            estimate,
-            benefits[column][mode][item][estimate],
-          ]);
-        }
+  for(let mode of ['pedestrian', 'bike']) {
+    for(let item of items) {
+      for(let estimate of ESTIMATES) {
+        data.push([
+          project_id,
+          'miles',
+          mode,
+          item,
+          estimate,
+          benefits.miles[mode][item][estimate],
+        ]);
       }
+    }
+  }
+
+  const items2 = [
+    'carShift',
+    'routeShift',
+    'inducedTravel',
+    'otherShift',
+    'total',
+  ];
+
+  for(let mode of ['pedestrian', 'bike']) {
+    for(let item of items2) {
+      for(let estimate of ESTIMATES) {
+        data.push([
+          project_id,
+          'capita',
+          mode,
+          item,
+          estimate,
+          benefits.capita[mode][item][estimate],
+        ]);
+      }
+    }
+  }
+
+  for(let mode of ['pedestrian', 'bike']) {
+    for(let estimate of ESTIMATES) {
+      data.push([
+        project_id,
+        'percent',
+        mode,
+        '',
+        estimate,
+        benefits.percent[mode][estimate],
+      ]);
     }
   }
 

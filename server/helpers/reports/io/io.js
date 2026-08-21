@@ -122,40 +122,40 @@ const io = async (ids) => {
           reach.totalIntersections,
         );
 
-        // // we require some selections from the network
-        // // for these because they all rely on properties
-        // // from network features
-        // if(!hasOnlyUserMapSelections) {
-        //   IO_Travel(
-        //     projectId,
-        //     benefits.travel
-        //   );
-        //   IO_Quantitative(
-        //     projectId,
-        //     benefits.safetyQuantitative,
-        //   );
-        //   IO_VMT(
-        //     projectId,
-        //     benefits.vmtReductions,
-        //   );
-        //   IO_Emissions(
-        //     projectId,
-        //     benefits.emissions,
-        //   );
-        //   IO_Physical(
-        //     projectId,
-        //     benefits.health,
-        //   );
-        // }
+        // we require some selections from the network
+        // for these because they all rely on properties
+        // from network features
+        if(!reach.hasOnlyUserMapSelections) {
+          IO_Travel(
+            projectId,
+            benefits.travel
+          );
+          // IO_Quantitative(
+          //   projectId,
+          //   benefits.safetyQuantitative,
+          // );
+          // IO_VMT(
+          //   projectId,
+          //   benefits.vmtReductions,
+          // );
+          // IO_Emissions(
+          //   projectId,
+          //   benefits.emissions,
+          // );
+          // IO_Physical(
+          //   projectId,
+          //   benefits.health,
+          // );
+        }
 
-        // IO_General(
-        //   projectId,
-        //   benefits.projectQualitative,
-        // );
-        // IO_Qualitative(
-        //   projectId,
-        //   benefits.safetyQualitative,
-        // );
+        IO_General(
+          projectId,
+          benefits.projectQualitative,
+        );
+        IO_Qualitative(
+          projectId,
+          benefits.safetyQualitative,
+        );
       }
       catch (e) {
         if(BSONError.isBSONError(e)) {
