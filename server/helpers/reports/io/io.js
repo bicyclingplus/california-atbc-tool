@@ -1,9 +1,7 @@
 import { MongoClient, ObjectId } from 'mongodb';
 import { BSONError } from 'bson';
 
-import calcDemand from '../../benefits/calcDemand.js';
-import calcProjectLength from '../../benefits/calcProjectLength.js';
-import calcBenefits from '../../benefits/calcBenefits.js';
+import calcAll from '../../benefits/calcAll.js';
 
 // inputs
 import IO_Project from './project.js';
@@ -53,91 +51,26 @@ const io = async (ids) => {
           continue;
         }
 
-        const {
-          segments: selectedWays,
-          userSegments: userWays,
-          intersections: selectedIntersections,
-          userIntersections: userIntersections,
-        } = project.scope;
-
-        // ensure latest network properties by
-        // looking up all segment/intersections by
-        // id and replacing the objects stored
-        // on the project with ones fresh from mongo
-        const freshSegments = [];
-
-        for(let way of selectedWays) {
-          const fresh = await ways.findOne({
-            '_id': new ObjectId(way._id),
-          });
-          freshSegments.push(fresh);
-        }
-
-        const freshIntersections = [];
-
-        for(let intersection of selectedIntersections) {
-          const fresh = await intersections.findOne({
-            '_id': new ObjectId(intersection._id),
-          });
-          freshIntersections.push(fresh);
-        }
-
-        const hasOnlyUserMapSelections = Boolean(
-          !freshIntersections.length &&
-          !freshSegments.length &&
-          (userWays.length ||
-          userIntersections.length)
-        );
-
-        // calc reach
-        const totalLength = calcProjectLength(freshSegments, userWays);
-
-        const totalIntersections = (
-          freshIntersections.length +
-          userIntersections.length
-        );
-
-        // calc travel
-        const existingTravel = await calcDemand(
-          freshSegments,
-          userWays,
-          freshIntersections,
-          userIntersections,
-          totalLength
-        );
-
-        // calc benefits
-        const {
-          type,
-          subtype,
-          county,
-          year,
-          timeframe,
-          transit,
-          safety,
-        } = project.details;
 
         const {
-          infrastructure: selectedInfrastructure,
-          nonInfrastructure: selectedNonInfrastructure,
-        } = project.elements;
-
-        const benefits = calcBenefits(
-          type,
-          subtype,
-          county,
-          year,
-          timeframe,
-          transit,
-          totalLength,
-          totalIntersections,
+          benefits,
           existingTravel,
-          selectedInfrastructure,
-          selectedNonInfrastructure,
-          hasOnlyUserMapSelections,
-          selectedWays,
-          selectedIntersections,
-          safety
+          reach,
+        } = await calcAll(
+          project.scope.segments,
+          project.scope.intersections,
+          project.scope.userSegments,
+          project.scope.userIntersections,
+          project.details.type,
+          project.details.subtype,
+          project.details.county,
+          project.details.year,
+          project.details.timeframe,
+          project.details.transit,
+          project.elements.infrastructure,
+          project.elements.nonInfrastructure,
+          project.details.safety,
+          project.details.cost,
         );
 
         // INPUTS
@@ -153,76 +86,76 @@ const io = async (ids) => {
 
         IO_Segments(
           projectId,
-          freshSegments,
+          reach.selectedWays,
         );
 
         IO_Intersections(
           projectId,
-          freshIntersections,
+          reach.selectedIntersections,
         );
 
         IO_User_Segments(
           projectId,
-          userWays,
+          project.scope.userSegments,
         );
 
         IO_User_Intersections(
           projectId,
-          userIntersections.length
+          project.scope.userIntersections,
         );
 
         IO_Infrastructure(
           projectId,
-          selectedInfrastructure,
+          project.elements.infrastructure,
         );
 
         IO_Non_Infrastructure(
           projectId,
-          selectedNonInfrastructure,
+          project.elements.nonInfrastructure,
         );
 
-        // OUTPUTS
+        // // OUTPUTS
 
         IO_Reach(
           projectId,
-          totalLength,
-          totalIntersections,
+          reach.totalLength,
+          reach.totalIntersections,
         );
 
-        // we require some selections from the network
-        // for these because they all rely on properties
-        // from network features
-        if(!hasOnlyUserMapSelections) {
-          IO_Travel(
-            projectId,
-            benefits.travel
-          );
-          IO_Quantitative(
-            projectId,
-            benefits.safetyQuantitative,
-          );
-          IO_VMT(
-            projectId,
-            benefits.vmtReductions,
-          );
-          IO_Emissions(
-            projectId,
-            benefits.emissions,
-          );
-          IO_Physical(
-            projectId,
-            benefits.health,
-          );
-        }
+        // // we require some selections from the network
+        // // for these because they all rely on properties
+        // // from network features
+        // if(!hasOnlyUserMapSelections) {
+        //   IO_Travel(
+        //     projectId,
+        //     benefits.travel
+        //   );
+        //   IO_Quantitative(
+        //     projectId,
+        //     benefits.safetyQuantitative,
+        //   );
+        //   IO_VMT(
+        //     projectId,
+        //     benefits.vmtReductions,
+        //   );
+        //   IO_Emissions(
+        //     projectId,
+        //     benefits.emissions,
+        //   );
+        //   IO_Physical(
+        //     projectId,
+        //     benefits.health,
+        //   );
+        // }
 
-        IO_General(
-          projectId,
-          benefits.projectQualitative,
-        );
-        IO_Qualitative(
-          projectId,
-          benefits.safetyQualitative,
-        );
+        // IO_General(
+        //   projectId,
+        //   benefits.projectQualitative,
+        // );
+        // IO_Qualitative(
+        //   projectId,
+        //   benefits.safetyQualitative,
+        // );
       }
       catch (e) {
         if(BSONError.isBSONError(e)) {

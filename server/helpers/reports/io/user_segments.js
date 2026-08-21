@@ -10,11 +10,16 @@ export default (project_id, segments) => {
     'length (ft)',
     'oneway',
     'effective length (ft)',
+    'functional',
+    'bicycle_exposure_class',
+    'pedestrian_exposure_class',
+    'pred_bike_vol',
+    'pred_ped_vol',
   ];
 
   const data = [];
 
-  for(let segment of segments) {
+  for(const segment of segments) {
 
     const length_km = turf.length(segment);
     const effective_km = segment.properties.one_way_ca ? length_km : length_km * 2;
@@ -24,6 +29,11 @@ export default (project_id, segments) => {
       length_km * FEET_PER_KM,  // feet
       segment.properties.one_way_ca,
       effective_km * FEET_PER_KM,  // feet
+      segment.properties.functional,
+      segment.properties.bicycle_exposure_class,
+      segment.properties.pedestrian_exposure_class,
+      segment.properties.pred_bike_vol,
+      segment.properties.pred_ped_vol,
     ]);
   }
 
