@@ -11,8 +11,6 @@ import calcReach from '../helpers/benefits/calcReach.js';
 import calcAll from '../helpers/benefits/calcAll.js';
 import create from '../helpers/pdf/create.js';
 
-import util from 'util';
-
 const postProject = async (req, res) => {
   const ajv = new Ajv({schemas});
   const validate = ajv.getSchema("schemas/project.schema.json");
@@ -180,6 +178,14 @@ const postAggegate = async (req, res) => {
 
     const data = {
       monetary: [],
+      travel_bike: [],
+      travel_walk: [],
+      population: [],
+      health: [],
+      safety: [],
+      vmt: [],
+      ghg: [],
+      air: [],
     };
 
     for(const project of projects) {
@@ -191,17 +197,81 @@ const postAggegate = async (req, res) => {
         project.benefits.monetary.emissions.ghg.mean,
         project.benefits.monetary.emissions.air_quality.mean,
       ]);
+
+      data.travel_bike.push([
+        project._id,
+        project.benefits.travel.miles.bike.total.mean,
+        project.benefits.travel.miles.bike.carShift.mean,
+        project.benefits.travel.miles.bike.routeShift.mean,
+        project.benefits.travel.miles.bike.inducedTravel.mean,
+        project.benefits.travel.miles.bike.otherShift.mean,
+      ]);
+
+      data.travel_walk.push([
+        project._id,
+        project.benefits.travel.miles.pedestrian.total.mean,
+        project.benefits.travel.miles.pedestrian.carShift.mean,
+        project.benefits.travel.miles.pedestrian.routeShift.mean,
+        project.benefits.travel.miles.pedestrian.inducedTravel.mean,
+        project.benefits.travel.miles.pedestrian.otherShift.mean,
+      ]);
+
+      data.population.push([
+        project._id,
+        project.benefits.population.increase.total.mean,
+        project.benefits.population.increase.bike.mean,
+        project.benefits.population.increase.pedestrian.mean,
+      ]);
+
+      data.health.push([
+        project._id,
+        project.benefits.health.mmet.total.mean,
+        project.benefits.health.mmet.bike.mean,
+        project.benefits.health.mmet.pedestrian.mean,
+      ]);
+
+      data.safety.push([
+        project._id,
+        project.benefits.safetyQuantitative.diffRate.bicycling.crash.mean,
+        project.benefits.safetyQuantitative.diffRate.bicycling.injury.mean,
+        project.benefits.safetyQuantitative.diffRate.bicycling.death.mean,
+        project.benefits.safetyQuantitative.diffRate.walking.crash.mean,
+        project.benefits.safetyQuantitative.diffRate.walking.injury.mean,
+        project.benefits.safetyQuantitative.diffRate.walking.death.mean,
+      ]);
+
+      data.vmt.push([
+        project._id,
+        project.benefits.vmt.reduction.mean,
+      ]);
+
+      data.ghg.push([
+        project._id,
+        project.benefits.emissions.equivalent.mean,
+        project.benefits.emissions.reductions.CO2.mean,
+        project.benefits.emissions.reductions.CH4.mean,
+        project.benefits.emissions.reductions.N2O.mean,
+      ]);
+
+      data.air.push([
+        project._id,
+        project.benefits.emissions.reductions.NOx.mean,
+        project.benefits.emissions.reductions['PM2.5'].mean,
+        project.benefits.emissions.reductions.PM10.mean,
+        project.benefits.emissions.reductions.NH3.mean,
+        project.benefits.emissions.reductions.CO.mean,
+        project.benefits.emissions.reductions.SOx.mean,
+      ]);
     }
 
-    const totals = ['Total'];
-    for(let i = 1; i < data.monetary[0].length; i++) {
-      totals.push(data.monetary.reduce((sum, current) => sum + current[i], 0))
+    for(const item of Object.keys(data)) {
+      const totals = ['Total'];
+      for(let i = 1; i < data[item][0].length; i++) {
+        totals.push(data[item].reduce((sum, current) => sum + current[i], 0))
+      }
+      data[item].push(totals);
     }
 
-    data.monetary.push(totals);
-
-    console.log(util.inspect(data, { showHidden: true, depth: null, colors: true }));
-    console.log(util.inspect(totals, { showHidden: true, depth: null, colors: true }));
     return res.json(data);
 
   }

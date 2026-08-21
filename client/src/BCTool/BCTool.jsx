@@ -129,7 +129,7 @@ const BCTool = (props) => {
   const aggregateProjects = async (projectIds) => {
 
     const split = projectIds.split('\n');
-    const parsedProjectIds = split.map(el => el.trim());
+    const parsedProjectIds = [...new Set(split.map(el => el.trim()))];
 
     const url = `/api/projects/aggregate`;
 

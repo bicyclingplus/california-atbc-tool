@@ -23,7 +23,7 @@ const Monetary = (props) => {
         </thead>
         <tbody>
           {
-            data.map(el => <tr>
+            data.map((el, idx) => <tr key={idx}>
               <th>{el[0]}</th>
               <td>{moneyFmt(el[1], 0)}</td>
               <td>{moneyFmt(el[2])}</td>
