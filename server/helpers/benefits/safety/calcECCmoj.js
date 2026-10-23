@@ -10,49 +10,103 @@ import {
 } from '../constants.js';
 
 const require = createRequire(import.meta.url);
-const Amojvf = require('../../../data/alpha_lookup.json');
+const alpha_lookup = require('../../../data/alpha_lookup.json');
 
 const FEET_PER_KM = 3280.84;
 const FEET_PER_MI = 5280;
-const map_functional = {
-  "local road": "local",
-  "minor road": "minor_road",
-  "major road": "major_road",
-};
 
 const _ECC_partial = (
+  volume,
+  alphas,
   ECC,
-  m,
-  j,
-  v,
-  f,
+  mode,
+  location_type,
   L,
-  exposure,
-  u,
 ) => {
 
-  if(exposure === null) {
+  if(volume === null) {
     return;
   }
 
-  for(const o of OUTCOMES) {
-    const A = Amojvf[m][o][j][v][map_functional[f]][u];
+  for(const outcome of OUTCOMES) {
+    const A = alphas[outcome];
 
-    if(!A) {
-      console.log(m)
-      console.log(o)
-      console.log(j)
-      console.log(v)
-      console.log(f)
-      console.log(map_functional[f])
-      console.log(u)
-      console.log("ALPHA LOOKUP FAILED")
-    }
-
-    ECC[m][o][j] += Math.exp(A) * L * Math.pow(exposure, POWER_SAFETY_IN_NUMBERS);
+    ECC[mode][outcome][location_type] += (
+      Math.exp(A) * L * Math.pow(volume, POWER_SAFETY_IN_NUMBERS));
   }
 };
 
+const _ECC_partial_link = (
+  mode,
+  urban,
+  functional,
+  exposure,
+  volume,
+  ECC,
+  L,
+) => {
+
+  const location_type = "roadway";
+
+  const alphas = alpha_lookup
+    [location_type]
+    [mode]
+    [urban]
+    [functional]
+    [exposure];
+
+  _ECC_partial(
+    volume,
+    alphas,
+    ECC,
+    mode,
+    location_type,
+    L,
+  );
+};
+
+const _ECC_partial_node = (
+  mode,
+  legs,
+  urban,
+  functional,
+  exposure,
+  volume,
+  ECC,
+  L,
+) => {
+
+  // "Empty means it's not an intersection
+  // (a dead end or a bend), so it has no
+  // intersection risk"
+  // from "Safety baseline risk update.docx"
+  if(legs !== "3" && legs !== "4+") {
+    return;
+  }
+
+  const location_type = "intersection";
+
+  const alphas = alpha_lookup
+    [location_type]
+    [mode]
+    [legs]
+    [urban]
+    [functional]
+    [exposure];
+
+  _ECC_partial(
+    volume,
+    alphas,
+    ECC,
+    mode,
+    location_type,
+    L,
+  );
+};
+
+// TODO ADD HANDLING OF USER WAYS/INTERSECTIONS
+// THEIR ALPHA COMES FROM THE CONTEXT BLOCKS
+// NOT THE LOOKUP TABLE
 const calcECCmoj = (
   ways,
   intersections,
@@ -74,7 +128,7 @@ const calcECCmoj = (
     }
   }
 
-  for(const way of [...ways, ...userWays]) {
+  for(const way of ways) {
 
     const {
       bicycle_exposure_class,
@@ -88,31 +142,29 @@ const calcECCmoj = (
     const length = turf.length(way) * FEET_PER_KM; // feet
 
     // bike
-    _ECC_partial(
-      ECCmoj,
+    _ECC_partial_link(
       'bicycling',
-      'roadway',
-      bicycle_exposure_class.toLowerCase(),
-      functional.toLowerCase(),
-      length / FEET_PER_MI, // mi
-      pred_bike_vol,
       urban.toLowerCase(),
-    );
+      functional.toLowerCase(),
+      bicycle_exposure_class.toLowerCase(),
+      pred_bike_vol,
+      ECCmoj,
+      length / FEET_PER_MI,
+    )
 
     // ped
-    _ECC_partial(
-      ECCmoj,
+    _ECC_partial_link(
       'walking',
-      'roadway',
-      pedestrian_exposure_class.toLowerCase(),
-      functional.toLowerCase(),
-      length / FEET_PER_MI, // mi
-      pred_ped_vol,
       urban.toLowerCase(),
-    );
+      functional.toLowerCase(),
+      pedestrian_exposure_class.toLowerCase(),
+      pred_ped_vol,
+      ECCmoj,
+      length / FEET_PER_MI,
+    )
   }
 
-  for(const intersection of [...intersections, ...userIntersections]) {
+  for(const intersection of intersections) {
 
     const {
       bicycle_exposure_class,
@@ -121,30 +173,31 @@ const calcECCmoj = (
       pred_ped_vol,
       functional,
       urban,
+      legs,
     } = intersection.properties;
 
     // bike
-    _ECC_partial(
-      ECCmoj,
+    _ECC_partial_node(
       'bicycling',
-      'intersection',
-      bicycle_exposure_class.toLowerCase(),
-      functional.toLowerCase(),
-      1,
-      pred_bike_vol,
+      legs,
       urban.toLowerCase(),
+      functional.toLowerCase(),
+      bicycle_exposure_class.toLowerCase(),
+      pred_bike_vol,
+      ECCmoj,
+      1,
     );
 
     // ped
-    _ECC_partial(
-      ECCmoj,
+    _ECC_partial_node(
       'walking',
-      'intersection',
-      pedestrian_exposure_class.toLowerCase(),
-      functional.toLowerCase(),
-      1,
-      pred_ped_vol,
+      legs,
       urban.toLowerCase(),
+      functional.toLowerCase(),
+      pedestrian_exposure_class.toLowerCase(),
+      pred_ped_vol,
+      ECCmoj,
+      1,
     );
   }
 

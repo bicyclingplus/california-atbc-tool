@@ -9,10 +9,9 @@ output = {
     "intersection": {},
 }
 
-functional_mapping = {
-    "local road": "local",
-    "minor road": "minor_road",
-    "major road": "major_road",
+mode_map = {
+    "bike": "bicycling",
+    "walk": "walking",
 }
 
 with open(os.path.join("input", f"{date}_appendix_a_links.csv")) as infile:
@@ -21,9 +20,9 @@ with open(os.path.join("input", f"{date}_appendix_a_links.csv")) as infile:
 
     for r in reader:
 
-        mode = r[0].lower()
+        mode = mode_map[r[0].lower()]
         urban = r[3].lower()
-        functional = functional_mapping[r[2].lower()]
+        functional = r[2].lower()
         exposure = r[1].lower()
 
         outcomes = {
@@ -51,10 +50,10 @@ with open(os.path.join("input", f"{date}_appendix_a_nodes.csv")) as infile:
 
     for r in reader:
 
-        mode = r[0].lower()
+        mode = mode_map[r[0].lower()]
         legs = r[4].lower()
         urban = r[3].lower()
-        functional = functional_mapping[r[2].lower()]
+        functional = r[2].lower()
         exposure = r[1].lower()
 
         outcomes = {
