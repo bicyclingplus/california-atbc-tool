@@ -1,20 +1,13 @@
 import os
 import csv
 import json
-import math
 
-infiles = [
-    {
-        "filename": "2026_10_22_appendix_a_links.csv",
-        "location_type": "roadway",
-    },
-    {
-        "filename": "2026_10_22_appendix_a_nodes.csv",
-        "location_type": "intersection",
-    },
-]
+date = "2026_10_22"
 
-output = {}
+output = {
+    "roadway": {},
+    "intersection": {},
+}
 
 functional_mapping = {
     "local road": "local",
@@ -22,53 +15,68 @@ functional_mapping = {
     "major road": "major_road",
 }
 
-for infile in infiles:
+with open(os.path.join("input", f"{date}_appendix_a_links.csv")) as infile:
+    reader = csv.reader(infile)
+    headers = next(reader)
 
-    location_type = infile["location_type"]
+    for r in reader:
 
-    with open(os.path.join('input', infile["filename"])) as infile:
+        mode = r[0].lower()
+        urban = r[3].lower()
+        functional = functional_mapping[r[2].lower()]
+        exposure = r[1].lower()
 
-        reader = csv.reader(infile)
+        outcomes = {
+            "crash": float(r[5]),
+            "injury": float(r[6]),
+            "death": float(r[7]),
+        }
 
-        headers = next(reader)
+        o = output["roadway"]
 
-        for r in reader:
+        if mode not in o:
+            o[mode] = {}
 
-            mode = r[0].lower()
-            exposure_class = r[1].lower()
-            functional_class = functional_mapping[r[2].lower()]
-            urban_rural = r[3].lower()
+        if urban not in o[mode]:
+            o[mode][urban] = {}
 
-            outcomes = {
-                'crash': float(r[5]),
-                'injury': float(r[6]),
-                'death': float(r[7]),
-            }
+        if functional not in o[mode][urban]:
+            o[mode][urban][functional] = {}
 
-            # add row to the mapping
-            if mode not in output:
-                output[mode] = {}
+        o[mode][urban][functional][exposure] = outcomes
 
-                for outcome in outcomes:
-                    output[mode][outcome] = {}
+with open(os.path.join("input", f"{date}_appendix_a_nodes.csv")) as infile:
+    reader = csv.reader(infile)
+    headers = next(reader)
 
-            for outcome in outcomes:
-                if location_type not in output[mode][outcome]:
-                    output[mode][outcome][location_type] = {}
+    for r in reader:
 
-                if exposure_class not in output[mode][outcome][location_type]:
-                    output[mode][outcome][location_type][exposure_class] = {}
+        mode = r[0].lower()
+        legs = r[4].lower()
+        urban = r[3].lower()
+        functional = functional_mapping[r[2].lower()]
+        exposure = r[1].lower()
 
-                if functional_class not in output[mode][outcome][location_type][exposure_class]:
-                    output[mode][outcome][location_type][exposure_class][functional_class] = {}
+        outcomes = {
+            "crash": float(r[6]),
+            "injury": float(r[7]),
+            "death": float(r[8]),
+        }
 
-                output[mode][outcome][location_type][exposure_class][functional_class][urban_rural] = outcomes[outcome]
+        o = output["intersection"]
 
-# change mode name
-output['bicycling'] = output['bike']
-output['walking'] = output['walk']
+        if mode not in o:
+            o[mode] = {}
 
-del output['bike']
-del output['walk']
+        if legs not in o[mode]:
+            o[mode][legs] = {}
+
+        if urban not in o[mode][legs]:
+            o[mode][legs][urban] = {}
+
+        if functional not in o[mode][legs][urban]:
+            o[mode][legs][urban][functional] = {}
+
+        o[mode][legs][urban][functional][exposure] = outcomes
 
 json.dump(output, open(os.path.join('output', 'alpha_lookup.json'), 'w'))
