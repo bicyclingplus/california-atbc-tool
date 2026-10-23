@@ -28,6 +28,7 @@ const _ECC_partial = (
   f,
   L,
   exposure,
+  u,
 ) => {
 
   if(exposure === null) {
@@ -35,7 +36,7 @@ const _ECC_partial = (
   }
 
   for(const o of OUTCOMES) {
-    const A = Amojvf[m][o][j][v][map_functional[f]];
+    const A = Amojvf[m][o][j][v][map_functional[f]][u];
 
     if(!A) {
       console.log(m)
@@ -43,6 +44,8 @@ const _ECC_partial = (
       console.log(j)
       console.log(v)
       console.log(f)
+      console.log(map_functional[f])
+      console.log(u)
       console.log("ALPHA LOOKUP FAILED")
     }
 
@@ -79,6 +82,7 @@ const calcECCmoj = (
       pedestrian_exposure_class,
       pred_ped_vol,
       functional,
+      urban,
     } = way.properties;
 
     const length = turf.length(way) * FEET_PER_KM; // feet
@@ -92,6 +96,7 @@ const calcECCmoj = (
       functional.toLowerCase(),
       length / FEET_PER_MI, // mi
       pred_bike_vol,
+      urban.toLowerCase(),
     );
 
     // ped
@@ -103,6 +108,7 @@ const calcECCmoj = (
       functional.toLowerCase(),
       length / FEET_PER_MI, // mi
       pred_ped_vol,
+      urban.toLowerCase(),
     );
   }
 
@@ -114,6 +120,7 @@ const calcECCmoj = (
       pedestrian_exposure_class,
       pred_ped_vol,
       functional,
+      urban,
     } = intersection.properties;
 
     // bike
@@ -125,6 +132,7 @@ const calcECCmoj = (
       functional.toLowerCase(),
       1,
       pred_bike_vol,
+      urban.toLowerCase(),
     );
 
     // ped
@@ -136,6 +144,7 @@ const calcECCmoj = (
       functional.toLowerCase(),
       1,
       pred_ped_vol,
+      urban.toLowerCase(),
     );
   }
 
