@@ -75,3 +75,9 @@ propcnt(
     "output/intprops.txt",
     "output/intpropcnt.csv"
 )
+
+propcnt(
+    "blocks",
+    "output/blockprops.txt",
+    "output/blockpropcnt.csv"
+)

@@ -25,11 +25,16 @@ def props(infilepath, outfilepath):
     else:
         print(f"skipping {infilepath}")
 
-wayfile = "input/links.geojson"
-intfile = "input/nodes.geojson"
+file_date = "2026_10_22"
+
+wayfile = f"input/{file_date}_links.geojson"
+intfile = f"input/{file_date}_nodes.geojson"
+blockfile = f"input/{file_date}_context_blocks.geojson"
 
 wayout = 'output/wayprops.txt'
 intout = 'output/intprops.txt'
+blockout = "output/blockprops.txt"
 
 props(wayfile, wayout)
 props(intfile, intout)
+props(blockfile, blockout)

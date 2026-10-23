@@ -49,6 +49,6 @@ db.tracts.createIndex({'properties.GEOID': 1}, {unique: true});
 
 ## CENSUS BLOCKS FOR USER ADDED INTERSECTIONS/WAYS VOLUME
 
-db.blocks.dropIndex("geometry_2dsphere");
+db.blocks.dropIndex("geometry_1_2dsphere_1");
 
 db.blocks.createIndex({"geometry": "2dsphere"});

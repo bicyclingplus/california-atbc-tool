@@ -1,27 +1,24 @@
 import json
 import os
 
-infilename = 'links.geojson'
+file_date = "2026_10_22"
+
+# LINKS
+infilename = f'{file_date}_links.geojson'
 infilepath = os.path.join('input', infilename)
-
 geojson = json.load(open(infilepath))
+print(json.dumps(geojson['features'][0]))
+# exit()
 
-for i in range(1):
-    print(json.dumps(geojson['features'][i]))
-
-
-infilename = 'nodes.geojson'
+# NODES
+infilename = f'{file_date}_nodes.geojson'
 infilepath = os.path.join('input', infilename)
-
 geojson = json.load(open(infilepath))
+print(json.dumps(geojson['features'][0]))
+# exit()
 
-for i in range(1):
-    print(json.dumps(geojson['features'][i]))
-
-infilename = '2026_07_29_context_blocks.geojson'
+# BLOCKS
+infilename = f'{file_date}_context_blocks.geojson'
 infilepath = os.path.join('input', infilename)
-
 geojson = json.load(open(infilepath))
-
-for i in range(1):
-    print(json.dumps(geojson['features'][i]))
+print(json.dumps(geojson['features'][0]))
