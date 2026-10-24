@@ -4,7 +4,7 @@ import * as turf from "@turf/turf";
 import calcECCmoj from './calcECCmoj.js';
 
 const davis = turf.point([-121.7405, 38.5449]);
-const endpoint = turf.destination(davis, 0.160934, 90);
+const endpoint = turf.destination(davis, 2640, 90, {units: "feet"});
 const line = turf.lineString([
 	davis.geometry.coordinates,
 	endpoint.geometry.coordinates,
@@ -12,10 +12,11 @@ const line = turf.lineString([
 
 line.properties = {
 	bicycle_exposure_class: 'Medium',
-	pred_bike_vol: 50,
+	pred_bike_vol: 80,
 	pedestrian_exposure_class: 'Medium',
-	pred_ped_vol: 100,
+	pred_ped_vol: 150,
 	functional: 'Minor Road',
+	urban: "Urban",
 };
 
 test('test 1', () => {
@@ -27,5 +28,5 @@ test('test 1', () => {
 		[], // user intersections
 	);
 
-	expect(result.bicycling.crash.roadway).toBe(0.003678222259354256);
+	expect(result.bicycling.crash.roadway).toBeCloseTo(0.0341, 4);
 });
