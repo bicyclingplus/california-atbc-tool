@@ -74,8 +74,23 @@ const _calc = (
   const DALY_value = VALUE_STATISTICAL_LIFE / county_life_expectancy;
 
   // project weekly mmet per capita by mode
-  let bike_mmet_cap = (bike_mmet / (365 * bike_pop)) * 7;
-  let walk_mmet_cap = (walk_mmet / (365 * walk_pop)) * 7;
+  let bike_mmet_cap, walk_mmet_cap;
+
+  // protect against division by zero
+  if(bike_pop !== 0) {
+    bike_mmet_cap = (bike_mmet / (365 * bike_pop)) * 7;
+  }
+  else {
+    bike_mmet_cap = 0;
+  }
+
+  // protect against division by zero
+  if(walk_pop !== 0) {
+    walk_mmet_cap = (walk_mmet / (365 * walk_pop)) * 7;
+  }
+  else {
+    walk_mmet_cap = 0;
+  }
 
   bike_mmet_cap = Math.min(MMET_BASE + bike_mmet_cap, MMET_CAP);
   walk_mmet_cap = Math.min(MMET_BASE + walk_mmet_cap, MMET_CAP);

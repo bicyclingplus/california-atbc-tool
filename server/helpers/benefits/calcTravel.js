@@ -220,19 +220,21 @@ const calcTravelMiles = (
     result.percent[mode] = {};
 
     for(const estimate of ESTIMATES) {
-      result.percent[mode][estimate] = (
-        (
-          (
-            result.miles[mode].projected[estimate]
-            -
-            result.miles[mode].existing[estimate]
-          )
-          /
-          result.miles[mode].existing[estimate]
-        )
-        *
-        100
-      );
+
+      const existing = result.miles[mode].existing[estimate];
+
+      // protect against division by zero
+      if(existing !== 0) {
+        const projected = result.miles[mode].projected[estimate];
+
+        // calculate percent of change
+        result.percent[mode][estimate] = (
+          ((projected - existing) / existing) * 100
+        );
+      }
+      else {
+        result.percent[mode][estimate] = 0;
+      }
     }
   }
 
@@ -259,11 +261,19 @@ const calcTravelCapita = (travel, population) => {
 
       for(const estimate of ESTIMATES) {
 
-        const miles = travel[mode][column][estimate];
         const pop = population.increase[mode][estimate];
-        const capita = miles / pop;
 
-        result[mode][column][estimate] = capita;
+        // protect against division by zero
+        if(pop !== 0) {
+
+          const miles = travel[mode][column][estimate];
+          const capita = miles / pop;
+
+          result[mode][column][estimate] = capita;
+        }
+        else {
+          result[mode][column][estimate] = 0;
+        }
       }
     }
   }
