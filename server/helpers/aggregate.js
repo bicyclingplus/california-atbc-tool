@@ -125,6 +125,8 @@ export default async (projectIds) => {
       data[item].push(totals);
     }
 
+    data.projectIds = projectIds;
+
     return data;
 
   }

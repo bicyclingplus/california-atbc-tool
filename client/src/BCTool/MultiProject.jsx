@@ -9,11 +9,49 @@ import Monetary from './Aggregate/Monetary';
 import Travel from './Aggregate/Travel';
 import Quantitative from './Aggregate/Quantitative';
 
+import 'bootstrap-icons/font/bootstrap-icons.css';
+
 const MultiProject = (props) => {
 
   const {
     data,
   } = props;
+
+  const download = async () => {
+    try {
+      const res = await fetch(
+        "/api/projects/aggregate/zip",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            projectIds: data.projectIds,
+          }),
+        }
+      );
+
+      if(!res.ok) {
+        throw new Error("Download failed");
+      }
+
+      const blob = await res.blob();
+      const url = window.URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute("download", "caltrans-bc-tool-aggregate.zip");
+      document.body.appendChild(link);
+      link.click();
+
+      link.parentNode.removeChild(link);
+      window.URL.revokeObjectURL(url);
+    }
+    catch (e) {
+      console.log(e)
+    }
+  };
 
   return (
     <>
@@ -34,6 +72,21 @@ const MultiProject = (props) => {
           <Quantitative data={data} />
         </Tab>
       </Tabs>
+    </div>
+    <div className="container-fluid mt-3">
+      <button
+        className="btn btn-secondary mb-1"
+        onClick={download}
+      >
+        <i
+          className="bi bi-download me-2"
+          aria-hidden="true"
+        />
+        Download
+      </button>
+      <p>
+        (zip archive containing one CSV file per table)
+      </p>
     </div>
     </>
   );
