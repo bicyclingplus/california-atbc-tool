@@ -143,6 +143,11 @@ const BCTool = (props) => {
           projectIds: parsedProjectIds,
         }),
       });
+
+      if(!result.ok) {
+        throw new Error();
+      }
+
       const data = await result.json();
 
       changeData(data);
