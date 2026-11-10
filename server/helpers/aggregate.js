@@ -3,7 +3,14 @@ import {
   ObjectId,
 } from 'mongodb';
 
-export default async (projectIds) => {
+class InvalidProjectIdError extends Error {
+  constructor(message, options={}) {
+    super(message, options);
+    this.name = this.constructor.name;
+  }
+}
+
+const aggregate = async (projectIds) => {
   const client = new MongoClient(process.env.MONGO_URI);
 
   try {
@@ -19,13 +26,18 @@ export default async (projectIds) => {
         });
 
       if(project) {
-        projects.push(project);
+
+        if(project.details.type !== "non-infrastructure") {
+          projects.push(project);
+        }
       }
       else {
-        const err = new Error("Invalid project id in list");
-        err.name = "InvalidProjectId";
-        throw err;
+        throw new InvalidProjectIdError("Invalid project id in list");
       }
+    }
+
+    if(!projects.length) {
+      return null;
     }
 
     const data = {
@@ -132,9 +144,7 @@ export default async (projectIds) => {
   }
   catch (e) {
     if(e.name === 'BSONError') {
-      const err = new Error("Invalid project id in list");
-      err.name = "InvalidProjectId";
-      throw err;
+      throw new InvalidProjectIdError("Invalid project id in list");
     }
     else {
       throw(e);
@@ -143,4 +153,9 @@ export default async (projectIds) => {
   finally {
     await client.close();
   }
+};
+
+export {
+  aggregate as default,
+  InvalidProjectIdError,
 };

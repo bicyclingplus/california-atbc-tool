@@ -11,7 +11,9 @@ import schemas from '../schemas/schemas.js';
 import calcReach from '../helpers/benefits/calcReach.js';
 import calcAll from '../helpers/benefits/calcAll.js';
 import create from '../helpers/pdf/create.js';
-import aggregate from "../helpers/aggregate.js";
+import aggregate, {
+  InvalidProjectIdError,
+} from "../helpers/aggregate.js";
 import section1 from "../helpers/zip/section1.js";
 import section2 from "../helpers/zip/section2.js";
 import section3 from "../helpers/zip/section3.js";
@@ -165,12 +167,18 @@ const postAggegate = async (req, res) => {
   try {
     const data = await aggregate(req.body.projectIds);
 
+    if(!data) {
+      return res.status(400).json({
+        'message': "No projects with benefits to aggregate",
+      });
+    }
+
     return res.json(data);
   }
   catch (e) {
-    if(e.name === 'InvalidProjectId') {
+    if(e instanceof InvalidProjectIdError) {
       return res.status(400).json({
-        'message': 'Invalid project id',
+        'message': e.message,
       });
     }
 
@@ -183,6 +191,12 @@ const postAggegate = async (req, res) => {
 const postAggegateZIP = async (req, res) => {
   try {
     const data = await aggregate(req.body.projectIds);
+
+    if(!data) {
+      return res.status(400).json({
+        'message': "No valid projects to aggregate",
+      });
+    }
 
     res.attachment("caltrans-bc-tool-aggregate.zip");
     res.setHeader("Content-Type", "application/zip");
@@ -209,9 +223,9 @@ const postAggegateZIP = async (req, res) => {
     archive.finalize();
   }
   catch (e) {
-    if(e.name === 'InvalidProjectId') {
+    if(e instanceof InvalidProjectIdError) {
       return res.status(400).json({
-        'message': 'Invalid project id',
+        'message': e.message,
       });
     }
 
