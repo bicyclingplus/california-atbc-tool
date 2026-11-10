@@ -32,10 +32,12 @@ const Summary = (props) => {
         <div className="label">Type</div>
         <div className="value">{PROJECT_TYPES[type]}</div>
       </div>
+      { type === "infrastructure" || type == "both" ?
       <div className="meta-card">
         <div className="label">Active travel</div>
         <div className="value">{PROJECT_SUBTYPES[subtype]}</div>
       </div>
+      : null }
       <div className="meta-card">
         <div className="label">Estimates timeframe</div>
         <div className="value">{TIMEFRAMES[timeframe]}</div>

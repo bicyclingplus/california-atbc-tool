@@ -74,16 +74,19 @@ const calcAll = async (
     userIntersections,
   );
 
-  benefits.monetary = await calcMonetary(
-    year,
-    timeframe,
-    county,
-    userWays,
-    userIntersections,
-    reach,
-    benefits,
-    cost,
-  );
+  if(type === 'infrastructure' || type === 'both') {
+
+    benefits.monetary = await calcMonetary(
+      year,
+      timeframe,
+      county,
+      userWays,
+      userIntersections,
+      reach,
+      benefits,
+      cost,
+    );
+  }
 
   return {
     reach,

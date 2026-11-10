@@ -13,11 +13,17 @@ const benefits = (doc, project) => {
   doc.addPage();
   addHeading1(doc, "Project Benefits");
 
-  monetary(doc, project);
-  travel(doc, project);
-  quantitative(doc, project);
+  if(project.details.type !== 'non-infrastructure') {
+    monetary(doc, project);
+    travel(doc, project);
+    quantitative(doc, project);
+  }
+
   projectQualitative(doc, project);
-  safetyQualitative(doc, project);
+
+  if(project.details.type !== 'non-infrastructure') {
+    safetyQualitative(doc, project);
+  }
 };
 
 export default benefits;

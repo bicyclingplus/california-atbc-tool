@@ -55,7 +55,7 @@ const ProjectBenefits = (props) => {
       : null }
 
       { benefits.projectQualitative ?
-      <ProjectQualitative benefits={benefits.projectQualitative} />
+      <ProjectQualitative benefits={benefits.projectQualitative} type={type} />
       : null }
 
       { benefits.safetyQualitative ?

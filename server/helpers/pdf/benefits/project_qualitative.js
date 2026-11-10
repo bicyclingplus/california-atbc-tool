@@ -22,8 +22,13 @@ const projectQualitativeTable = (doc, project) => {
 };
 
 const projectQualitative = (doc, project) => {
-  doc.addPage();
-  addHeading2(doc, "Section 4: General Benefits");
+  if(project.details.type !== "non-infrastructure") {
+    doc.addPage();
+    addHeading2(doc, "Section 4: General Benefits");
+  }
+  else {
+    addHeading2(doc, "General Benefits");
+  }
   projectQualitativeTable(doc, project);
 };
 

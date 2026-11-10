@@ -15,7 +15,10 @@ const create = (project, stream) => {
   reach(doc, project);
   elements(doc, project);
   benefits(doc, project);
-  uncertainty(doc, project);
+
+  if(project.details.type !== 'non-infrastructure') {
+    uncertainty(doc, project);
+  }
 
   doc.end();
 };
