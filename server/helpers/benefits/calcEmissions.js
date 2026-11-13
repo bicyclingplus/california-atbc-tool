@@ -1,20 +1,23 @@
-import { createRequire } from "module";
 import {
   GWPS,
   VEHICLE_TYPES,
   EMISSION_TYPES,
-  ESTIMATES
+  ESTIMATES,
 } from './constants.js';
 
-const require = createRequire(import.meta.url);
-const fleet_makeup = require('../../data/fleet_makeup.json');
-const emission_rates = require('../../data/emission_rates.json');
+import fleet_makeup from '../../data/fleet_makeup.json' with { type: 'json' };
+import emission_rates from '../../data/emission_rates.json' with { type: 'json' };
 
 const _calc = (county, year, vmtReductions) => {
 
   // Check if we have the necessary data in the lookup tables
   if(! (county in fleet_makeup)) {
     console.log(`Missing fleet makeup for: ${county}`);
+    return null;
+  }
+
+  if(! (year in fleet_makeup[county])) {
+    console.log(`Missing fleet makeup for start year ${year} for county ${county}`);
     return null;
   }
 
@@ -35,14 +38,13 @@ const _calc = (county, year, vmtReductions) => {
   // type of the total vehicles in the county
   const vehVMTReductions = {};
 
-  for(let vehType of VEHICLE_TYPES) {
+  for(const vehType of VEHICLE_TYPES) {
 
     vehVMTReductions[vehType] = {};
 
-    for(let k of ESTIMATES) {
+    for(const k of ESTIMATES) {
       vehVMTReductions[vehType][k] = (
-        (fleet_makeup[county][vehType] / fleet_makeup[county].Total) *
-        vmtReductions[k]);
+        fleet_makeup[county][year][vehType] * vmtReductions[k]);
     }
   }
 
@@ -54,17 +56,17 @@ const _calc = (county, year, vmtReductions) => {
   // type for the project county and project year
   benefits.reductions = {};
 
-  for(let emissionType of EMISSION_TYPES) {
+  for(const emissionType of EMISSION_TYPES) {
 
     benefits.reductions[emissionType] = {};
 
-    for(let k of ESTIMATES) {
+    for(const k of ESTIMATES) {
       benefits.reductions[emissionType][k] = 0;
     }
 
-    for(let vehType of VEHICLE_TYPES) {
+    for(const vehType of VEHICLE_TYPES) {
 
-      for(let k of ESTIMATES) {
+      for(const k of ESTIMATES) {
         benefits.reductions[emissionType][k] += (
           vehVMTReductions[vehType][k] *
           emission_rates[county][year][vehType][emissionType]
@@ -76,13 +78,13 @@ const _calc = (county, year, vmtReductions) => {
   // calculate the CO2 equivalent for CO2, CH4, and N2O combined
   benefits.equivalent = {};
 
-  for(let k of ESTIMATES) {
+  for(const k of ESTIMATES) {
     benefits.equivalent[k] = 0;
   }
 
-  for(let equivalent in GWPS) {
+  for(const equivalent in GWPS) {
 
-    for(let k of ESTIMATES) {
+    for(const k of ESTIMATES) {
       benefits.equivalent[k] += (
         benefits.reductions[equivalent][k] * GWPS[equivalent]
       );
