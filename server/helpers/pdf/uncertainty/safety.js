@@ -18,7 +18,7 @@ const outcomeMap = {
   "death": "Deaths",
 };
 
-const diffRateTable = (doc, project) => {
+const riskTable = (doc, project, prop) => {
   const headers = [
     "Mode",
     "Outcome",
@@ -36,9 +36,9 @@ const diffRateTable = (doc, project) => {
       data.push([
         modeMap[mode],
         outcomeMap[outcome],
-        numFmt(safetyQuantitative.diffRate[mode][outcome].lower, 3),
-        numFmt(safetyQuantitative.diffRate[mode][outcome].mean, 3),
-        numFmt(safetyQuantitative.diffRate[mode][outcome].upper, 3),
+        numFmt(safetyQuantitative[prop][mode][outcome].lower, 3),
+        numFmt(safetyQuantitative[prop][mode][outcome].mean, 3),
+        numFmt(safetyQuantitative[prop][mode][outcome].upper, 3),
       ]);
     }
   }
@@ -51,10 +51,10 @@ const safety = (doc, project) => {
   addHeading2(doc, 'Safety Benefit Uncertainty');
 
   addHeading3(doc, "Annual Reduction in Relative Risk (incidents/person)")
-  diffRateTable(doc, project);
+  riskTable(doc, project, "relativeRisk");
 
-  addHeading3(doc, "Annual Benefit per Person")
-  doc.text("TODO")
+  addHeading3(doc, "Annual Reduction in Absolute Risk (incidents/100,000 people)")
+  riskTable(doc, project, "absoluteRisk");
 };
 
 export default safety;

@@ -96,12 +96,18 @@ const aggregate = async (projectIds) => {
 
       data.safety.push([
         project._id,
-        project.benefits.safetyQuantitative.diffRate.bicycling.crash.mean,
-        project.benefits.safetyQuantitative.diffRate.bicycling.injury.mean,
-        project.benefits.safetyQuantitative.diffRate.bicycling.death.mean,
-        project.benefits.safetyQuantitative.diffRate.walking.crash.mean,
-        project.benefits.safetyQuantitative.diffRate.walking.injury.mean,
-        project.benefits.safetyQuantitative.diffRate.walking.death.mean,
+        project.benefits.safetyQuantitative.relativeRisk.bicycling.crash.mean,
+        project.benefits.safetyQuantitative.relativeRisk.bicycling.injury.mean,
+        project.benefits.safetyQuantitative.relativeRisk.bicycling.death.mean,
+        project.benefits.safetyQuantitative.relativeRisk.walking.crash.mean,
+        project.benefits.safetyQuantitative.relativeRisk.walking.injury.mean,
+        project.benefits.safetyQuantitative.relativeRisk.walking.death.mean,
+        project.benefits.safetyQuantitative.absoluteRisk.bicycling.crash.mean,
+        project.benefits.safetyQuantitative.absoluteRisk.bicycling.injury.mean,
+        project.benefits.safetyQuantitative.absoluteRisk.bicycling.death.mean,
+        project.benefits.safetyQuantitative.absoluteRisk.walking.crash.mean,
+        project.benefits.safetyQuantitative.absoluteRisk.walking.injury.mean,
+        project.benefits.safetyQuantitative.absoluteRisk.walking.death.mean,
       ]);
 
       data.vmt.push([

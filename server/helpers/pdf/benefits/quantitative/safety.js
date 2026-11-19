@@ -9,7 +9,7 @@ const safetyQuantitativeTable = (doc, project) => {
     "Mode",
     "Outcome",
     "Annual reduction in relative risk (incidents/person)",
-    "Annual benefit per person",
+    "Annual reduction in absolute risk (incidents/100,000 people)",
   ];
 
   const data = [headers];
@@ -34,8 +34,8 @@ const safetyQuantitativeTable = (doc, project) => {
       data.push([
         modeMap[mode],
         outcomeMap[outcome],
-        numFmt(safetyQuantitative.diffRate[mode][outcome].mean, 3),
-        "TODO",
+        numFmt(safetyQuantitative.relativeRisk[mode][outcome].mean, 3),
+        numFmt(safetyQuantitative.absoluteRisk[mode][outcome].mean, 3),
       ]);
     }
   }

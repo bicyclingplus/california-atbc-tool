@@ -161,29 +161,35 @@ const _calc = (
   // and difference in outcomes
   // monetary safety needs outcomes avoided
   const diff = {};
-  const diffRate = {};
+  const relativeRisk = {};
+  const absoluteRisk = {};
 
   for(const m of MODES) {
     diff[m] = {};
-    diffRate[m] = {};
+    relativeRisk[m] = {};
+    absoluteRisk[m] = {};
 
     for(const o of OUTCOMES) {
       diff[m][o] = {};
-      diffRate[m][o] = {};
+      relativeRisk[m][o] = {};
+      absoluteRisk[m][o] = {};
 
       for(const k of ESTIMATES) {
-        diff[m][o][k] = before[m][o] - after[m][o][k];
-        diffRate[m][o][k] = beforeRate[m][o] - afterRate[m][o][k];
+        diff[m][o][k] = after[m][o][k] - before[m][o];
+        relativeRisk[m][o][k] = 1 - (afterRate[m][o][k] / beforeRate[m][o]);
+        absoluteRisk[m][o][k] = (afterRate[m][o][k] - beforeRate[m][o]) * 1e6;
       }
     }
   }
 
   // console.log(util.inspect(diff, { showHidden: true, depth: null, colors: true }));
-  // console.log(util.inspect(diffRate, { showHidden: true, depth: null, colors: true }));
+  // console.log(util.inspect(relativeRisk, { showHidden: true, depth: null, colors: true }));
+  // console.log(util.inspect(absoluteRisk, { showHidden: true, depth: null, colors: true }));
 
   return {
-    diff,
-    diffRate,
+    diff, // needed for monetary benefits calculations
+    relativeRisk, // column in safety benefits table
+    absoluteRisk,  // column in safety benefits table
   };
 };
 

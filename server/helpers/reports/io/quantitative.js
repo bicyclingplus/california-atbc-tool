@@ -20,7 +20,7 @@ export default (project_id, benefits) => {
 
   const data = [];
 
-  for(const item of ['diff', 'diffRate']) {
+  for(const item of ['diff', 'relativeRisk', 'absoluteRisk']) {
 
     for(const mode of MODES) {
       for(const outcome of OUTCOMES) {

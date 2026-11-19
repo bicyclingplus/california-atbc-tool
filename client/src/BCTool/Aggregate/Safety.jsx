@@ -10,17 +10,24 @@ const Safety = (props) => {
   return (
     <>
     <div className="container-fluid mt-3">
-      <h3>Annual Reduction in Relative Risk (incidents/person)</h3>
+      <h3>Annual Reduction in Risk</h3>
       <table className="table">
         <thead>
           <tr>
             <th>Project</th>
-            <th>Biking Crashes</th>
-            <th>Biking Injuries</th>
-            <th>Biking Deaths</th>
-            <th>Walking Crashes</th>
-            <th>Walking Injuries</th>
-            <th>Walking Deaths</th>
+            <th>Biking Crashes Relative Risk (per person)</th>
+            <th>Biking Injuries Relative Risk (per person)</th>
+            <th>Biking Deaths Relative Risk (per person)</th>
+            <th>Walking Crashes Relative Risk (per person)</th>
+            <th>Walking Injuries Relative Risk (per person)</th>
+            <th>Walking Deaths Relative Risk (per person)</th>
+
+            <th>Biking Crashes Absolute Risk (per 100,000 people)</th>
+            <th>Biking Injuries Absolute Risk (per 100,000 people)</th>
+            <th>Biking Deaths Absolute Risk (per 100,000 people)</th>
+            <th>Walking Crashes Absolute Risk (per 100,000 people)</th>
+            <th>Walking Injuries Absolute Risk (per 100,000 people)</th>
+            <th>Walking Deaths Absolute Risk (per 100,000 people)</th>
           </tr>
         </thead>
         <tbody>
@@ -33,6 +40,13 @@ const Safety = (props) => {
               <td>{readableNumber(el[4])}</td>
               <td>{readableNumber(el[5])}</td>
               <td>{readableNumber(el[6])}</td>
+
+              <td>{readableNumber(el[7])}</td>
+              <td>{readableNumber(el[8])}</td>
+              <td>{readableNumber(el[9])}</td>
+              <td>{readableNumber(el[10])}</td>
+              <td>{readableNumber(el[11])}</td>
+              <td>{readableNumber(el[12])}</td>
             </tr>)
           }
         </tbody>

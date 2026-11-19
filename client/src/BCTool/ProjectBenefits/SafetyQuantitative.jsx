@@ -38,24 +38,24 @@ const SafetyQuantitative = (props) => {
                 <tr>
                   <th></th>
                   <th>Annual reduction in relative risk<span className="sub">(incidents/person)</span></th>
-                  <th>Annual benefit per person</th>
+                  <th>Annual reduction in absolute risk<span className="sub">(incidents/100,000 people)</span></th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td>Crashes</td>
-                  <td className="bold">{readableNumber(benefits.diffRate.bicycling.crash.mean)}</td>
-                  <td className="bold">TODO</td>
+                  <td className="bold">{readableNumber(benefits.relativeRisk.bicycling.crash.mean)}</td>
+                  <td className="bold">{readableNumber(benefits.absoluteRisk.bicycling.crash.mean)}</td>
                 </tr>
                 <tr>
                   <td>Injuries</td>
-                  <td>{readableNumber(benefits.diffRate.bicycling.injury.mean)}</td>
-                  <td>TODO</td>
+                  <td>{readableNumber(benefits.relativeRisk.bicycling.injury.mean)}</td>
+                  <td>{readableNumber(benefits.absoluteRisk.bicycling.injury.mean)}</td>
                 </tr>
                 <tr>
                   <td>Deaths</td>
-                  <td>{readableNumber(benefits.diffRate.bicycling.death.mean)}</td>
-                  <td>TODO</td>
+                  <td>{readableNumber(benefits.relativeRisk.bicycling.death.mean)}</td>
+                  <td>{readableNumber(benefits.absoluteRisk.bicycling.death.mean)}</td>
                 </tr>
               </tbody>
             </table>
@@ -79,24 +79,24 @@ const SafetyQuantitative = (props) => {
                 <tr>
                   <th></th>
                   <th>Annual reduction in relative risk<span className="sub">(incidents/person)</span></th>
-                  <th>Annual benefit per person</th>
+                  <th>Annual reduction in absolute risk<span className="sub">(incidents/ 100,000 people)</span></th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td>Crashes</td>
-                  <td className="bold">{readableNumber(benefits.diffRate.walking.crash.mean)}</td>
-                  <td className="bold">TODO</td>
+                  <td className="bold">{readableNumber(benefits.relativeRisk.walking.crash.mean)}</td>
+                  <td className="bold">{readableNumber(benefits.absoluteRisk.walking.crash.mean)}</td>
                 </tr>
                 <tr>
                   <td>Injuries</td>
-                  <td>{readableNumber(benefits.diffRate.walking.injury.mean)}</td>
-                  <td>TODO</td>
+                  <td>{readableNumber(benefits.relativeRisk.walking.injury.mean)}</td>
+                  <td>{readableNumber(benefits.absoluteRisk.walking.injury.mean)}</td>
                 </tr>
                 <tr>
                   <td>Deaths</td>
-                  <td>{readableNumber(benefits.diffRate.walking.death.mean)}</td>
-                  <td>TODO</td>
+                  <td>{readableNumber(benefits.relativeRisk.walking.death.mean)}</td>
+                  <td>{readableNumber(benefits.absoluteRisk.walking.death.mean)}</td>
                 </tr>
               </tbody>
             </table>

@@ -46,12 +46,19 @@ const health = (data, archive) => {
 const safety = (data, archive) => {
   const headers = [
     "Project",
-    "Biking Crashes",
-    "Biking Injuries",
-    "Biking Deaths",
-    "Walking Crashes",
-    "Walking Injuries",
-    "Walking Deaths",
+    "Biking Crashes Relative Risk (per person)",
+    "Biking Injuries Relative Risk (per person)",
+    "Biking Deaths Relative Risk (per person)",
+    "Walking Crashes Relative Risk (per person)",
+    "Walking Injuries Relative Risk (per person)",
+    "Walking Deaths Relative Risk (per person)",
+
+    "Biking Crashes Absolute Risk (per 100,000 people)",
+    "Biking Injuries Absolute Risk (per 100,000 people)",
+    "Biking Deaths Absolute Risk (per 100,000 people)",
+    "Walking Crashes Absolute Risk (per 100,000 people)",
+    "Walking Injuries Absolute Risk (per 100,000 people)",
+    "Walking Deaths Absolute Risk (per 100,000 people)",
   ];
 
   const rows = [
