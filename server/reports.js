@@ -24,8 +24,6 @@ import volumeAdjustment from './helpers/reports/safety/volumeAdjustment.js';
 import travelExistingProjected from './helpers/reports/travel/travelExistingProjected.js';
 import travelChange from './helpers/reports/travel/travelChange.js';
 
-const client = new MongoClient(process.env.MONGO_URI);
-
 clean('reports');
 clean('io');
 
@@ -112,7 +110,11 @@ const fileProjects = async () => {
 const allProjects = async () => {
 	console.log(`Getting project ids from db`);
 
+	let client;
+
 	try {
+
+		client = new MongoClient(process.env.MONGO_URI);
 		const db = client.db('bctool');
 		const projects = db.collection('projects');
 		const opts = {
@@ -130,7 +132,7 @@ const allProjects = async () => {
 		await reports(ids);
 	}
 	finally {
-		await client.close();
+		await client?.close();
 	}
 }
 
