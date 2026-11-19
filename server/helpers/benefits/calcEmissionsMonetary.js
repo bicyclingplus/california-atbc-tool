@@ -1,4 +1,3 @@
-import { createRequire } from "module";
 import {
   DISCOUNT_RATE,
   VALUE_STATISTICAL_LIFE,
@@ -6,9 +5,8 @@ import {
   ESTIMATES,
 } from './constants.js';
 
-const require = createRequire(import.meta.url);
-const air_quality_monetary = require('../../data/air_quality_monetary.json');
-const ghg_monetary = require('../../data/ghg_monetary.json');
+import air_quality_monetary from "../../data/air_quality_monetary.json" with { type: "json" };
+import ghg_monetary from "../../data/ghg_monetary.json" with { type: "json" };
 
 const _calc_monetary = (
   project_year,

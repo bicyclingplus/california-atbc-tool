@@ -1,4 +1,3 @@
-import { createRequire } from "module";
 import { MongoClient, ObjectId } from 'mongodb';
 import util from 'util';
 import * as turf from "@turf/turf";
@@ -9,11 +8,10 @@ import {
   PED_WEIGHT,
 } from './constants.js';
 
+import distribution from "../../data/volume_to_miles.json" with { type: "json" };
+
 const FEET_PER_KM = 3280.84;
 const FEET_PER_MI = 5280;
-
-const require = createRequire(import.meta.url);
-const distribution = require('../../data/volume_to_miles.json');
 
 const _weight = (mode_distribution, mode_constant, project_length, total_miles) => {
   let mode_average = 0;

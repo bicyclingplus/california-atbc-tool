@@ -1,6 +1,5 @@
 import { MongoClient, ObjectId } from 'mongodb';
 import { BSONError } from 'bson';
-import { createRequire } from "module";
 
 import {
 	SCALING_FACTORS,
@@ -12,9 +11,8 @@ import calcProjectLength from '../../benefits/calcProjectLength.js';
 import calcLength from '../../benefits/safety/calcLength.js';
 import { writeCSV } from '../../writeCSV.js';
 
-const require = createRequire(import.meta.url);
-const travel = require('../../../data/travel_volume.json');
-const safety = require('../../../data/quantitative.json');
+import travel from "../../../data/travel_volume.json" with { type: "json" };
+import safety from "../../../data/quantitative.json" with { type: "json" };
 
 const infrastructure = async (ids) => {
 

@@ -1,13 +1,11 @@
-import { createRequire } from "module";
-
 import {
   DISCOUNT_RATE,
   VALUE_STATISTICAL_LIFE,
   ESTIMATES,
 } from './constants.js';
 
-const require = createRequire(import.meta.url);
-const bike_ped_burden = require('../../data/bike_ped_burden.json');
+import bike_ped_burden from "../../data/bike_ped_burden.json" with { type: "json" };
+
 const bike_burden = bike_ped_burden['Cyclist road injuries'];
 const walk_burden = bike_ped_burden['Pedestrian road injuries'];
 

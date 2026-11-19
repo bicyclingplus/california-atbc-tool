@@ -1,5 +1,3 @@
-import { createRequire } from "module";
-
 import {
   VALUE_STATISTICAL_LIFE,
   ESTIMATES,
@@ -11,9 +9,8 @@ import {
 import calc_pop_factors from './calcPopFactors.js';
 import calcDiscount from './calcDiscount.js';
 
-const require = createRequire(import.meta.url);
-const relative_risk = require('../../data/relative_risk.json');
-const disease_burden = require('../../data/disease_burden.json');
+import relative_risk from "../../data/relative_risk.json" with { type: "json" };
+import disease_burden from "../../data/disease_burden.json" with { type: "json" };
 
 const _calc_DALYs_recovered = (
   pop_factors,

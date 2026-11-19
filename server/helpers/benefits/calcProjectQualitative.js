@@ -1,6 +1,4 @@
-import { createRequire } from "module";
-const require = createRequire(import.meta.url);
-const projectQualitative = require('../../data/project_qualitative.json');
+import projectQualitative from "../../data/project_qualitative.json" with { type: "json" };
 
 const calcProjectQualitative = (
 	selectedInfrastructure,

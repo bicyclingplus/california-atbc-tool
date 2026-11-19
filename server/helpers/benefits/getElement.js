@@ -1,7 +1,4 @@
-import { createRequire } from "module";
-
-const require = createRequire(import.meta.url);
-const infrastructure = require('../../data/infrastructure.json');
+import infrastructure from "../../data/infrastructure.json" with { type: "json" };
 
 const getElement = (shortname) => {
 

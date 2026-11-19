@@ -1,5 +1,3 @@
-import { createRequire } from "module";
-
 import {
 	MODES,
 	OUTCOMES,
@@ -10,11 +8,10 @@ import {
 
 import { writeCSV } from '../writeCSV.js';
 
-const require = createRequire(import.meta.url);
-const miles = require('../../data/volume_to_miles.json');
-const alpha = require('../../data/alpha_lookup.json');
-const travel = require('../../data/travel_volume.json');
-const safety = require('../../data/quantitative.json');
+import miles from "../../data/volume_to_miles.json" with { type: "json" };
+import alpha from "../../data/alpha_lookup.json" with { type: "json" };
+import travel from "../../data/travel_volume.json" with { type: "json" };
+import safety from "../../data/quantitative.json" with { type: "json" };
 
 const lookups = () => {
 

@@ -1,5 +1,3 @@
-import { createRequire } from "module";
-
 import { ESTIMATES } from './constants.js';
 
 import calcEmissionsMonetary from './calcEmissionsMonetary.js';
@@ -10,8 +8,7 @@ import calcPopFactors from './calcPopFactors.js';
 
 import util from 'util';
 
-const require = createRequire(import.meta.url);
-const life_expectancy = require('../../data/life_expectancy.json');
+import life_expectancy from "../../data/life_expectancy.json" with { type: "json" };
 
 const calcMonetary = async (
   year,

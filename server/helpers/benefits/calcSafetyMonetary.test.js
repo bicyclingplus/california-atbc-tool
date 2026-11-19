@@ -1,4 +1,3 @@
-import { createRequire } from "module";
 import { expect, test } from 'vitest';
 
 import calc_pop_factors from './calcPopFactors.js';
@@ -13,10 +12,9 @@ import dotenv from 'dotenv';
 import calcReach from './calcReach.js';
 import calcTracts from './calcTracts.js';
 
-dotenv.config();
+import life_expectancy from "../../data/life_expectancy.json" with { type: "json" };
 
-const require = createRequire(import.meta.url);
-const life_expectancy = require('../../data/life_expectancy.json');
+dotenv.config();
 
 test('safety output matches R script', async () => {
 
