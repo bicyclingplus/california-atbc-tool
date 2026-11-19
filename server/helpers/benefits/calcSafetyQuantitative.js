@@ -16,10 +16,6 @@ import calcDiscount from './calcDiscount.js';
 // safety helpers
 import calcECCmoj from './safety/calcECCmoj.js';
 import calcNCmojk from './safety/calcNCmojk.js';
-import {
-  calcECmoj,
-  calcECmoj_debug
-} from './safety/calcECmoj.js';
 
 const mapMode = {
   'bicycling': 'bike',
@@ -68,40 +64,20 @@ const _calc = (
 
         NCmojk[m][o][j] = {};
 
-        // don't collect anything on this call
-        // we'll use the separate debug call below
-        z.off();
-        const EC = calcECmoj(
-          UI,
-          ECCmoj,
-          m,
-          o,
-          j
-        );
+        const EC = ECCmoj[m][o][j];
+
         ECmoj[m][o][j] = EC;
         z.on();
 
-        // do separate debugging for ECmoj / CCmojvf
-        // to return numbers for all possibilities
-        // as well as which number was used
-        // also sends a single stream for CCmojvf
         if(z.enabled) {
-          const d = calcECmoj_debug(
-            UI,
-            ECCmoj,
-            m,
-            o,
-            j
-          );
-
           z.put('safety', 'ECmoj', [
             m,
             o,
             j,
-            d.user,
-            d.split,
-            d.model,
-            d.used,
+            'removed',
+            'removed',
+            EC,
+            EC,
           ]);
         }
 
