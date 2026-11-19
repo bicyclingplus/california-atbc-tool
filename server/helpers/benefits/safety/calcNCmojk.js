@@ -1,5 +1,3 @@
-import { createRequire } from "module";
-
 import {
 	FUNCTIONAL_CLASSES,
 	VOLUMES,
@@ -11,9 +9,8 @@ import calcShare from '../calcShare.js';
 import c from '../../collector.js';
 import getElement from '../getElement.js';
 
-const require = createRequire(import.meta.url);
-const quantitative = require('../../../data/quantitative.json');
-const travel_volume = require('../../../data/travel_volume.json');
+import quantitative from "../../../data/quantitative.json" with { type: "json" };
+import travel_volume from "../../../data/travel_volume.json" with { type: "json" };
 
 const calcNCmojk = (
   ECmoj,
@@ -197,9 +194,7 @@ const calcNCmojk = (
     }
   }
 
-  const blah = 1 + Math.pow(total, POWER_SAFETY_IN_NUMBERS);
-
-  const NCmojk = ECmoj * blah * CRFmojk;
+  const NCmojk = ECmoj * (1 + Math.pow(total, POWER_SAFETY_IN_NUMBERS)) * CRFmojk;
 
   // console.log('ECmoj', ECmoj)
   // console.log('m', m)
