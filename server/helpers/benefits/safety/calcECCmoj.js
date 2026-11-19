@@ -1,4 +1,3 @@
-import { createRequire } from "module";
 import * as turf from "@turf/turf";
 
 import {
@@ -9,8 +8,7 @@ import {
   POWER_SAFETY_IN_NUMBERS,
 } from '../constants.js';
 
-const require = createRequire(import.meta.url);
-const alpha_lookup = require('../../../data/alpha_lookup.json');
+import alpha_lookup from "../../../data/alpha_lookup.json" with { type: "json" };
 
 const FEET_PER_KM = 3280.84;
 const FEET_PER_MI = 5280;
