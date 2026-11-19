@@ -39,7 +39,7 @@ const StartModal = (props) => {
         <p><a href="/Caltrans ATP BC Tool Technical Documentation Final Draft (v2).pdf" target="_blank" rel="noreferrer">Technical Documentation</a></p>
         <p><a href="/Litreview.pdf" target="_blank" rel="noreferrer">Literature Review</a></p>
 
-        <p className="mt-4">Last updated August 20, 2026</p>
+        <p className="mt-4">Last updated November 18, 2026</p>
 
         <Tabs
           defaultActiveKey="new"
