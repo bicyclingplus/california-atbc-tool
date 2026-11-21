@@ -8,6 +8,7 @@ import {
 } from './constants.js';
 
 import calcShare from './calcShare.js';
+import calcLength from "./safety/calcLength.js";
 import getElement from './getElement.js';
 import c from '../collector.js';
 
@@ -33,6 +34,8 @@ const _calcTravelMode = (
   existingTravel,
   project_length,
   num_intersections) => {
+
+  const length_to_use = calcLength(selectedInfrastructure, project_length);
 
   const travel = {};
 
@@ -78,7 +81,7 @@ const _calcTravelMode = (
       }
 
       const share = calcShare(
-        element, value, project_length, num_intersections);
+        element, value, length_to_use, num_intersections);
 
       // calculate the increase in travel for this benefit
       // using the benefit percentage, the existing travel,
