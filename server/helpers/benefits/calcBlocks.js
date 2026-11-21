@@ -40,17 +40,14 @@ const _getFeatureBlocks = async (features) => {
 
 const _lengthWeightedAverage = (way, blocks) => {
 
-  // (length units cancel so the default
-  // unit is fine)
-  const wayLength = turf.length(way);
-  let total = 0;
+  const totals = Object.fromEntries(
+    Object.entries(blocks[0].properties).map(el => [el[0], 0])
+  );
 
   // add each block's value multiplied by
   // the length of the part of the way that
   // passes through it
   for(const block of blocks) {
-
-    const val = block.properties.pred_bike_vol_newpath;
 
     // split the LineString of the way by the
     // MultiPolygon of the block
@@ -72,12 +69,26 @@ const _lengthWeightedAverage = (way, blocks) => {
       // (length units cancel so the default
       // unit is fine)
       const segmentLength = turf.length(segment);
-      total += val * segmentLength;
+
+      for(const[key, value] of Object.entries(block.properties)) {
+        totals[key] += value * segmentLength;
+      }
     }
   }
 
+  // (length units cancel so the default
+  // unit is fine)
+  const wayLength = turf.length(way);
+
   // divide by the total length of the way
-  return total / wayLength;
+  Object.keys(totals).forEach(key => {
+    totals[key] /= wayLength;
+  });
+
+  way.properties = {
+    ...way.properties,
+    ...totals,
+  };
 };
 
 // decorate the user created ways and intersections
@@ -101,16 +112,19 @@ const calcBlocks = async (ways, intersections) => {
     // if the way is entirely within a single block
     // use that block's value directly
     if(currentWayBlocks.length === 1) {
-      val = currentWayBlocks[0].properties.pred_bike_vol_newpath;
+      way.properties = {
+        ...way.properties,
+        ...currentWayBlocks[0],
+      };
     }
 
     // otherwise do a length weighted average of each block's
     // value that the way goes through
     else {
-      val = _lengthWeightedAverage(way, currentWayBlocks);
+      _lengthWeightedAverage(way, currentWayBlocks);
     }
 
-    way.properties.pred_bike_vol = val;
+    way.properties.pred_bike_vol = way.properties.pred_bike_vol_newpath;
 
     // constants
     way.properties.functional = "Local Road";
