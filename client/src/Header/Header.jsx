@@ -3,7 +3,7 @@ import { NavLink } from "react-router-dom";
 
 import './Header.css';
 import atrc_logo from '../assets/atrc_logo.png';
-import bp_logo from '../assets/logo_bicyclingplus_revised20220623.png';
+import bp_logo from '../assets/logo_bicyclingplus_revised20220623_45.png';
 
 // const Modal = require('bootstrap/js/dist/modal');
 
