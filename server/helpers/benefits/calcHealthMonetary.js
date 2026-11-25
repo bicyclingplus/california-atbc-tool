@@ -68,7 +68,7 @@ const _calc = (
 ) => {
 
   // value of a DALY for the project county
-  const DALY_value = VALUE_STATISTICAL_LIFE / county_life_expectancy;
+  const DALY_value = VALUE_STATISTICAL_LIFE / (county_life_expectancy - 40);
 
   // project weekly mmet per capita by mode
   let bike_mmet_cap, walk_mmet_cap;
