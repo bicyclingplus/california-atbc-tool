@@ -40,7 +40,7 @@ const _calc_DALYs_recovered = (
 
         // I'm guessing incidence is per 100,000 people
         const baseline = (incidence / 1e5) * pop_factor * pop * PROP_INSUF_ACTIVE;
-        const avoided = baseline * (base_PAF[cause] - mode_PAF[cause]);
+        const avoided = baseline * (1 - (mode_PAF[cause] / base_PAF[cause]));
         const recovered = avoided * daly_per_case;
 
         DALYs_recovered[cause][age][sex] = recovered;
@@ -68,7 +68,7 @@ const _calc = (
 ) => {
 
   // value of a DALY for the project county
-  const DALY_value = VALUE_STATISTICAL_LIFE / county_life_expectancy;
+  const DALY_value = VALUE_STATISTICAL_LIFE / (county_life_expectancy - 40);
 
   // project weekly mmet per capita by mode
   let bike_mmet_cap, walk_mmet_cap;
