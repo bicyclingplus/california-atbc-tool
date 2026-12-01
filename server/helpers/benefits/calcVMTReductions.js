@@ -1,27 +1,22 @@
 import {
     ESTIMATES,
-    CARPOOL_FACTOR,
     TRANSIT_FACTOR,
     TRANSIT_WALK_FRACTION,
 } from './constants.js';
 
-const _calcBike = (travel) => {
-  return (
-    travel *
-    CARPOOL_FACTOR
-  );
-};
-
 const _calcPed = (travel, transit) => {
-  return ((
-    travel *
-    CARPOOL_FACTOR *
-    (1 - TRANSIT_WALK_FRACTION[transit])
-  ) + (
-    travel *
-    TRANSIT_WALK_FRACTION[transit] *
-    TRANSIT_FACTOR
-  ));
+  return (
+    (
+      travel *
+      (1 - TRANSIT_WALK_FRACTION[transit])
+    )
+    +
+    (
+      travel *
+      TRANSIT_WALK_FRACTION[transit] *
+      TRANSIT_FACTOR
+    )
+  );
 };
 
 const calcVMTReductions = (travel, transit, population) => {
@@ -33,7 +28,7 @@ const calcVMTReductions = (travel, transit, population) => {
 
   for(const estimate of ESTIMATES) {
     const combined = (
-      _calcBike(travel.bike.carShift[estimate]) +
+      travel.bike.carShift[estimate] +
       _calcPed(travel.pedestrian.carShift[estimate], transit)
     );
 
