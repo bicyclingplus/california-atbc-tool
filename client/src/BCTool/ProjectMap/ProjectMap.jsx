@@ -11,7 +11,7 @@ import './ProjectMap.css';
 // smallest zoom level at which we still display
 // features on the map
 // any less and we display a warning instead
-const ZOOM_CUTOFF = 17;
+const ZOOM_CUTOFF = 16;
 const MAX_ZOOM = 20;
 
 // leaflet-spin loads spin.js and leaflet
