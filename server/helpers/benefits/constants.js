@@ -48,24 +48,24 @@ const EMISSION_TYPES = [
 
 // TRAVEL
 
-const INDUCED_TRAVEL = {
-    bicycling: 11.8,
-    walking: 10.98,
+const CAR_SHIFT = {
+    bicycling: 10.0,
+    walking: 6.0,
 };
 
 const ROUTE_SHIFT = {
-    bicycling: 58.81,
-    walking: 7.73,
+    bicycling: 59.0,
+    walking: 70.0,
 };
 
-const CAR_SHIFT = {
-    bicycling: 17.64,
-    walking: 33.3,
+const INDUCED_TRAVEL = {
+    bicycling: 15.0,
+    walking: 22.0,
 };
 
 const OTHER_SHIFT = {
-    bicycling: 11.75,
-    walking: 47.99,
+    bicycling: 16.0,
+    walking: 2.0,
 };
 
 // WEIGHTING
