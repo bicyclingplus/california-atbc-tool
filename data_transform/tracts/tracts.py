@@ -39,7 +39,7 @@ collection_name.delete_many({})
 collection_name.drop_indexes()
 
 indexes = [
-    IndexModel(['geometry', GEOSPHERE]),
+    IndexModel([('geometry', GEOSPHERE)]),
     IndexModel('properties.GEOID', unique=True),
 ]
 

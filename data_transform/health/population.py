@@ -46,6 +46,8 @@ with open(os.path.join('input', input_file)) as infile:
 
         geoid = r[headers.index('GEO_ID')]
 
+        geoid = f"0{geoid}"
+
         data[geoid] = {}
 
         for age in ages:
