@@ -28,21 +28,52 @@ const calcReach = async (
       .find(waysQuery)
       .toArray();
 
-    const intersectionsQuery = {
-      'properties.node_id': {
-        '$in': selectedIntersectionIds,
+    const selectedIntersectionsQuery = {
+      "properties.node_id": {
+        "$in": selectedIntersectionIds,
       },
     };
 
     const selectedIntersections = await db
       .collection('intersections')
-      .find(intersectionsQuery)
+      .find(selectedIntersectionsQuery)
+      .toArray();
+
+    const adjacentIntersectionIds = [];
+
+    for(const way of selectedWays) {
+      adjacentIntersectionIds.push(way.properties.source);
+      adjacentIntersectionIds.push(way.properties.target);
+    }
+
+    const uniqueAdjacentIntersectionIds = [
+      ...new Set(adjacentIntersectionIds),
+    ];
+
+    const adjacentIntersectionsQuery = {
+      "$and": [
+        {
+          "properties.node_id": {
+            '$in': uniqueAdjacentIntersectionIds,
+          },
+        },
+        {
+          "properties.legs": {
+            '$in': ["3", "4+"],
+          },
+        },
+      ]
+    };
+
+    const adjacentIntersections = await db
+      .collection('intersections')
+      .find(adjacentIntersectionsQuery)
       .toArray();
 
     const totalLength = calcProjectLength(selectedWays, userWays);
 
     const totalIntersections = (
-      selectedIntersections.length +
+      adjacentIntersections.length +
       userIntersections.length
     );
 
