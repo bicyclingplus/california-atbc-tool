@@ -122,7 +122,8 @@ const LOCATION_TYPES = ['intersection', 'roadway'];
 const VOLUMES = ['low', 'medium', 'high'];
 const OUTCOMES = ['crash', 'injury', 'death'];
 
-const VALUE_STATISTICAL_LIFE = 13700000;
+// USDOT 2025 (USD)
+const VALUE_STATISTICAL_LIFE = 14_200_000;
 const SCC_GROWTH_RATE = 0.02;
 const AVG_BIKE_DIST = 1.9;
 const AVG_WALK_DIST = 0.55;
