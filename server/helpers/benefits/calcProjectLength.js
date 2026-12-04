@@ -8,14 +8,9 @@ const calcProjectLength = (selectedWays, userWays) => {
 	let network_length = 0;
 	let user_length = 0;
 
-	for(let way of selectedWays) {
-		let l = turf.length(way); // km
-
-		// currently no doubling for two way roads,
-    	// see client/src/BCTool/ProjectMap/ProjectMap.js:L210
-		// if(way.properties.one_way_ca === '0') {
-		// 	l *= 2; // km
-		// }
+	for(const way of selectedWays) {
+		// all network ways are assumed to be two way
+		const l = turf.length(way) * 2; // km
 
 		c.put('reach', 'ways', ['network', l * FEET_PER_KM]); // feet
 		network_length += l; // km
@@ -23,10 +18,11 @@ const calcProjectLength = (selectedWays, userWays) => {
 
 	c.put('reach', 'ways', ['network total', network_length * FEET_PER_KM]); // feet
 
-	for(let way of userWays) {
+	for(const way of userWays) {
 		let l = turf.length(way); // km
 
-		if(way.properties.one_way_ca) {
+		// user ways can be added as one way or two way
+		if(!way.properties.one_way_ca) {
 			l *= 2; // km
 		}
 

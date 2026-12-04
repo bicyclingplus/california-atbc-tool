@@ -91,6 +91,29 @@ const _lengthWeightedAverage = (way, blocks) => {
   };
 };
 
+const _simpleAverage = (feature, blocks) => {
+  const totals = Object.fromEntries(
+    Object.entries(blocks[0].properties).map(el => [el[0], 0])
+  );
+
+  // add each block's value
+  for(const block of blocks) {
+    for(const[key, value] of Object.entries(block.properties)) {
+      totals[key] += value;
+    }
+  }
+
+  // divide by the number of blocks
+  Object.keys(totals).forEach(key => {
+    totals[key] /= blocks.length;
+  });
+
+  feature.properties = {
+    ...feature.properties,
+    ...totals,
+  };
+}
+
 // decorate the user created ways and intersections
 // with the properties necessary for the calculations
 // that for network selections would come directly
@@ -107,14 +130,12 @@ const calcBlocks = async (ways, intersections) => {
 
     const currentWayBlocks = wayBlocks[index];
 
-    let val;
-
     // if the way is entirely within a single block
     // use that block's value directly
     if(currentWayBlocks.length === 1) {
       way.properties = {
         ...way.properties,
-        ...currentWayBlocks[0],
+        ...currentWayBlocks[0].properties,
       };
     }
 
@@ -124,12 +145,8 @@ const calcBlocks = async (ways, intersections) => {
       _lengthWeightedAverage(way, currentWayBlocks);
     }
 
+    // rename for downstream
     way.properties.pred_bike_vol = way.properties.pred_bike_vol_newpath;
-
-    // constants
-    way.properties.functional = "Local Road";
-    way.properties.pedestrian_exposure_class = "High";
-    way.properties.bicycle_exposure_class = "High";
   }
 
   // then we set pred_ped_vol on intersections
@@ -137,12 +154,13 @@ const calcBlocks = async (ways, intersections) => {
   for(const [index, intersection] of intersections.entries()) {
     const currentIntersectionBlocks = intersectionBlocks[index];
 
-    let val;
-
     // if the intersection is entirely within a single block
     // use that block's value directly
     if(currentIntersectionBlocks.length === 1) {
-      val = currentIntersectionBlocks[0].properties.pred_ped_vol_newpath;
+      intersection.properties = {
+        ...intersection.properties,
+        ...currentIntersectionBlocks[0].properties,
+      };
     }
 
     // otherwise do a straight average of the blocks
@@ -151,21 +169,21 @@ const calcBlocks = async (ways, intersections) => {
     // overlap between the block MultiPolygons and the
     // intersection is placed precisely there)
     else {
-      const total = currentIntersectionBlocks.reduce(
-        (acc, cur) => acc + cur.properties.pred_ped_vol_newpath, 0);
-      val = total / currentIntersectionBlocks.length;
+      _simpleAverage(intersection, currentIntersectionBlocks);
     }
 
-    intersection.properties.pred_ped_vol = val;
-
-    // constants
-    intersection.properties.functional = "Local Road";
-    intersection.properties.pedestrian_exposure_class = "High";
-    intersection.properties.bicycle_exposure_class = "High";
+    // rename for downstream
+    intersection.properties.pred_ped_vol = intersection.properties.pred_ped_vol_newpath;
   }
 
   // then we need to set the intersection prop on ways
   // and vice versa
+  // NOTE:
+  // an intersection can only end up connected if it
+  // was automatically added at the start/end of a user way
+  // maybe there needs to be some sort of radius check to find
+  // other ways that are close enough to consider connected?
+  // what about connections to network intersections by distance?
 
   // set the walk value for ways to the average
   // of connected intersections
@@ -177,6 +195,9 @@ const calcBlocks = async (ways, intersections) => {
 
   // for intersections, avg of the prop of the
   // connected ways
+  // NOTE:
+  // currently there cannot be more than one connected user way
+  // per user intersection
   for(const intersection of intersections) {
 
     if(!intersection.properties.parent) {
