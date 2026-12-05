@@ -113,6 +113,8 @@ const TRANSIT_WALK_FRACTION = {
   none: 0.0,
 };
 
+// SAFETY
+
 // p power representing the safety in numbers effect
 const POWER_SAFETY_IN_NUMBERS = 0.4;
 const FUNCTIONAL_CLASSES = ['major_road', 'minor_road', 'local'];
@@ -122,9 +124,10 @@ const LOCATION_TYPES = ['intersection', 'roadway'];
 const VOLUMES = ['low', 'medium', 'high'];
 const OUTCOMES = ['crash', 'injury', 'death'];
 
+// MONETARY
+
 // USDOT 2025 (USD)
 const VALUE_STATISTICAL_LIFE = 14_200_000;
-const SCC_GROWTH_RATE = 0.02;
 const AVG_BIKE_DIST = 1.9;
 const AVG_WALK_DIST = 0.55;
 const MMET_BASE = 2.43;
@@ -178,7 +181,6 @@ export {
     OUTCOMES,
 
     VALUE_STATISTICAL_LIFE,
-    SCC_GROWTH_RATE,
     AVG_BIKE_DIST,
     AVG_WALK_DIST,
     MMET_BASE,

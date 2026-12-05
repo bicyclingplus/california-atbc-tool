@@ -1,12 +1,13 @@
 import {
   DISCOUNT_RATE,
   VALUE_STATISTICAL_LIFE,
-  SCC_GROWTH_RATE,
   ESTIMATES,
 } from './constants.js';
 
 import air_quality_monetary from "../../data/air_quality_monetary.json" with { type: "json" };
 import ghg_monetary from "../../data/ghg_monetary.json" with { type: "json" };
+
+const GRAMS_PER_KG = 1E6;
 
 const _calc_monetary = (
   project_year,
@@ -14,7 +15,7 @@ const _calc_monetary = (
   reduction_grams,
   lookup,
 ) => {
-  const reduction_tons = reduction_grams / 1E6;
+  const reduction_tons = reduction_grams / GRAMS_PER_KG;
 
   // independent of outer sum, so precalculate it
   let denominator = 0;

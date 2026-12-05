@@ -1,5 +1,4 @@
 import {
-  VALUE_STATISTICAL_LIFE,
   ESTIMATES,
   MMET_BASE,
   MMET_CAP,
@@ -50,6 +49,9 @@ const _calc_DALYs_recovered = (
   return DALYs_recovered;
 };
 
+const DAYS_PER_YEAR = 365;
+const DAYS_PER_WEEK = 7;
+
 // acronyms
 // GBD Global Burden of Disease
 // DALY Disability Adjusted Life Year
@@ -71,7 +73,7 @@ const _calc = (
 
   // protect against division by zero
   if(bike_pop !== 0) {
-    bike_mmet_cap = (bike_mmet / (365 * bike_pop)) * 7;
+    bike_mmet_cap = (bike_mmet / (DAYS_PER_YEAR * bike_pop)) * DAYS_PER_WEEK;
   }
   else {
     bike_mmet_cap = 0;
@@ -79,7 +81,7 @@ const _calc = (
 
   // protect against division by zero
   if(walk_pop !== 0) {
-    walk_mmet_cap = (walk_mmet / (365 * walk_pop)) * 7;
+    walk_mmet_cap = (walk_mmet / (DAYS_PER_YEAR * walk_pop)) * DAYS_PER_WEEK;
   }
   else {
     walk_mmet_cap = 0;
