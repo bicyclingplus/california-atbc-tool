@@ -2,7 +2,7 @@ import os
 import csv
 import json
 
-input_file = 'IHME-GBD_2023_DATA-bike-ped.csv'
+input_file = 'gbd_switrs_safety_by_age_sex.csv'
 output_file = 'bike_ped_burden.json'
 
 data = {}
@@ -46,6 +46,9 @@ for cause in data:
             dalys_key = "DALYs (Disability-Adjusted Life Years)"
             dalys = data[cause][age][sex][dalys_key]
 
+            ylds_key = "YLDs (Years Lived with Disability)"
+            ylds = data[cause][age][sex][ylds_key]
+
             # assume incidence of zero if a row did not exist
             # for a paticular cause/age/sex
             try:
@@ -55,9 +58,14 @@ for cause in data:
 
             # default to zero in the case of division by zero
             daly_per_case = dalys / incidence if incidence > 0 else 0
+            yld_per_case = ylds / incidence if incidence > 0 else 0
+
+            w_sam = data[cause][age][sex]["w_sam"]
 
             transformed[cause][age][sex] = {
                 'daly_per_case': daly_per_case,
+                'yld_per_case': yld_per_case,
+                'w_sam': w_sam
             }
 
 json.dump(transformed, open(os.path.join('output', output_file), 'w'))
