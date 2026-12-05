@@ -1,4 +1,7 @@
-import { ESTIMATES } from './constants.js';
+import {
+  ESTIMATES,
+  VALUE_STATISTICAL_LIFE,
+} from './constants.js';
 
 import calcEmissionsMonetary from './calcEmissionsMonetary.js';
 import calcHealthMonetary from './calcHealthMonetary.js';
@@ -29,7 +32,8 @@ const calcMonetary = async (
     benefits.emissions,
   );
 
-  const county_life_expectancy = life_expectancy[county];
+  const Vdaly = VALUE_STATISTICAL_LIFE / (life_expectancy[county] - 40);
+
   const tracts = await calcTracts(userWays, userIntersections, reach);
   const bike_pop_factors = calcPopFactors(tracts.bike);
   const walk_pop_factors = calcPopFactors(tracts.walk);
@@ -37,7 +41,7 @@ const calcMonetary = async (
   // uses travel and health benefits as inputs
   monetary.health = calcHealthMonetary(
     timeframe,
-    county_life_expectancy,
+    Vdaly,
     benefits.population,
     benefits.health.mmet,
     bike_pop_factors,
@@ -45,11 +49,9 @@ const calcMonetary = async (
   );
 
   monetary.safety = calcSafetyMonetary(
-    timeframe,
-    county_life_expectancy,
+    Vdaly,
     benefits.safetyQuantitative.diff,
-    bike_pop_factors,
-    walk_pop_factors,
+    timeframe,
   );
 
   monetary.total = {};

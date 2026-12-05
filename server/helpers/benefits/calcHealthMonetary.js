@@ -6,7 +6,6 @@ import {
   PROP_INSUF_ACTIVE,
 } from './constants.js';
 
-import calc_pop_factors from './calcPopFactors.js';
 import calcDiscount from './calcDiscount.js';
 
 import relative_risk from "../../data/relative_risk.json" with { type: "json" };
@@ -58,7 +57,7 @@ const _calc_DALYs_recovered = (
 // MMET Marginal Metabolic Equivalent of Task
 const _calc = (
   project_time_frame,
-  county_life_expectancy,
+  Vdaly,
   bike_pop,
   walk_pop,
   bike_mmet,
@@ -66,9 +65,6 @@ const _calc = (
   bike_pop_factors,
   walk_pop_factors,
 ) => {
-
-  // value of a DALY for the project county
-  const DALY_value = VALUE_STATISTICAL_LIFE / (county_life_expectancy - 40);
 
   // project weekly mmet per capita by mode
   let bike_mmet_cap, walk_mmet_cap;
@@ -133,8 +129,8 @@ const _calc = (
 
   // DALY benefit
   // this is USD
-  const bike_DALY_benefit = bike_DALYs * DALY_value;
-  const walk_DALY_benefit = walk_DALYs * DALY_value;
+  const bike_DALY_benefit = bike_DALYs * Vdaly;
+  const walk_DALY_benefit = walk_DALYs * Vdaly;
 
   // project total
   const project_DALY_benefit = bike_DALY_benefit + walk_DALY_benefit;
@@ -148,7 +144,7 @@ const _calc = (
 
 const calc = (
   project_time_frame,
-  county_life_expectancy,
+  Vdaly,
   population,
   health_benefits,
   bike_pop_factors,
@@ -165,7 +161,7 @@ const calc = (
 
     const result = _calc(
       project_time_frame,
-      county_life_expectancy,
+      Vdaly,
       population.increase.bike[estimate],
       population.increase.pedestrian[estimate],
       health_benefits.bike[estimate],

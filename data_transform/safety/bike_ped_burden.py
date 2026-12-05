@@ -43,9 +43,6 @@ for cause in data:
             if age not in transformed[cause]:
                 transformed[cause][age] = {}
 
-            dalys_key = "DALYs (Disability-Adjusted Life Years)"
-            dalys = data[cause][age][sex][dalys_key]
-
             ylds_key = "YLDs (Years Lived with Disability)"
             ylds = data[cause][age][sex][ylds_key]
 
@@ -57,15 +54,36 @@ for cause in data:
                 incidence = 0
 
             # default to zero in the case of division by zero
-            daly_per_case = dalys / incidence if incidence > 0 else 0
             yld_per_case = ylds / incidence if incidence > 0 else 0
 
             w_sam = data[cause][age][sex]["w_sam"]
 
             transformed[cause][age][sex] = {
-                'daly_per_case': daly_per_case,
                 'yld_per_case': yld_per_case,
                 'w_sam': w_sam
             }
 
-json.dump(transformed, open(os.path.join('output', output_file), 'w'))
+# json.dump(transformed, open(os.path.join('output', output_file), 'w'))
+
+totals = {}
+
+for cause in transformed:
+
+    total = 0
+
+    for age in transformed[cause]:
+        for sex in transformed[cause][age]:
+
+            w_sam = transformed[cause][age][sex]["w_sam"]
+            yld_per_case = transformed[cause][age][sex]["yld_per_case"]
+
+            total += w_sam * yld_per_case
+
+    totals[cause] = total
+
+
+print("const MODE_SHARE_YLD_PER_INJURY = {")
+print(f"    bike: {totals["Cyclist road injuries"]},")
+print(f"    walk: {totals["Pedestrian road injuries"]},")
+print("};")
+
