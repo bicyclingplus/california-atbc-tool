@@ -56,34 +56,12 @@ for cause in data:
             # default to zero in the case of division by zero
             yld_per_case = ylds / incidence if incidence > 0 else 0
 
-            w_sam = data[cause][age][sex]["w_sam"]
+            transformed[cause][age][sex] = yld_per_case
 
-            transformed[cause][age][sex] = {
-                'yld_per_case': yld_per_case,
-                'w_sam': w_sam
-            }
+transformed['bicycling'] = transformed['Cyclist road injuries']
+transformed['walking'] = transformed['Pedestrian road injuries']
 
-# json.dump(transformed, open(os.path.join('output', output_file), 'w'))
+del transformed['Cyclist road injuries']
+del transformed['Pedestrian road injuries']
 
-totals = {}
-
-for cause in transformed:
-
-    total = 0
-
-    for age in transformed[cause]:
-        for sex in transformed[cause][age]:
-
-            w_sam = transformed[cause][age][sex]["w_sam"]
-            yld_per_case = transformed[cause][age][sex]["yld_per_case"]
-
-            total += w_sam * yld_per_case
-
-    totals[cause] = total
-
-
-print("const MODE_SHARE_YLD_PER_INJURY = {")
-print(f"    bike: {totals["Cyclist road injuries"]},")
-print(f"    walk: {totals["Pedestrian road injuries"]},")
-print("};")
-
+json.dump(transformed, open(os.path.join('output', output_file), 'w'))

@@ -2,10 +2,11 @@ import {
   VALUE_STATISTICAL_LIFE,
   ESTIMATES,
   MODES,
-  MODE_SHARE_YLD_PER_INJURY,
 } from './constants.js';
 
 import calcDiscount from './calcDiscount.js';
+
+import bike_ped_burden from "../../data/bike_ped_burden.json" with { type: "json" };
 
 const _calc = (
   OCmok,
@@ -34,21 +35,42 @@ const calc = (
   Vdaly,
   safety_benefits,
   project_time_frame,
+  bike_pop_factors,
+  walk_pop_factors,
 ) => {
+
+  const pop_factors = {
+    bicycling: bike_pop_factors,
+    walking: walk_pop_factors,
+  };
+
+  const mode_share_yld_per_injury = {};
+
+  for(const mode of MODES) {
+    mode_share_yld_per_injury[mode] = 0;
+
+    for(const age in pop_factors[mode]) {
+      for(const sex in pop_factors[mode][age]) {
+        const pop_factor = pop_factors[mode][age][sex];
+        const yld_per_case = bike_ped_burden[mode][age][sex];
+        const current = pop_factor * yld_per_case;
+
+        mode_share_yld_per_injury[mode] += current;
+      }
+    }
+  }
 
   // Monetized value per mode m and outcome o
   // e.g. VOmo.bike.injury is USD per bike injury
   // Vdaly varies by county
-  const VOmo = {
-    bicycling: {
-      injury: Vdaly * MODE_SHARE_YLD_PER_INJURY.bicycling,
+  const VOmo = {};
+
+  for(const mode of MODES) {
+    VOmo[mode] = {
+      injury: Vdaly * mode_share_yld_per_injury[mode],
       death: VALUE_STATISTICAL_LIFE,
-    },
-    walking: {
-      injury: Vdaly * MODE_SHARE_YLD_PER_INJURY.walking,
-      death: VALUE_STATISTICAL_LIFE,
-    },
-  };
+    }
+  }
 
   const monetary = {};
 

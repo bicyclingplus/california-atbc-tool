@@ -135,16 +135,6 @@ const MMET_CAP = 10;
 const PROP_SUFF_ACTIVE = 0.163;
 const PROP_INSUF_ACTIVE = 1 - PROP_SUFF_ACTIVE;
 
-// sum of w_sam * d_sam over age and sex
-// pretty sure these are just constants
-// no part of the input is involved here
-// not sure what this represents or what
-// to call it
-const MODE_SHARE_YLD_PER_INJURY = {
-    bicycling: 0.14378713123933012,
-    walking: 0.2528477260780038,
-};
-
 export {
     SCALING_FACTORS,
     ESTIMATES,
@@ -186,5 +176,4 @@ export {
     MMET_BASE,
     MMET_CAP,
     PROP_INSUF_ACTIVE,
-    MODE_SHARE_YLD_PER_INJURY,
 };

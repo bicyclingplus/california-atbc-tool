@@ -1,9 +1,65 @@
 import { expect, test } from 'vitest';
 
+import {
+  MongoClient,
+} from 'mongodb';
+
+import dotenv from 'dotenv';
+
 import calcVdaly from './calcVdaly.js';
 import calcSafetyMonetary from './calcSafetyMonetary.js';
+import calcPopFactors from './calcPopFactors.js';
+
+dotenv.config();
 
 test('safety output matches R script', async () => {
+
+  const client = new MongoClient(process.env.MONGO_URI);
+
+  const bike_tracts = await client
+    .db('bctool')
+    .collection('tracts')
+    .find(
+      {
+        "properties.GEOID": {
+          "$in": [
+            "06089010300",
+            "06089011300",
+            "06089010803",
+            "06089010900",
+          ],
+        },
+      }
+    )
+    .project(
+      {
+        "properties": 1,
+      }
+    )
+    .toArray();
+
+  const bike_pop_factors = calcPopFactors(bike_tracts);
+
+  const walk_tracts = await client
+    .db('bctool')
+    .collection('tracts')
+    .find(
+      {
+        "properties.GEOID": {
+          "$in": [
+            "06089011300",
+          ],
+        },
+      }
+    )
+    .project(
+      {
+        "properties": 1,
+      }
+    )
+    .toArray();
+
+  const walk_pop_factors = calcPopFactors(walk_tracts);
 
   // inputs
   const project_time_frame = 20;
@@ -41,6 +97,8 @@ test('safety output matches R script', async () => {
     Vdaly,
     safety_benefits,
     project_time_frame,
+    bike_pop_factors,
+    walk_pop_factors,
   );
 
   expect(result.lower).toBeCloseTo(285506.168999227, 8);

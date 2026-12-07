@@ -49,6 +49,8 @@ const calcMonetary = async (
     Vdaly,
     benefits.safetyQuantitative.diff,
     timeframe,
+    bike_pop_factors,
+    walk_pop_factors,
   );
 
   monetary.total = {};
