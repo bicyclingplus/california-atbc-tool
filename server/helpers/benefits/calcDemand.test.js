@@ -151,3 +151,67 @@ test('selected, isolated intersections DO contribute', async () => {
   expect(demand2.bike).toBeGreaterThan(demand1.bike);
   expect(demand2.pedestrian).toBeGreaterThan(demand1.pedestrian);
 });
+
+test('user ways affect project length', async () => {
+  const reach1 = await calcReach(
+    selectedWayIds,
+    [],
+    [],
+    [],
+  );
+
+  const {
+    selectedWays: selectedWays1,
+    selectedIntersections: selectedIntersections1,
+    totalLength: totalLength1,
+  } = reach1;
+
+  const demand1 = await calcDemand(
+    selectedWays1,
+    selectedIntersections1,
+    totalLength1,
+  );
+
+  const reach2 = await calcReach(
+    selectedWayIds,
+    [],
+    [
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              -121.7864298883058,
+              38.55264262533291,
+            ],
+            [
+              -121.7850673090393,
+              38.552936286444925,
+            ],
+          ],
+        },
+        "properties": {
+          "id": "dcf229d3-d729-4d41-a383-df23b0ea25d1",
+          "one_way_ca": false,
+        },
+      }
+    ],
+    [],
+  );
+
+  const {
+    selectedWays: selectedWays2,
+    selectedIntersections: selectedIntersections2,
+    totalLength: totalLength2,
+  } = reach2;
+
+  const demand2 = await calcDemand(
+    selectedWays2,
+    selectedIntersections2,
+    totalLength2,
+  );
+
+  expect(demand2.bike).toBeLessThan(demand1.bike);
+  expect(demand2.pedestrian).toBeLessThan(demand1.pedestrian);
+});
