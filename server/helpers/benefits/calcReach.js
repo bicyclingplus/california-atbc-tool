@@ -42,8 +42,14 @@ const calcReach = async (
     const adjacentIntersectionIds = [];
 
     for(const way of selectedWays) {
-      adjacentIntersectionIds.push(way.properties.source);
-      adjacentIntersectionIds.push(way.properties.target);
+
+      if(!selectedIntersectionIds.includes(way.properties.source)) {
+        adjacentIntersectionIds.push(way.properties.source);
+      }
+
+      if(!selectedIntersectionIds.includes(way.properties.target)) {
+        adjacentIntersectionIds.push(way.properties.target);
+      }
     }
 
     const uniqueAdjacentIntersectionIds = [
@@ -73,6 +79,7 @@ const calcReach = async (
     const totalLength = calcProjectLength(selectedWays, userWays);
 
     const totalIntersections = (
+      selectedIntersections.length +
       adjacentIntersections.length +
       userIntersections.length
     );
