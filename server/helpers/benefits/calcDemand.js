@@ -31,7 +31,7 @@ const _weightBike = (project_length, total_miles) => {
     distribution.bike,
     BIKE_WEIGHT,
     project_length,
-    total_miles
+    total_miles,
   );
 };
 
@@ -40,14 +40,11 @@ const _weightPed = (project_length, total_miles) => {
     distribution.pedestrian,
     PED_WEIGHT,
     project_length,
-    total_miles
+    total_miles,
   );
 };
 
-const _adj_selected_segments_avg_length = async (intersection, selectedWays) => {
-
-  // need to get ways adjacent to selected intersections
-  // and intersections adjacent to selected ways
+const _connected_ways_avg_length = async (intersection) => {
 
   let client;
 
@@ -58,33 +55,24 @@ const _adj_selected_segments_avg_length = async (intersection, selectedWays) => 
     const database = client.db('bctool');
     const collection = database.collection('ways');
     const query = {
-      "$and": [
+      "$or": [
         {
-          "properties.edge_uid": {
-            "$in": selectedWays.map(el => el.properties.edge_uid),
-          },
+          "properties.source": intersection.properties.node_id,
         },
         {
-          "$or": [
-            {
-              "properties.source": intersection.properties.node_id,
-            },
-            {
-              "properties.target": intersection.properties.node_id,
-            },
-          ],
+          "properties.target": intersection.properties.node_id,
         },
       ],
     };
 
-    const adjacentSelectedWays = await collection.find(query).toArray();
+    const adjacentWays = await collection.find(query).toArray();
 
-    if(!adjacentSelectedWays.length) return 0;
+    if(!adjacentWays.length) return 0;
 
-    const totalLength = adjacentSelectedWays.reduce((a, b) => a + turf.length(b), 0); // km
+    const totalLength = adjacentWays.reduce((a, b) => a + turf.length(b), 0); // km
 
     // return average length
-    return (totalLength * FEET_PER_KM) / adjacentSelectedWays.length; // ft
+    return (totalLength * FEET_PER_KM) / adjacentWays.length; // ft
 
   }
   finally {
@@ -92,163 +80,74 @@ const _adj_selected_segments_avg_length = async (intersection, selectedWays) => 
   }
 };
 
-const _calcPedDemand = async (
+const calcDemand = async (
+  selectedWays,
   selectedIntersections,
-  userIntersections,
-  selectedWays,
-  userWays,
-  projectLength,
+  projectLength, // ft
 ) => {
 
-  let result = 0;
+  const projectLengthMiles = projectLength / FEET_PER_MI; // mi
 
-  // network intersection contribution
-  for(const intersection of selectedIntersections) {
-
-    const {
-      pred_ped_vol,
-    } = intersection.properties;
-
-    const adjacentSelectedWaysAvgLength = await _adj_selected_segments_avg_length(
-      intersection, selectedWays); // ft
-
-    // demand calcs all based on miles so convert feet -> miles here
-    const wmt = pred_ped_vol * (adjacentSelectedWaysAvgLength / FEET_PER_MI); // mi
-
-    result += wmt;
-  }
-
-  // user intersection contribution
-  for(const intersection of userIntersections) {
-
-    const {
-      pred_ped_vol,
-    } = intersection.properties;
-
-    const adjUserWay = userWays.find(w => w.properties.id === intersection.properties.parent);
-
-    if(!adjUserWay) {
-      continue;
-    }
-
-    let length = turf.length(adjUserWay) * FEET_PER_KM; // ft
-
-    if(!adjUserWay.properties.one_way_ca) {
-      length *= 2;
-    }
-
-    const wmt = pred_ped_vol * (length / FEET_PER_MI); // mi
-
-    result += wmt;
-  }
-
-  c.put('travel', 'existing', [
-    'walking',
-    result,
-    'removed',
-    'removed',
-  ])
-
-  // weighting
-  const projectLengthMiles = projectLength / FEET_PER_MI;
-  result = _weightPed(projectLengthMiles, result);
-
-  c.append('travel', 'existing', [
-    result,
-    'removed',,
-    'removed',
-  ])
-
-  return result;
-}
-
-const _calcBikeDemand = (
-  selectedWays,
-  userWays,
-  projectLength,
-) => {
-
-  let result = 0;
+  let bmt = 0;
+  let wmt = 0;
 
   // network way contribution
   for(const way of selectedWays) {
 
     const {
       pred_bike_vol,
+      pred_ped_vol,
     } = way.properties;
 
-    const length = turf.length(way) * FEET_PER_KM; // ft
+    // network ways are assumed to be two way
+    const length = turf.length(way) * 2 * FEET_PER_KM; // ft
 
     // demand calcs all based on miles so convert feet -> miles here
-    const bmt = pred_bike_vol * (length / FEET_PER_MI);
-
-    result += bmt;
+    bmt += pred_bike_vol * (length / FEET_PER_MI);
+    wmt += pred_ped_vol * (length / FEET_PER_MI);
   }
 
-  // user way contribution
-  for(const way of userWays) {
+  // network intersection contribution
+  // only consider isolated intersections
+  // (none of the ways connected to the
+  // intersection are selected)
+  const selectedWayIntersectionIds = [];
 
+  for(const way of selectedWays) {
+    selectedWayIntersectionIds.push(way.properties.target);
+    selectedWayIntersectionIds.push(way.properties.source);
+  }
+
+  const isolatedIntersections = [];
+
+  for(const intersection of selectedIntersections) {
+    if(!selectedWayIntersectionIds.includes(intersection.properties.node_id)) {
+      isolatedIntersections.push(intersection);
+    }
+  }
+
+  // add volume to total (multiply by the avg length of connected links)
+  for(const intersection of isolatedIntersections) {
     const {
       pred_bike_vol,
-    } = way.properties;
+      pred_ped_vol,
+    } = intersection.properties;
 
-    let length = turf.length(way) * FEET_PER_KM; // feet
-
-    if(!way.properties.one_way_ca) {
-      length *= 2;
-    }
+    // network ways are assumed to be two way
+    const length = await _connected_ways_avg_length(intersection) * 2; // ft
 
     // demand calcs all based on miles so convert feet -> miles here
-    const bmt = pred_bike_vol * (length / FEET_PER_MI);
-
-    result += bmt;
+    bmt += pred_bike_vol * (length / FEET_PER_MI);
+    wmt += pred_ped_vol * (length / FEET_PER_MI);
   }
 
-  c.put('travel', 'existing', [
-    'bicycling',
-    result,
-    'removed',
-    'removed',
-  ]);
+  bmt = _weightBike(projectLengthMiles, bmt);
+  wmt = _weightPed(projectLengthMiles, wmt);
 
-  // weighting
-  const projectLengthMiles = projectLength / FEET_PER_MI;
-  result = _weightBike(projectLengthMiles, result);
-
-  c.append('travel', 'existing', [
-    result,
-    'removed',
-    'removed',
-  ]);
-
-  return result;
-}
-
-const calcDemand = async (
-  selectedWays,
-  userWays,
-  selectedIntersections,
-  userIntersections,
-  projectLength,
-) => {
-
-  const result = {};
-
-  result.bike = _calcBikeDemand(
-    selectedWays,
-    userWays,
-    projectLength,
-  );
-
-  result.pedestrian = await _calcPedDemand(
-    selectedIntersections,
-    userIntersections,
-    selectedWays,
-    userWays,
-    projectLength,
-  );
-
-  return result;
+  return {
+    bike: bmt,
+    pedestrian: wmt,
+  };
 };
 
 export {

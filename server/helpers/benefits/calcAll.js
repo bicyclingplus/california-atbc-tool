@@ -48,9 +48,7 @@ const calcAll = async (
 
   const existingTravel = await calcDemand(
     selectedWays,
-    userWays,
     selectedIntersections,
-    userIntersections,
     totalLength,
   );
 
