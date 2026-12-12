@@ -10,7 +10,7 @@ import schemas from '../schemas/schemas.js';
 
 import calcReach from '../helpers/benefits/calcReach.js';
 import calcAll from '../helpers/benefits/calcAll.js';
-import create from '../helpers/pdf/create.js';
+import createPDF from '../helpers/pdf/create.js';
 import aggregate, {
   InvalidProjectIdError,
 } from "../helpers/aggregate.js";
@@ -36,6 +36,7 @@ const postProject = async (req, res) => {
     name,
     developer,
     cost,
+    costYear,
     timeframe,
     type,
     subtype,
@@ -72,6 +73,7 @@ const postProject = async (req, res) => {
     selectedNonInfrastructure,
     safety,
     cost,
+    costYear,
   );
 
   const {
@@ -108,6 +110,7 @@ const postProject = async (req, res) => {
       date,
       developer,
       cost,
+      costYear,
       timeframe,
       type,
       subtype,
@@ -159,7 +162,7 @@ const getProjectPDF = (req, res) => {
   res.setHeader('Content-Type', 'application/pdf');
   res.setHeader('Content-Disposition', 'attachment; filename="caltrans-bc-tool-export.pdf"');
 
-  create(req.locals.project, res);
+  createPDF(req.locals.project, res);
 };
 
 const postAggegate = async (req, res) => {

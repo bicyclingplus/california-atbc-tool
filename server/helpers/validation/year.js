@@ -1,10 +1,12 @@
-// start of application development
-const minYear = 2021;
+const minYear = 2020;
+const maxYear = 2030;
 
 const validYear = (year) => {
-	const currentYear = new Date().getFullYear();
-
-	return year <= currentYear && year >= minYear;
+	return year <= maxYear && year >= minYear;
 };
 
-export default validYear;
+export {
+	validYear as default,
+	minYear,
+	maxYear,
+}

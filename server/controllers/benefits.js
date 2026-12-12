@@ -25,6 +25,7 @@ const postBenefits = async (req, res) => {
     transit,
     safety,
     cost,
+    costYear,
 
     //elements
     selectedInfrastructure,
@@ -52,6 +53,7 @@ const postBenefits = async (req, res) => {
     selectedNonInfrastructure,
     safety,
     cost,
+    costYear,
   );
 
   if(!benefits) {

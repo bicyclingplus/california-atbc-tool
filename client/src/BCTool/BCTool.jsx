@@ -48,13 +48,13 @@ const BCTool = (props) => {
       [currentCounty.ymax, currentCounty.xmax],
     ];
 
-
     // defaults for a new project
     const project = {
       projectID: '',
       name: '',
       developer: '',
       cost: '',
+      costYear: new Date().getFullYear(),
       type: '',
       subtype: '',
       county,
@@ -95,6 +95,7 @@ const BCTool = (props) => {
         name: data.details.name,
         developer: data.details.developer,
         cost: data.details.cost,
+        costYear: data.details.costYear,
         type: data.details.type,
         subtype: data.details.subtype,
         county: data.details.county,

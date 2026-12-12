@@ -20,6 +20,7 @@ const calcMonetary = async (
   reach,
   benefits,
   cost,
+  costYear,
 ) => {
 
   const monetary = {};
@@ -67,6 +68,8 @@ const calcMonetary = async (
     monetary.total[estimate] = total;
     monetary.ratio[estimate] = total / cost;
   }
+
+  console.log(`converting monetary benefits to year ${costYear}`)
 
   // console.log(util.inspect(monetary, { showHidden: true, depth: null, colors: true }));
 

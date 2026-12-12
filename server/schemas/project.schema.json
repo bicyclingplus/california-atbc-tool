@@ -19,6 +19,9 @@
 		"cost": {
 			"type": "number"
 		},
+		"costYear": {
+			"$ref": "year.schema.json"
+		},
 		"timeframe": {
 			"$ref": "timeframe.schema.json"
 		},
@@ -71,6 +74,7 @@
 		"name",
 		"developer",
 		"cost",
+		"costYear",
 		"timeframe",
 		"type",
 		"subtype",

@@ -31,11 +31,13 @@ class SingleProject extends React.Component {
     const {
       infrastructure,
       nonInfrastructure,
+      years,
     } = dropdowns;
 
     this.state = {
       infrastructure,
       nonInfrastructure,
+      years,
       ...data,
 
       // interface default state
@@ -181,6 +183,7 @@ class SingleProject extends React.Component {
       name,
       developer,
       cost,
+      costYear,
       timeframe,
       type,
       subtype,
@@ -210,6 +213,7 @@ class SingleProject extends React.Component {
         name,
         developer,
         cost,
+        costYear,
         timeframe,
         type,
         subtype,
@@ -256,6 +260,7 @@ class SingleProject extends React.Component {
       transit,
       safety,
       cost,
+      costYear,
 
       //reach
       selectedWays,
@@ -285,6 +290,7 @@ class SingleProject extends React.Component {
         transit,
         safety,
         cost,
+        costYear,
 
         //reach
         selectedWayIds: selectedWays.map(el => el.properties.edge_uid),
@@ -333,6 +339,20 @@ class SingleProject extends React.Component {
   updateCost = (e) => {
     this.setState({
       cost: parseFloat(e.target.value),
+    }, this.updateStatuses);
+  };
+
+  updateCostYear = (e) => {
+    this.setState({
+      costYear: parseInt(e.target.value),
+      inputsChanged: true,
+    }, this.updateStatuses);
+  };
+
+  updateYear = (e) => {
+    this.setState({
+      year: parseInt(e.target.value),
+      inputsChanged: true,
     }, this.updateStatuses);
   };
 
@@ -600,6 +620,7 @@ class SingleProject extends React.Component {
             <ProjectForm name={this.state.name}
               developer={this.state.developer}
               cost={this.state.cost}
+              costYear={this.state.costYear}
               timeframe={this.state.timeframe}
               type={this.state.type}
               subtype={this.state.subtype}
@@ -608,11 +629,15 @@ class SingleProject extends React.Component {
               updateName={this.updateName}
               updateDeveloper={this.updateDeveloper}
               updateCost={this.updateCost}
+              updateCostYear={this.updateCostYear}
               updateType={this.updateType}
               updateSubtype={this.updateSubtype}
               updateTimeFrame={this.updateTimeFrame}
               updateTransit={this.updateTransit}
               updateSafety={this.updateSafety}
+              years={this.state.years}
+              year={this.state.year}
+              updateYear={this.updateYear}
             />
             <ProjectMapForm
               selection={this.state.selection}

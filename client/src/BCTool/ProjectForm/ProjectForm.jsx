@@ -14,6 +14,7 @@ class ProjectForm extends React.Component {
       name,
       developer,
       cost,
+      costYear,
       timeframe,
       type,
       subtype,
@@ -22,11 +23,15 @@ class ProjectForm extends React.Component {
       updateName,
       updateDeveloper,
       updateCost,
+      updateCostYear,
       updateType,
       updateSubtype,
       updateTimeFrame,
       updateTransit,
       updateSafety,
+      years,
+      year,
+      updateYear,
     } = this.props;
 
     let projectTypeOptions = [];
@@ -70,12 +75,38 @@ class ProjectForm extends React.Component {
             </div>
           </div>
           <div className="row mb-2">
-            <label htmlFor="project-cost" className="col-sm-4 col-form-label text-end">Project Cost *</label>
+            <label htmlFor="project-cost" className="col-sm-4 col-form-label text-end">Year of expected project opening *</label>
+            <div className="col-sm-8">
+              <select
+                className="form-select"
+                id="project-year"
+                value={year}
+                onChange={updateYear}
+              >
+                {years.map((el, idx) => <option value={el} key={idx}>{el}</option>)}
+              </select>
+            </div>
+          </div>
+          <div className="row mb-2">
+            <label htmlFor="project-cost" className="col-sm-4 col-form-label text-end">Project Cost Estimate *</label>
             <div className="col-sm-8">
               <div className="input-group">
                 <span className="input-group-text">$</span>
                 <input type="text" className="form-control" id="project-cost" value={cost} onChange={updateCost} />
               </div>
+            </div>
+          </div>
+          <div className="row mb-2">
+            <label htmlFor="project-cost" className="col-sm-4 col-form-label text-end">Cost Estimate Year *</label>
+            <div className="col-sm-8">
+              <select
+                className="form-select"
+                id="project-cost-year"
+                value={costYear}
+                onChange={updateCostYear}
+              >
+                {years.map((el, idx) => <option value={el} key={idx}>{el}</option>)}
+              </select>
             </div>
           </div>
           <div className="row mb-2">
