@@ -75,20 +75,7 @@ class ProjectForm extends React.Component {
             </div>
           </div>
           <div className="row mb-2">
-            <label htmlFor="project-cost" className="col-sm-4 col-form-label text-end">Year of expected project opening *</label>
-            <div className="col-sm-8">
-              <select
-                className="form-select"
-                id="project-year"
-                value={year}
-                onChange={updateYear}
-              >
-                {years.map((el, idx) => <option value={el} key={idx}>{el}</option>)}
-              </select>
-            </div>
-          </div>
-          <div className="row mb-2">
-            <label htmlFor="project-cost" className="col-sm-4 col-form-label text-end">Project Cost Estimate *</label>
+            <label htmlFor="project-cost" className="col-sm-4 col-form-label text-end">Project Cost *</label>
             <div className="col-sm-8">
               <div className="input-group">
                 <span className="input-group-text">$</span>
@@ -110,12 +97,25 @@ class ProjectForm extends React.Component {
             </div>
           </div>
           <div className="row mb-2">
-            <label htmlFor="project-type" className="col-sm-4 col-form-label text-end">Project Time Frame</label>
+            <label htmlFor="project-type" className="col-sm-4 col-form-label text-end">Project Time Frame *</label>
             <div className="col-md-8">
               <select id="project-time-frame" className="form-select" value={timeframe} onChange={updateTimeFrame}>
                 <option value="" disabled>-- Choose a time frame --</option>
                 <option value="1">{TIMEFRAMES[1]}</option>
                 <option value="20">{TIMEFRAMES[20]} (default)</option>
+              </select>
+            </div>
+          </div>
+          <div className="row mb-2">
+            <label htmlFor="project-cost" className="col-sm-4 col-form-label text-end">Expected Opening Year *</label>
+            <div className="col-sm-8">
+              <select
+                className="form-select"
+                id="project-year"
+                value={year}
+                onChange={updateYear}
+              >
+                {years.map((el, idx) => <option value={el} key={idx}>{el}</option>)}
               </select>
             </div>
           </div>
