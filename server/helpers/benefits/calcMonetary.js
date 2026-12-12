@@ -64,35 +64,29 @@ const calcMonetary = async (
 
   // project cost entered by the user,
   // in dollars of the cost estimate year
-  const Cs = cost;
+  const CsubS = cost;
 
   // latest year of the annual deflator stored in the tool
   const T = Math.max(...Object.keys(gdp_deflator));
 
   // GDP implicit price deflator for year T
-  const PIt = gdp_deflator[T];
+  const PIsubT = gdp_deflator[T];
   // GDP implicit price deflator for year T-1
-  const PItminus1 = gdp_deflator[T-1];
+  const PIsubTminus1 = gdp_deflator[T-1];
   // GDP implicit price deflator for year 2025
-  const PI2025 = gdp_deflator[2025];
-
+  const PIsub2025 = gdp_deflator[2025];
   // GDP implicit price deflator for year S
-  let PIs;
+  let PIsubS = gdp_deflator[S];
 
   // if it is later than T, the tool extends the
   // index from T at the most recent annual rate
   // of change
   if(S > T) {
-    PIs = PIt * Math.pow(PIt / PItminus1, S-T);
-  }
-  // if the cost estimate year is T or earlier
-  // PIs is the published annual value
-  else {
-    PIs = PIt;
+    PIsubS = PIsubT * Math.pow(PIsubT / PIsubTminus1, S-T);
   }
 
   // project cost in 2025 USD
-  const C2025 = Cs * (PI2025 / PIs);
+  const Csub2025 = CsubS * (PIsub2025 / PIsubS);
 
   monetary.total = {};
   monetary.ratio = {};
