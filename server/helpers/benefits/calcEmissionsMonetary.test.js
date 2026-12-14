@@ -1,51 +1,45 @@
 import { expect, test } from 'vitest';
 import {
-	_calc_air_quality_monetary,
-	_calc_GHG_monetary,
+  _calc_air_quality_monetary,
+  _calc_GHG_monetary,
 } from './calcEmissionsMonetary.js';
 
-// actual
-test('air quality output matches R script 1', () => {
+test('ghg 1 year', () => {
+  const result = _calc_GHG_monetary(
+    2026,
+    1,
+    1000000,
+  );
 
-	const result = _calc_air_quality_monetary(
-		2024,
-		20,
-		0.001749 * 1E6
-	);
-
-	expect(Math.round(result * 100) / 100).toBe(1251.89);
+  expect(result).toBeCloseTo(254.83, 2);
 });
 
-test('air quality output matches R script 2', () => {
+test('ghg 20 year', () => {
+  const result = _calc_GHG_monetary(
+    2026,
+    20,
+    1000000,
+  );
 
-	const result = _calc_air_quality_monetary(
-		2026,
-		20,
-		0.001749 * 1E6
-	);
-
-	expect(Math.round(result * 100) / 100).toBe(1280.63);
+  expect(result).toBeCloseTo(4264.72, 2);
 });
 
-// actual
-test('GHG output matches R script 1', () => {
+test('pm2.5 1 year', () => {
+  const result = _calc_air_quality_monetary(
+    2026,
+    1,
+    1000000,
+  );
 
-	const result = _calc_GHG_monetary(
-		2026,
-		20,
-		383.58 * 1E6
-	);
-
-	expect(Math.round(result * 100) / 100).toBe(94623.59);
+  expect(result).toBeCloseTo(760727, 0);
 });
 
-test('GHG output matches R script 2', () => {
+test('pm2.5 20 year', () => {
+  const result = _calc_air_quality_monetary(
+    2026,
+    20,
+    1000000,
+  );
 
-	const result = _calc_GHG_monetary(
-		2025,
-		20,
-		383.58 * 1E6
-	);
-
-	expect(Math.round(result * 100) / 100).toBe(92768.22);
+  expect(result).toBeCloseTo(11824091, 0);
 });

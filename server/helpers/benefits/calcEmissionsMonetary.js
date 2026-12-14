@@ -2,40 +2,15 @@ import {
   DISCOUNT_RATE,
   VALUE_STATISTICAL_LIFE,
   ESTIMATES,
+  SCC_GROWTH_RATE,
+  GRAMS_PER_METRIC_TON,
+  SCC_BASE_VALUE,
+  SCC_BASE_YEAR,
+  TOOL_TARGET_YEAR,
 } from './constants.js';
 
 import air_quality_monetary from "../../data/air_quality_monetary.json" with { type: "json" };
-import ghg_monetary from "../../data/ghg_monetary.json" with { type: "json" };
-
-const GRAMS_PER_KG = 1E6;
-
-const _calc_monetary = (
-  project_year,
-  project_time_frame,
-  reduction_grams,
-  lookup,
-) => {
-  const reduction_tons = reduction_grams / GRAMS_PER_KG;
-
-  // independent of outer sum, so precalculate it
-  let denominator = 0;
-
-  for(let t = 1; t <= project_time_frame; t++) {
-    denominator += Math.pow(1 + DISCOUNT_RATE, -t);
-  }
-
-  let total = 0;
-
-  for(let t = 1; t <= project_time_frame; t++) {
-    const numerator = reduction_tons * Math.pow(1 + DISCOUNT_RATE, -t);
-    const current_year = project_year + t - 1;
-    const factor = lookup[current_year];
-
-    total += (numerator / denominator) * factor;
-  }
-
-  return total;
-}
+import gdp_deflator from "../../data/gdp_deflator.json" with { type: "json" };
 
 const _calc_air_quality_monetary = (
   project_year,
@@ -43,31 +18,73 @@ const _calc_air_quality_monetary = (
   pm25_reduction_grams,
 ) => {
 
-  const result = _calc_monetary(
-    project_year,
-    project_time_frame,
-    pm25_reduction_grams,
-    air_quality_monetary,
-  );
+  // rename for consistency with equations
+  const O = project_year;
+  const Y = project_time_frame;
+  // also convert grams -> metric tons
+  const EsubPM25 = pm25_reduction_grams / GRAMS_PER_METRIC_TON;
 
-  return VALUE_STATISTICAL_LIFE * result;
+  let total = 0;
+
+  for(let y = 1; y <= Y; y++) {
+
+    // current calendar year
+    const tsuby = O + y - 1;
+
+    // PM 2.5 mortality factor for current year
+    const Csubtsuby = air_quality_monetary[tsuby];
+
+    total += (
+      (EsubPM25 * Csubtsuby * VALUE_STATISTICAL_LIFE)
+      /
+      Math.pow(1 + DISCOUNT_RATE, y - 1)
+    );
+  }
+
+  return total;
 };
 
 const _calc_GHG_monetary = (
   project_year,
   project_time_frame,
-  co2_reduction_grams,
+  co2e_reduction_grams,
 ) => {
 
-  return _calc_monetary(
-    project_year,
-    project_time_frame,
-    co2_reduction_grams,
-    ghg_monetary,
-  );
+  // ratio of tool target year gdp deflator
+  // to SCC base year gdp deflator
+  const D = gdp_deflator[TOOL_TARGET_YEAR] / gdp_deflator[SCC_BASE_YEAR];
+
+  // rename for consistency with equations
+  const O = project_year;
+  const Y = project_time_frame;
+  // also convert grams -> metric tons
+  const EsubCO2e = co2e_reduction_grams / GRAMS_PER_METRIC_TON;
+
+  let total = 0;
+
+  for(let y = 1; y <= Y; y++) {
+
+    // current calendar year
+    const tsuby = O + y - 1;
+
+    // convert SCC from base year dollars to
+    // target year dollars with a set growth rate
+    const SCCsubtsuby = (
+      SCC_BASE_VALUE *
+      D *
+      Math.pow(1 + SCC_GROWTH_RATE, tsuby - SCC_BASE_YEAR)
+    );
+
+    total += (
+      (EsubCO2e * SCCsubtsuby)
+      /
+      Math.pow(1 + DISCOUNT_RATE, y - 1)
+    );
+  }
+
+  return total;
 };
 
-// what output columns? just one for dollars?
 const calc = (
   project_year,
   project_time_frame,
@@ -82,7 +99,7 @@ const calc = (
   } = benefits.reductions;
 
   const {
-    equivalent: co2_reduction_grams,
+    equivalent: co2e_reduction_grams,
   } = benefits;
 
   for(const estimate of ESTIMATES) {
@@ -95,7 +112,7 @@ const calc = (
     ghg[estimate] = _calc_GHG_monetary(
       project_year,
       project_time_frame,
-      co2_reduction_grams[estimate],
+      co2e_reduction_grams[estimate],
     );
   }
 
