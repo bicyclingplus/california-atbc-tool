@@ -1,6 +1,10 @@
+import {
+  TOOL_TARGET_YEAR,
+} from './constants.js';
+
 import gdp_deflator from "../../data/gdp_deflator.json" with { type: "json" };
 
-// calculate the cost of the project in 2025 USD
+// calculate the cost of the project in target year dollars
 export default function(costYear, cost) {
 
   // cost estimate year (user input)
@@ -17,8 +21,8 @@ export default function(costYear, cost) {
   const PIsubT = gdp_deflator[T];
   // GDP implicit price deflator for year T-1
   const PIsubTminus1 = gdp_deflator[T-1];
-  // GDP implicit price deflator for year 2025
-  const PIsub2025 = gdp_deflator[2025];
+  // GDP implicit price deflator for target year
+  const PIsubtargetyear = gdp_deflator[TOOL_TARGET_YEAR];
   // GDP implicit price deflator for year S
   let PIsubS = gdp_deflator[S];
 
@@ -29,8 +33,8 @@ export default function(costYear, cost) {
     PIsubS = PIsubT * Math.pow(PIsubT / PIsubTminus1, S-T);
   }
 
-  // project cost in 2025 USD
-  const Csub2025 = CsubS * (PIsub2025 / PIsubS);
+  // project cost in target year dollars
+  const Csubtargetyear = CsubS * (PIsubtargetyear / PIsubS);
 
-  return Csub2025;
+  return Csubtargetyear;
 }

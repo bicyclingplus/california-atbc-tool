@@ -55,7 +55,7 @@ const calcMonetary = async (
     walk_pop_factors,
   );
 
-  const costAdjusted = calcCost(costYear, cost);
+  const costInTargetYearDollars = calcCost(costYear, cost);
 
   monetary.total = {};
   monetary.ratio = {};
@@ -72,7 +72,7 @@ const calcMonetary = async (
 
     // BCRk
     // benefit-cost ratio for effect size k
-    monetary.ratio[estimate] = total / costAdjusted;
+    monetary.ratio[estimate] = total / costInTargetYearDollars;
   }
 
   // console.log(util.inspect(monetary, { showHidden: true, depth: null, colors: true }));
