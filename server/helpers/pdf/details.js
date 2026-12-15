@@ -18,9 +18,9 @@ const mapProjectSubType = {
 };
 
 const mapTransitType = {
-  hubs: 'Connections to major transit hub(s)',
-  stops: 'Connections to transit stops',
-  none: 'No transit connections',
+  hubs: 'Connections to Major Transit Hub(s)',
+  stops: 'Connections to Transit Stops',
+  none: 'No Transit Connections',
 };
 
 const safetyTable = (doc, project) => {
