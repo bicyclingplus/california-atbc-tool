@@ -51,13 +51,41 @@ const calcDemand = async (
   // (not doubled for two-way)
   let L = 0;
 
-  for(const way of selectedWays) {
-    // network ways are assumed to be two way
-    const length = turf.length(way) * FEET_PER_KM; // ft
-
-    L += length / FEET_PER_MI; // mi
+  // miles traveled by mode m within
+  // the project per day
+  const M = {
+    walk: 0,
+    bike: 0,
   };
 
+  for(const way of selectedWays) {
+    const {
+      pred_bike_vol,
+      pred_ped_vol,
+    } = way.properties;
+
+    // explicitly supposed to be
+    // the one-way length (physical length)
+    const length = turf.length(way) * FEET_PER_KM / FEET_PER_MI; // mi
+
+    L += length;
+    M.walk += pred_ped_vol * length;
+    M.bike += pred_bike_vol * length;
+  };
+
+  // average daily volume of mode m
+  // on the project reach
+  const V = {
+    walk: L > 0 ? M.walk / L : 0,
+    bike: L > 0 ? M.bike / L : 0,
+  }
+
+  // get the isolated intersections
+  // (selected, but not connected
+  // to a selected way)
+
+  // get a list of all the ids of intersections
+  // connected to selected ways
   const selectedWayIntersectionIds = [];
 
   for(const way of selectedWays) {
@@ -65,6 +93,9 @@ const calcDemand = async (
     selectedWayIntersectionIds.push(way.properties.source);
   }
 
+  // check all the selected intersections,
+  // they're isolated if their id doesn't
+  // appear in the above list
   const isolatedIntersections = [];
 
   for(const intersection of selectedIntersections) {
@@ -72,11 +103,6 @@ const calcDemand = async (
       isolatedIntersections.push(intersection);
     }
   }
-
-  // number of selected intersections
-  // that are not connected to selected
-  // segments
-  const k = isolatedIntersections.length;
 
   // average predicted volume of mode m
   // at those k intersections (zero if
@@ -99,35 +125,14 @@ const calcDemand = async (
     Vint.bike += pred_bike_vol;
   }
 
+  // number of selected intersections
+  // that are not connected to selected
+  // segments
+  const k = isolatedIntersections.length;
+
   if(k > 0) {
     Vint.walk /= k;
     Vint.bike /= k;
-  }
-
-  // miles traveled by mode m within
-  // the project per day
-  const M = {
-    walk: 0,
-    bike: 0,
-  };
-
-  for(const way of selectedWays) {
-    const {
-      pred_bike_vol,
-      pred_ped_vol,
-    } = way.properties;
-
-    const length = turf.length(way) * FEET_PER_KM; // ft
-
-    M.walk += pred_ped_vol * (length / FEET_PER_MI); // mi
-    M.bike += pred_bike_vol * (length / FEET_PER_MI); // mi
-  };
-
-  // average daily volume of mode m
-  // on the project reach
-  const V = {
-    walk: L > 0 ? M.walk / L : 0,
-    bike: L > 0 ? M.bike / L : 0,
   }
 
   // number of trips of mode m that
