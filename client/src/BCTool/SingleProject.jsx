@@ -339,6 +339,7 @@ class SingleProject extends React.Component {
   updateCost = (e) => {
     this.setState({
       cost: parseFloat(e.target.value),
+      inputsChanged: true,
     }, this.updateStatuses);
   };
 
