@@ -4,113 +4,55 @@ import * as turf from "@turf/turf";
 
 import c from '../collector.js';
 import {
-  BIKE_WEIGHT,
-  PED_WEIGHT,
+  AVG_BIKE_DIST,
+  AVG_WALK_DIST,
+  TRIP_SHARE_WITHIN_PROJECT,
+  FEET_PER_KM,
+  FEET_PER_MI,
 } from './constants.js';
 
-import distribution from "../../data/volume_to_miles.json" with { type: "json" };
-
-const FEET_PER_KM = 3280.84;
-const FEET_PER_MI = 5280;
-
-const _weight = (mode_distribution, mode_constant, project_length, total_miles) => {
-  let mode_average = 0;
-  let average_in_proj = 0;
-
-  for(let dist in mode_distribution) {
-    mode_average += mode_distribution[dist] * parseFloat(dist);
-    const in_project = parseFloat(dist) * mode_constant;
-    average_in_proj += mode_distribution[dist] * Math.min(in_project, project_length);
-  }
-
-  return average_in_proj > 0 ? mode_average * total_miles / average_in_proj : 0;
-};
-
-const _weightBike = (project_length, total_miles) => {
-  return _weight(
-    distribution.bike,
-    BIKE_WEIGHT,
-    project_length,
-    total_miles,
+const _calcN = (V, L, d, Vint, k) => {
+  return (
+    (
+      V *
+      (
+        1 +
+        (
+          L /
+          (TRIP_SHARE_WITHIN_PROJECT * d)
+        )
+      )
+    ) +
+    (
+      Vint *
+      (
+        1 +
+        (
+          (k - 1) /
+          2
+        )
+      )
+    )
   );
-};
-
-const _weightPed = (project_length, total_miles) => {
-  return _weight(
-    distribution.pedestrian,
-    PED_WEIGHT,
-    project_length,
-    total_miles,
-  );
-};
-
-const _connected_ways_avg_length = async (intersection) => {
-
-  let client;
-
-  try {
-
-    client = new MongoClient(process.env.MONGO_URI);
-
-    const database = client.db('bctool');
-    const collection = database.collection('ways');
-    const query = {
-      "$or": [
-        {
-          "properties.source": intersection.properties.node_id,
-        },
-        {
-          "properties.target": intersection.properties.node_id,
-        },
-      ],
-    };
-
-    const adjacentWays = await collection.find(query).toArray();
-
-    if(!adjacentWays.length) return 0;
-
-    const totalLength = adjacentWays.reduce((a, b) => a + turf.length(b), 0); // km
-
-    // return average length
-    return (totalLength * FEET_PER_KM) / adjacentWays.length; // ft
-
-  }
-  finally {
-    await client?.close();
-  }
 };
 
 const calcDemand = async (
   selectedWays,
   selectedIntersections,
-  projectLength, // ft
 ) => {
 
-  const projectLengthMiles = projectLength / FEET_PER_MI; // mi
+  // physical project length
+  // sum of selected segment lengths
+  // (not doubled for two-way)
+  let L = 0;
 
-  let bmt = 0;
-  let wmt = 0;
-
-  // network way contribution
   for(const way of selectedWays) {
-
-    const {
-      pred_bike_vol,
-      pred_ped_vol,
-    } = way.properties;
-
     // network ways are assumed to be two way
-    const length = turf.length(way) * 2 * FEET_PER_KM; // ft
+    const length = turf.length(way) * FEET_PER_KM; // ft
 
-    // demand calcs all based on miles so convert feet -> miles here
-    bmt += pred_bike_vol * (length / FEET_PER_MI);
-    wmt += pred_ped_vol * (length / FEET_PER_MI);
-  }
+    L += length / FEET_PER_MI; // mi
+  };
 
-  // network intersection contribution
-  // only consider isolated intersections
-  // (none of the ways connected to the
-  // intersection are selected)
   const selectedWayIntersectionIds = [];
 
   for(const way of selectedWays) {
@@ -126,30 +68,102 @@ const calcDemand = async (
     }
   }
 
-  // add volume to total (multiply by the avg length of connected links)
+  // number of selected intersections
+  // that are not connected to selected
+  // segments
+  const k = isolatedIntersections.length;
+
+  // average predicted volume of mode m
+  // at those k intersections (zero if
+  // there are none). For walking this is
+  // the AADPT, for bicyling it is the
+  // adjoining links AADBT as described
+  // in section 6.4.1
+  const Vint = {
+    walk: 0,
+    bike: 0,
+  }
+
   for(const intersection of isolatedIntersections) {
+    const {
+      pred_ped_vol,
+      pred_bike_vol,
+    } = intersection.properties;
+
+    Vint.walk += pred_ped_vol;
+    Vint.bike += pred_bike_vol;
+  }
+
+  if(k > 0) {
+    Vint.walk /= k;
+    Vint.bike /= k;
+  }
+
+  // console.log(Vint);
+
+  // miles traveled by mode m within
+  // the project per day
+  const M = {
+    walk: 0,
+    bike: 0,
+  };
+
+  for(const way of selectedWays) {
     const {
       pred_bike_vol,
       pred_ped_vol,
-    } = intersection.properties;
+    } = way.properties;
 
-    // network ways are assumed to be two way
-    const length = await _connected_ways_avg_length(intersection) * 2; // ft
+    const length = turf.length(way) * FEET_PER_KM; // ft
 
-    // demand calcs all based on miles so convert feet -> miles here
-    bmt += pred_bike_vol * (length / FEET_PER_MI);
-    wmt += pred_ped_vol * (length / FEET_PER_MI);
+    M.walk += pred_ped_vol * (length / FEET_PER_MI); // mi
+    M.bike += pred_bike_vol * (length / FEET_PER_MI); // mi
+  };
+
+  // average daily volume of mode m
+  // on the project reach
+  const V = {
+    walk: L > 0 ? M.walk / L : 0,
+    bike: L > 0 ? M.bike / L : 0,
   }
 
-  bmt = _weightBike(projectLengthMiles, bmt);
-  wmt = _weightPed(projectLengthMiles, wmt);
+  // number of trips of mode m that
+  // use the project per day
+  const N = {
+    walk: _calcN(
+      V.walk,
+      L,
+      AVG_WALK_DIST,
+      Vint.walk,
+      k,
+    ),
+    bike: _calcN(
+      V.bike,
+      L,
+      AVG_BIKE_DIST,
+      Vint.bike,
+      k,
+    ),
+  };
 
+  // existing active travel of mode m
+  // (miles per day): the end-to-end
+  // distance of all trips that use
+  // the project
+  const AT = {
+    walk: N.walk * AVG_WALK_DIST,
+    bike: N.bike * AVG_BIKE_DIST,
+  };
+
+  // preserve previous interface
   return {
-    bike: bmt,
-    pedestrian: wmt,
+    pedestrian: AT.walk,
+    bike: AT.bike,
   };
 };
 
 export {
   calcDemand as default,
+  _weight,
+  _weightBike,
 };

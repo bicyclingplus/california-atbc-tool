@@ -68,11 +68,6 @@ const OTHER_SHIFT = {
     walking: 2.0,
 };
 
-// WEIGHTING
-
-const BIKE_WEIGHT = 0.25;
-const PED_WEIGHT = 0.3;
-
 // HEALTH
 
 const WALK_SPEED = {
@@ -128,17 +123,23 @@ const OUTCOMES = ['crash', 'injury', 'death'];
 
 // USDOT 2025 (USD)
 const VALUE_STATISTICAL_LIFE = 14_200_000;
-const AVG_BIKE_DIST = 1.9;
-const AVG_WALK_DIST = 0.55;
+
 const MMET_BASE = 2.43;
 const MMET_CAP = 10;
 const PROP_SUFF_ACTIVE = 0.163;
 const PROP_INSUF_ACTIVE = 1 - PROP_SUFF_ACTIVE;
 const SCC_GROWTH_RATE = 0.02;
-const GRAMS_PER_METRIC_TON = 1E6;
 const SCC_BASE_VALUE = 185;
 const SCC_BASE_YEAR = 2020;
 const TOOL_TARGET_YEAR = 2025;
+
+const TRIP_SHARE_WITHIN_PROJECT = 0.3;
+const AVG_BIKE_DIST = 1.94;
+const AVG_WALK_DIST = 0.55;
+
+const FEET_PER_KM = 3280.84;
+const FEET_PER_MI = 5280;
+const GRAMS_PER_METRIC_TON = 1E6;
 
 export {
     SCALING_FACTORS,
@@ -153,9 +154,6 @@ export {
     ROUTE_SHIFT,
     CAR_SHIFT,
     OTHER_SHIFT,
-
-    BIKE_WEIGHT,
-    PED_WEIGHT,
 
     WALK_SPEED,
     BIKE_SPEED,
@@ -176,14 +174,19 @@ export {
     OUTCOMES,
 
     VALUE_STATISTICAL_LIFE,
-    AVG_BIKE_DIST,
-    AVG_WALK_DIST,
     MMET_BASE,
     MMET_CAP,
     PROP_INSUF_ACTIVE,
-    SCC_GROWTH_RATE,
-    GRAMS_PER_METRIC_TON,
     SCC_BASE_VALUE,
     SCC_BASE_YEAR,
+    SCC_GROWTH_RATE,
     TOOL_TARGET_YEAR,
+
+    TRIP_SHARE_WITHIN_PROJECT,
+    AVG_BIKE_DIST,
+    AVG_WALK_DIST,
+
+    FEET_PER_KM,
+    FEET_PER_MI,
+    GRAMS_PER_METRIC_TON,
 };
