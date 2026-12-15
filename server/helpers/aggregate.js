@@ -53,8 +53,13 @@ const aggregate = async (projectIds) => {
     };
 
     for(const project of projects) {
+
+      // xlsx library can't serialize the BSON type
+      // so convert to string explicitly here
+      const project_id = String(project._id);
+
       data.monetary.push([
-        project._id,
+        project_id,
         project.benefits.monetary.total.mean,
         project.benefits.monetary.health.total.mean,
         project.benefits.monetary.safety.mean,
@@ -63,7 +68,7 @@ const aggregate = async (projectIds) => {
       ]);
 
       data.travel_bike.push([
-        project._id,
+        project_id,
         project.benefits.travel.miles.bike.total.mean,
         project.benefits.travel.miles.bike.carShift.mean,
         project.benefits.travel.miles.bike.routeShift.mean,
@@ -72,7 +77,7 @@ const aggregate = async (projectIds) => {
       ]);
 
       data.travel_walk.push([
-        project._id,
+        project_id,
         project.benefits.travel.miles.pedestrian.total.mean,
         project.benefits.travel.miles.pedestrian.carShift.mean,
         project.benefits.travel.miles.pedestrian.routeShift.mean,
@@ -81,21 +86,21 @@ const aggregate = async (projectIds) => {
       ]);
 
       data.population.push([
-        project._id,
+        project_id,
         project.benefits.population.increase.total.mean,
         project.benefits.population.increase.bike.mean,
         project.benefits.population.increase.pedestrian.mean,
       ]);
 
       data.health.push([
-        project._id,
+        project_id,
         project.benefits.health.mmet.total.mean,
         project.benefits.health.mmet.bike.mean,
         project.benefits.health.mmet.pedestrian.mean,
       ]);
 
       data.safety.push([
-        project._id,
+        project_id,
         project.benefits.safetyQuantitative.relativeRisk.bicycling.crash.mean,
         project.benefits.safetyQuantitative.relativeRisk.bicycling.injury.mean,
         project.benefits.safetyQuantitative.relativeRisk.bicycling.death.mean,
@@ -111,12 +116,12 @@ const aggregate = async (projectIds) => {
       ]);
 
       data.vmt.push([
-        project._id,
+        project_id,
         project.benefits.vmt.reduction.mean,
       ]);
 
       data.ghg.push([
-        project._id,
+        project_id,
         project.benefits.emissions.equivalent.mean,
         project.benefits.emissions.reductions.CO2.mean,
         project.benefits.emissions.reductions.CH4.mean,
@@ -124,7 +129,7 @@ const aggregate = async (projectIds) => {
       ]);
 
       data.air.push([
-        project._id,
+        project_id,
         project.benefits.emissions.reductions.NOx.mean,
         project.benefits.emissions.reductions['PM2.5'].mean,
         project.benefits.emissions.reductions.PM10.mean,

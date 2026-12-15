@@ -5,6 +5,7 @@ import {
 import Ajv from 'ajv';
 import * as turf from "@turf/turf";
 import { ZipArchive } from "archiver";
+import XLSX from "xlsx";
 
 import schemas from '../schemas/schemas.js';
 
@@ -208,6 +209,8 @@ const postAggegateZIP = async (req, res) => {
       zlib: { level: 9 }
     });
 
+    const workbook = XLSX.utils.book_new();
+
     archive.on('warning', (err) => {
       console.log(err);
     });
@@ -219,9 +222,18 @@ const postAggegateZIP = async (req, res) => {
 
     archive.pipe(res);
 
-    section1(data, archive);
-    section2(data, archive);
-    section3(data, archive);
+    section1(data, archive, workbook);
+    section2(data, archive, workbook);
+    section3(data, archive, workbook);
+
+    const xlsxBuffer = XLSX.write(workbook, {
+      type: 'buffer',
+      bookType: 'xlsx',
+    });
+
+    archive.append(xlsxBuffer, {
+      name: "caltrans-bc-tool-aggregate/benefits.xlsx",
+    });
 
     archive.finalize();
   }

@@ -1,9 +1,10 @@
+import XLSX from "xlsx";
 import {
   moneyFmtRows,
   createCSV,
 } from "./common.js";
 
-export default (data, archive) => {
+export default (data, archive, workbook) => {
 
   const headers = [
     "Project",
@@ -24,4 +25,10 @@ export default (data, archive) => {
   archive.append(createCSV(rows), {
     name: "caltrans-bc-tool-aggregate/monetary.csv",
   });
+
+  XLSX.utils.book_append_sheet(
+    workbook,
+    XLSX.utils.aoa_to_sheet(rows),
+    "Monetary",
+  );
 };

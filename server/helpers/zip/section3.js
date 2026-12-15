@@ -1,9 +1,10 @@
+import XLSX from "xlsx";
 import {
   numFmtRows,
   createCSV,
 } from "./common.js";
 
-const users = (data, archive) => {
+const users = (data, archive, workbook) => {
   const headers = [
     "Project",
     "Total",
@@ -21,9 +22,15 @@ const users = (data, archive) => {
   archive.append(createCSV(rows), {
     name: "caltrans-bc-tool-aggregate/quantitative_users.csv",
   });
+
+  XLSX.utils.book_append_sheet(
+    workbook,
+    XLSX.utils.aoa_to_sheet(rows),
+    "Quantitative Users",
+  );
 };
 
-const health = (data, archive) => {
+const health = (data, archive, workbook) => {
   const headers = [
     "Project",
     "Total",
@@ -41,9 +48,15 @@ const health = (data, archive) => {
   archive.append(createCSV(rows), {
     name: "caltrans-bc-tool-aggregate/quantitative_health.csv",
   });
+
+  XLSX.utils.book_append_sheet(
+    workbook,
+    XLSX.utils.aoa_to_sheet(rows),
+    "Quantitative Health",
+  );
 };
 
-const safety = (data, archive) => {
+const safety = (data, archive, workbook) => {
   const headers = [
     "Project",
     "Biking Crashes Relative Risk (per person)",
@@ -71,9 +84,15 @@ const safety = (data, archive) => {
   archive.append(createCSV(rows), {
     name: "caltrans-bc-tool-aggregate/quantitative_safety.csv",
   });
+
+  XLSX.utils.book_append_sheet(
+    workbook,
+    XLSX.utils.aoa_to_sheet(rows),
+    "Quantitative Safety",
+  );
 };
 
-const vmt = (data, archive) => {
+const vmt = (data, archive, workbook) => {
   const headers = [
     "Project",
     "VMT Reduction",
@@ -89,9 +108,15 @@ const vmt = (data, archive) => {
   archive.append(createCSV(rows), {
     name: "caltrans-bc-tool-aggregate/quantitative_vmt.csv",
   });
+
+  XLSX.utils.book_append_sheet(
+    workbook,
+    XLSX.utils.aoa_to_sheet(rows),
+    "Quantitative VMT",
+  );
 };
 
-const ghg = (data, archive) => {
+const ghg = (data, archive, workbook) => {
   const headers = [
     "Project",
     "Total (CO2 Equivalent)",
@@ -110,9 +135,15 @@ const ghg = (data, archive) => {
   archive.append(createCSV(rows), {
     name: "caltrans-bc-tool-aggregate/quantitative_ghg.csv",
   });
+
+  XLSX.utils.book_append_sheet(
+    workbook,
+    XLSX.utils.aoa_to_sheet(rows),
+    "Quantitative GHG",
+  );
 };
 
-const air = (data, archive) => {
+const air = (data, archive, workbook) => {
   const headers = [
     "Project",
     "NOx",
@@ -133,13 +164,19 @@ const air = (data, archive) => {
   archive.append(createCSV(rows), {
     name: "caltrans-bc-tool-aggregate/quantitative_air.csv",
   });
+
+  XLSX.utils.book_append_sheet(
+    workbook,
+    XLSX.utils.aoa_to_sheet(rows),
+    "Quantitative Air",
+  );
 };
 
-export default (data, archive) => {
-  users(data, archive);
-  health(data, archive);
-  safety(data, archive);
-  vmt(data, archive);
-  ghg(data, archive);
-  air(data, archive);
+export default (data, archive, workbook) => {
+  users(data, archive, workbook);
+  health(data, archive, workbook);
+  safety(data, archive, workbook);
+  vmt(data, archive, workbook);
+  ghg(data, archive, workbook);
+  air(data, archive, workbook);
 };
