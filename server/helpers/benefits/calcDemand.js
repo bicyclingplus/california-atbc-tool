@@ -75,6 +75,7 @@ const calcDemand = async (
 
   // average daily volume of mode m
   // on the project reach
+  // protect against division by zero
   const V = {
     walk: L > 0 ? M.walk / L : 0,
     bike: L > 0 ? M.bike / L : 0,
@@ -130,6 +131,7 @@ const calcDemand = async (
   // segments
   const k = isolatedIntersections.length;
 
+  // protect against division by zero
   if(k > 0) {
     Vint.walk /= k;
     Vint.bike /= k;
