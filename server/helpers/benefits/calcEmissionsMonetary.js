@@ -67,8 +67,9 @@ const _calc_GHG_monetary = (
     // current calendar year
     const tsuby = O + y - 1;
 
-    // convert SCC from base year dollars to
-    // target year dollars with a set growth rate
+    // increase the SCC by a set growth rate per year
+    // and convert from base year dollars to target
+    // year dollars
     const SCCsubtsuby = (
       SCC_BASE_VALUE *
       D *
