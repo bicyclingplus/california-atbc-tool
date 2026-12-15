@@ -167,6 +167,4 @@ const calcDemand = async (
 
 export {
   calcDemand as default,
-  _weight,
-  _weightBike,
 };
