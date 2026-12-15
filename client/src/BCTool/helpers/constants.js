@@ -13,9 +13,9 @@ const PROJECT_SUBTYPES = {
 };
 
 const TRANSIT_TYPES = {
-    hubs: 'Connections to major transit hub(s)',
-    stops: 'Connections to transit stops',
-    none: 'no transit connections',
+    hubs: 'Connections to Major Transit Hub(s)',
+    stops: 'Connections to Transit Stops',
+    none: 'No Transit Connections',
 };
 
 const TIMEFRAMES = {
