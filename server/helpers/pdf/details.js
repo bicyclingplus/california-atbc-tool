@@ -104,12 +104,15 @@ const details = (doc, project) => {
   addHeading1(doc, "Project Details", false);
 
   doc.text(`Project ID: ${project["_id"]}`);
-  doc.text(`Project Year: ${project.details.year} (created on: ${project.details.date})`);
+  doc.text(`Project Created: ${project.details.date}`);
+
   doc.text(`Project County: ${project.details.county}`);
   doc.text(`Project Name: ${name_text}`);
   doc.text(`Project Developer: ${developer_text}`);
   doc.text(`Project Cost: ${cost_text}`);
+  doc.text(`Cost Estimate Year: ${project.details.costYear}`);
   doc.text(`Project Time Frame: ${timeframe_text}`);
+  doc.text(`Expected Opening Year: ${project.details.year}`);
   doc.text(`Project Type: ${type_text}`);
 
   if(project.details.type !== 'non-infrastructure') {
