@@ -11,6 +11,11 @@ import {
   FEET_PER_MI,
 } from './constants.js';
 
+// calculate N
+// number of trips of mode m that
+// use the project per day
+// L, k are constants for the project
+// V, d, Vint are mode dependent
 const _calcN = (V, L, d, Vint, k) => {
   return (
     (
@@ -98,8 +103,6 @@ const calcDemand = async (
     Vint.walk /= k;
     Vint.bike /= k;
   }
-
-  // console.log(Vint);
 
   // miles traveled by mode m within
   // the project per day
