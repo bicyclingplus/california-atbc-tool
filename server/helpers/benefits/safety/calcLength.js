@@ -13,7 +13,7 @@ const calcLength = (selectedInfrastructure, project_length) => {
 	// if any of the selected infrastructure elements have a length
 	// greater than the project length, use that greater length
 	// to weight element length against rather than the project length
-	for(let i in selectedInfrastructure) {
+	for(const i in selectedInfrastructure) {
 
 		const element = getElement(i);
 
@@ -28,7 +28,7 @@ const calcLength = (selectedInfrastructure, project_length) => {
 			continue;
 		}
 
-		for(let T in SCALING_FACTORS) {
+		for(const T in SCALING_FACTORS) {
 			const value = selectedInfrastructure[i][T];
 
 			max_length = value > max_length ? value : max_length;
