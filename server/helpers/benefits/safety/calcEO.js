@@ -26,8 +26,10 @@ const calc = (ways, intersections) => {
 
   for(const m of MODES) {
     EO[m] = {};
+
     for(const o of OUTCOMES) {
       EO[m][o] = {};
+
       for(const j of LOCATION_TYPES) {
         EO[m][o][j] = 0;
       }

@@ -24,10 +24,13 @@ const calc = (
 
   for(const m of MODES) {
     CRF[m] = {};
+
     for(const o of OUTCOMES) {
       CRF[m][o] = {};
+
       for(const j of LOCATION_TYPES) {
         CRF[m][o][j] = {};
+
         for(const k of ESTIMATES) {
           CRF[m][o][j][k] = 1;
         }
