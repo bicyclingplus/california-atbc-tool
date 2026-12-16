@@ -12,16 +12,36 @@ import {
 
 import alpha_lookup from "../../../data/alpha_lookup.json" with { type: "json" };
 
-const _calcEO_i = (a, V) => {
-  return Math.exp(a) * Math.pow(V, POWER_SAFETY_IN_NUMBERS);
+// a
+// constant representing the expected
+// outcomes (crashes, injuries, deaths)
+
+// V_mi
+// volume of average daily users of
+// mode m at intersection i
+const _calcEO_i = (a, V_mi) => {
+  return Math.exp(a) * Math.pow(V_mi, POWER_SAFETY_IN_NUMBERS);
 };
 
-const _calcEO_w = (a, L, V) => {
-  return Math.exp(a) * L * Math.pow(V, POWER_SAFETY_IN_NUMBERS);
+// a
+// constant representing the expected
+// outcomes (crashes, injuries, deaths)
+
+// L_w
+// length of individual project roadway
+
+// V_mw
+// volume of average daily users of
+// mode m at roadway w
+const _calcEO_w = (a, L_w, V_mw) => {
+  return Math.exp(a) * L_w * Math.pow(V_mw, POWER_SAFETY_IN_NUMBERS);
 };
 
+// EO_moj
+// estimated existing outcome
 const calc = (ways, intersections) => {
 
+  // init object to zero
   const EO = {};
 
   for(const m of MODES) {
@@ -51,28 +71,28 @@ const calc = (ways, intersections) => {
     const length = turf.length(way) * FEET_PER_KM / FEET_PER_MI; // mi
 
     const bike_alphas = alpha_lookup
-      ["roadway"]
-      ["bicycling"]
+      .roadway
+      .bicycling
       [urban.toLowerCase()]
       [functional.toLowerCase()]
       [bicycle_exposure_class.toLowerCase()];
 
     const walk_alphas = alpha_lookup
-      ["roadway"]
-      ["walking"]
+      .roadway
+      .walking
       [urban.toLowerCase()]
       [functional.toLowerCase()]
       [pedestrian_exposure_class.toLowerCase()];
 
     for(const outcome of OUTCOMES) {
 
-      EO["bicycling"][outcome]["roadway"] = _calcEO_w(
+      EO.bicycling[outcome].roadway = _calcEO_w(
         bike_alphas[outcome],
         pred_bike_vol,
         length,
       );
 
-      EO["walking"][outcome]["roadway"] = _calcEO_w(
+      EO.walking[outcome].roadway = _calcEO_w(
         walk_alphas[outcome],
         pred_ped_vol,
         length,
@@ -103,16 +123,16 @@ const calc = (ways, intersections) => {
     }
 
     const bike_alphas = alpha_lookup
-      ["intersection"]
-      ["bicycling"]
+      .intersection
+      .bicycling
       [legs]
       [urban.toLowerCase()]
       [functional.toLowerCase()]
       [bicycle_exposure_class.toLowerCase()];
 
     const walk_alphas = alpha_lookup
-      ["intersection"]
-      ["walking"]
+      .intersection
+      .walking
       [legs]
       [urban.toLowerCase()]
       [functional.toLowerCase()]
@@ -120,12 +140,12 @@ const calc = (ways, intersections) => {
 
     for(const outcome of OUTCOMES) {
 
-      EO["bicycling"][outcome]["intersection"] = _calcEO_i(
+      EO.bicycling[outcome].intersection = _calcEO_i(
         bike_alphas[outcome],
         pred_bike_vol,
       );
 
-      EO["walking"][outcome]["intersection"] = _calcEO_i(
+      EO.walking[outcome].intersection = _calcEO_i(
         walk_alphas[outcome],
         pred_ped_vol,
       );

@@ -6,8 +6,12 @@ import {
   POWER_SAFETY_IN_NUMBERS,
 } from '../constants.js';
 
-const calc = (EO, CRF) => {
+// NO_mojk
+// estimated new outcome
+const calc = (EO, CRF, selectedInfrastructure) => {
 
+  // TODO the middle part with
+  // travel volume effects
   const blah = 12345;
 
   const NO = {};
@@ -22,9 +26,17 @@ const calc = (EO, CRF) => {
         NO[m][o][j] = {};
 
         for(const k of ESTIMATES) {
+
+          // EO_moj
+          // estimated existing outcome
+
+          // CRF_mojk
+          // fractional reduction in outcome o
+          // caused by the project overall
+
           NO[m][o][j][k] = (
             EO[m][o][j] *
-            Math.pow(blah, POWER_SAFETY_IN_NUMBERS) *
+            Math.pow(1 + blah, POWER_SAFETY_IN_NUMBERS) *
             CRF[m][o][j][k]
           );
         }

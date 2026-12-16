@@ -14,6 +14,9 @@ import getElement from '../getElement.js';
 
 import quantitative from "../../../data/quantitative.json" with { type: "json" };
 
+// CRF_mojk
+// fractional reduction in outcome o
+// caused by the project overall
 const calc = (
   selectedInfrastructure,
   project_length,
@@ -22,6 +25,7 @@ const calc = (
 
   const CRF = {};
 
+  // init object with all ones (no effect)
   for(const m of MODES) {
     CRF[m] = {};
 
@@ -72,6 +76,7 @@ const calc = (
 
   // console.log(util.inspect(quantitative, { showHidden: true, depth: null, colors: true }));
 
+  // total project length or count
   const L = calcLength(selectedInfrastructure, project_length);
 
   const projectElements = Object.keys(selectedInfrastructure);
@@ -98,6 +103,7 @@ const calc = (
 
       // ignore old outcomes that
       // may still be present
+      // (e.g. crime)
       if(!OUTCOMES.includes(o)) {
         continue;
       }
@@ -111,16 +117,19 @@ const calc = (
         const S_ek = benefit[k] / 100;
 
         // improvement types (new/upgrade/retrofit)
-        for(const scaling_factor in SCALING_FACTORS) {
+        for(const improvementType in SCALING_FACTORS) {
 
-          const N_e = elementSizes[scaling_factor];
-          const I_e = SCALING_FACTORS[scaling_factor];
+          // length or count of the project element (e)
+          const N_e = elementSizes[improvementType];
 
           // skip if there is no size
           // for this improvement type
           if(N_e === 0) {
             continue;
           }
+
+          // improvement type for element (e)
+          const I_e = SCALING_FACTORS[improvementType];
 
           const { share: N_e_over_L } = calcShare(
             elementDetails,
@@ -130,8 +139,6 @@ const calc = (
           );
 
           const CRFmojk = (1 - (S_ek * N_e_over_L * I_e));
-
-          CRF[m][o][j][k] *= CRFmojk;
 
           // console.log("element", element)
           // console.log("m", m)
@@ -145,6 +152,8 @@ const calc = (
           // console.log("I_e", I_e)
           // console.log("N_e_divided_by_L", N_e_divided_by_L)
           // console.log("CRFmojk", CRFmojk)
+
+          CRF[m][o][j][k] *= CRFmojk;
         }
       }
     }

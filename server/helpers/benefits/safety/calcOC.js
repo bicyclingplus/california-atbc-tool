@@ -5,6 +5,9 @@ import {
   ESTIMATES,
 } from '../constants.js';
 
+// OC_mok
+// outcomes avoided per year
+// (positive values are reduction)
 const calc = (EO, NO) => {
 
   const OC = {};
@@ -20,6 +23,13 @@ const calc = (EO, NO) => {
         let total = 0;
 
         for(const j of LOCATION_TYPES) {
+
+          // EO_moj
+          // estimated existing outcome
+
+          // NO_mojk
+          // estimated new outcome
+
           total += EO[m][o][j] - NO[m][o][j][k]
         }
 
