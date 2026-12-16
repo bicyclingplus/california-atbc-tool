@@ -15,7 +15,6 @@ const selectedIsolatedIntersectionIds = [
   "-155473.805671_60915.659022",
 ];
 
-// currently failing because of the weighting
 test('project with only selected intersections is greater than 0', async () => {
 
   const reach = await calcReach(
