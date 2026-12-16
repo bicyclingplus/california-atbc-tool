@@ -152,6 +152,8 @@ const calc = (ways, intersections) => {
     }
   }
 
+  // console.log(util.inspect(EO, { showHidden: true, depth: null, colors: true }));
+
   return EO;
 };
 

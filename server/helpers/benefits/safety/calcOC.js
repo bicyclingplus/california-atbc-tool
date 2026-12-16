@@ -1,3 +1,5 @@
+import util from 'util';
+
 import {
   MODES,
   OUTCOMES,
@@ -37,6 +39,8 @@ const calc = (EO, NO) => {
       }
     }
   }
+
+  // console.log(util.inspect(OC, { showHidden: true, depth: null, colors: true }));
 
   return OC;
 };

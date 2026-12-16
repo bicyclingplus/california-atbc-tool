@@ -1,3 +1,5 @@
+import util from 'util';
+
 import {
   MODES,
   OUTCOMES,
@@ -61,6 +63,8 @@ const calc = (EO, NO, V_b, V_a) => {
       }
     }
   }
+
+  // console.log(util.inspect(RRR, { showHidden: true, depth: null, colors: true }));
 
   return RRR;
 }

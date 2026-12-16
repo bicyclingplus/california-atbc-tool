@@ -69,7 +69,13 @@ test('should return NO object', async () => {
     totalIntersections,
   );
 
-  const results = calcNO(EO, CRF);
+  const results = calcNO(
+    EO,
+    CRF,
+    selectedInfrastructure,
+    totalLength,
+    totalIntersections,
+  );
 
   expect(results).toBeDefined();
 });
