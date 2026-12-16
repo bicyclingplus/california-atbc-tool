@@ -4,6 +4,7 @@ import {
   WALK_MMET,
   BIKE_SPEED,
   BIKE_MMET,
+  DAYS_PER_YEAR,
 } from './constants.js';
 
 // Calculate health benefits
@@ -19,7 +20,7 @@ const _calcMMET = (travel, estimate, speed, mmet) => {
     travel.otherShift[estimate]
   );
 
-  return ((combined_travel * 365) / speed[estimate]) * mmet[estimate];
+  return ((combined_travel * DAYS_PER_YEAR) / speed[estimate]) * mmet[estimate];
 };
 
 const calcHealth = (travel, population) => {

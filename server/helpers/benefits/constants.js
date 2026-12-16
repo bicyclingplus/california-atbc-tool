@@ -140,6 +140,8 @@ const AVG_WALK_DIST = 0.55;
 const FEET_PER_KM = 3280.84;
 const FEET_PER_MI = 5280;
 const GRAMS_PER_METRIC_TON = 1E6;
+const DAYS_PER_YEAR = 365;
+const DAYS_PER_WEEK = 7;
 
 export {
     SCALING_FACTORS,
@@ -189,4 +191,6 @@ export {
     FEET_PER_KM,
     FEET_PER_MI,
     GRAMS_PER_METRIC_TON,
+    DAYS_PER_YEAR,
+    DAYS_PER_WEEK,
 };

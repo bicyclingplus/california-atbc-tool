@@ -3,6 +3,7 @@ import {
   OUTCOMES,
   LOCATION_TYPES,
   ESTIMATES,
+  DAYS_PER_YEAR,
 } from '../constants.js';
 
 // absolute risk reduction per 100,000 trips
@@ -26,11 +27,11 @@ const calc = (NO, EO, V_a, V_b) => {
           total += (
             (
               EO[m][o][j] /
-              (365 * V_b[m][j])
+              (DAYS_PER_YEAR * V_b[m][j])
             ) -
             (
               NO[m][o][j][k] /
-              (365 * V_a[m][j][k])
+              (DAYS_PER_YEAR * V_a[m][j][k])
             )
           );
         }

@@ -3,6 +3,8 @@ import {
   MMET_BASE,
   MMET_CAP,
   PROP_INSUF_ACTIVE,
+  DAYS_PER_YEAR,
+  DAYS_PER_WEEK,
 } from './constants.js';
 
 import calcDiscount from './calcDiscount.js';
@@ -48,9 +50,6 @@ const _calc_DALYs_recovered = (
 
   return DALYs_recovered;
 };
-
-const DAYS_PER_YEAR = 365;
-const DAYS_PER_WEEK = 7;
 
 // acronyms
 // GBD Global Burden of Disease
