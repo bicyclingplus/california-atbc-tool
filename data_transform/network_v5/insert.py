@@ -1,3 +1,4 @@
+import ijson
 import json
 import os
 from pymongo import MongoClient, IndexModel, GEOSPHERE
@@ -24,24 +25,39 @@ goodprops = [
 ]
 
 collection_name = dbname['ways']
-collection_name.delete_many({})
 collection_name.drop_indexes()
+collection_name.delete_many({})
+
+print('truncated')
 
 way_files = [
     f"{file_date}_links.geojson",
 ]
 
+batch_size = 1e6
+
 for file in way_files:
-    geojson = json.load(open(os.path.join('input', file)))
 
-    for feature in geojson['features']:
-        newprops = {}
-        for p in feature['properties']:
-            if p in goodprops:
-                newprops[p] = feature['properties'][p]
-        feature['properties'] = newprops
+    batch = []
 
-    collection_name.insert_many(geojson['features'])
+    with open(os.path.join('input', file), "rb") as f:
+        for feature in ijson.items(f, "features.item", use_float=True):
+
+            newprops = {}
+            for p in feature['properties']:
+                if p in goodprops:
+                    newprops[p] = feature['properties'][p]
+            feature['properties'] = newprops
+
+            batch.append(feature)
+
+            if len(batch) == batch_size:
+                print(f"Inserting {len(batch)}")
+                collection_name.insert_many(batch)
+                batch = []
+
+        print(f"Inserting {len(batch)}")
+        collection_name.insert_many(batch)
 
 indexes = [
     IndexModel([('geometry', GEOSPHERE)]),
@@ -67,24 +83,39 @@ goodprops = [
 ]
 
 collection_name = dbname['intersections']
-collection_name.delete_many({})
 collection_name.drop_indexes()
+collection_name.delete_many({})
+
+print('truncated')
 
 intersection_files = [
     f'{file_date}_nodes.geojson',
 ]
 
+batch_size = 1e6
+
 for file in intersection_files:
-    geojson = json.load(open(os.path.join('input', file)))
 
-    for feature in geojson['features']:
-        newprops = {}
-        for p in feature['properties']:
-            if p in goodprops:
-                newprops[p] = feature['properties'][p]
-        feature['properties'] = newprops
+    batch = []
 
-    collection_name.insert_many(geojson['features'])
+    with open(os.path.join('input', file), "rb") as f:
+        for feature in ijson.items(f, "features.item", use_float=True):
+
+            newprops = {}
+            for p in feature['properties']:
+                if p in goodprops:
+                    newprops[p] = feature['properties'][p]
+            feature['properties'] = newprops
+
+            batch.append(feature)
+
+            if len(batch) == batch_size:
+                print(f"Inserting {len(batch)}")
+                collection_name.insert_many(batch)
+                batch = []
+
+        print(f"Inserting {len(batch)}")
+        collection_name.insert_many(batch)
 
 indexes = [
     IndexModel([('geometry', GEOSPHERE)]),
@@ -119,24 +150,40 @@ goodprops = [
 ]
 
 collection_name = dbname['blocks']
-collection_name.delete_many({})
 collection_name.drop_indexes()
+collection_name.delete_many({})
+
+print('truncated')
 
 blocks_files = [
     f"{file_date}_context_blocks.geojson",
 ]
 
+batch_size = 1e4
+
 for file in blocks_files:
-    geojson = json.load(open(os.path.join('input', file)))
 
-    for feature in geojson['features']:
-        newprops = {}
-        for p in feature['properties']:
-            if p in goodprops:
-                newprops[p] = feature['properties'][p]
-        feature['properties'] = newprops
+    batch = []
 
-    collection_name.insert_many(geojson['features'])
+    with open(os.path.join('input', file), "rb") as f:
+        for feature in ijson.items(f, "features.item", use_float=True):
+
+            newprops = {}
+            for p in feature['properties']:
+                if p in goodprops:
+                    newprops[p] = feature['properties'][p]
+            feature['properties'] = newprops
+
+            batch.append(feature)
+
+            if len(batch) == batch_size:
+                print(f"Inserting {len(batch)}")
+                collection_name.insert_many(batch)
+                batch = []
+
+        print(f"Inserting {len(batch)}")
+        collection_name.insert_many(batch)
+
 
 indexes = [
     IndexModel([('geometry', GEOSPHERE)]),
