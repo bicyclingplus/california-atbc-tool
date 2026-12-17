@@ -25,7 +25,7 @@ const selectedInfrastructure = {
     }
 }
 
-test('blkjfldksj', async () => {
+test('should return safety benefits object', async () => {
 
   const reach = await calcReach(
     selectedWayIds,
@@ -41,7 +41,7 @@ test('blkjfldksj', async () => {
     totalIntersections,
   } = reach;
 
-  const results = await calcSafety(
+  const results = calcSafety(
     selectedWays,
     selectedIntersections,
     selectedInfrastructure,

@@ -41,6 +41,8 @@ const _calc = (
 
       for(const improvement_type in SCALING_FACTORS) {
 
+        // length (ft) or count of this improvement
+        // type for this element
         const N_e = elementSizes[improvement_type];
 
         // ignore this element for this

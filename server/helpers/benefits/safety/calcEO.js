@@ -68,7 +68,8 @@ const calc = (ways, intersections) => {
       pred_ped_vol,
     } = way.properties;
 
-    const length = turf.length(way) * FEET_PER_KM / FEET_PER_MI; // mi
+    // the length (in miles) of the way (one-way distance)
+    const L_w = turf.length(way) * FEET_PER_KM / FEET_PER_MI; // mi
 
     const bike_alphas = alpha_lookup
       .roadway
@@ -89,13 +90,13 @@ const calc = (ways, intersections) => {
       EO.bicycling[outcome].roadway = _calcEO_w(
         bike_alphas[outcome],
         pred_bike_vol,
-        length,
+        L_w,
       );
 
       EO.walking[outcome].roadway = _calcEO_w(
         walk_alphas[outcome],
         pred_ped_vol,
-        length,
+        L_w,
       );
     }
   }
