@@ -190,7 +190,14 @@ const calcBlocks = async (ways, intersections) => {
   for(const way of ways) {
     const connected = intersections.filter(el => el.properties.parent === way.properties.id);
     const total = connected.reduce((acc, cur) => acc + cur.properties.pred_ped_vol, 0);
-    way.properties.pred_ped_vol = total / connected.length;
+
+    // can be zero for both if no connected intersections
+    if(connected.length !== 0) {
+      way.properties.pred_ped_vol = total / connected.length;
+    }
+    else {
+      way.properties.pred_ped_vol = 0;
+    }
   }
 
   // for intersections, avg of the prop of the
