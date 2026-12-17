@@ -32,8 +32,10 @@ const calc = (ways, intersections) => {
     V_b.walking.roadway += pred_ped_vol;
   }
 
-  V_b.bicycling.roadway /= ways.length;
-  V_b.walking.roadway /= ways.length;
+  if(ways.length) {
+    V_b.bicycling.roadway /= ways.length;
+    V_b.walking.roadway /= ways.length;
+  }
 
   for(const intersection of intersections) {
     const {
@@ -45,8 +47,10 @@ const calc = (ways, intersections) => {
     V_b.walking.intersection += pred_ped_vol;
   }
 
-  V_b.bicycling.intersection /= intersections.length;
-  V_b.walking.intersection /= intersections.length;
+  if(intersections.length) {
+    V_b.bicycling.intersection /= intersections.length;
+    V_b.walking.intersection /= intersections.length;
+  }
 
   // console.log(util.inspect(ways, { showHidden: true, depth: null, colors: true }));
   // console.log(util.inspect(intersections, { showHidden: true, depth: null, colors: true }));

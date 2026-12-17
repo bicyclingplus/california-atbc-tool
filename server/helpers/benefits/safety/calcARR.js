@@ -39,17 +39,28 @@ const calc = (EO, NO, V_b, V_a) => {
           // V_a_mjk
           // volume of average daily users of mode m after (a) project
 
-          // TODO what to do if V_b/V_a is zero?
-          total += (
-            (
+          const V_b_mj = V_b[m][j];
+          const V_a_mjk = V_a[m][j][k];
+          let EO_ARR = 0;
+          let NO_ARR = 0;
+
+          // protect against division by zero
+          if(V_b_mj !== 0) {
+            EO_ARR = (
               EO[m][o][j] /
-              (DAYS_PER_YEAR * V_b[m][j])
-            ) -
-            (
+              (DAYS_PER_YEAR * V_b_mj)
+            );
+          }
+
+          // protect against division by zero
+          if(V_a_mjk !== 0) {
+            NO_ARR = (
               NO[m][o][j][k] /
-              (DAYS_PER_YEAR * V_a[m][j][k])
-            )
-          );
+              (DAYS_PER_YEAR * V_a_mjk)
+            );
+          }
+
+          total += (EO_ARR - NO_ARR);
         }
 
         ARR[m][o][k] = total * 1e6;
