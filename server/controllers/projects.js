@@ -154,7 +154,44 @@ const postProject = async (req, res) => {
   }
 };
 
+const stripProps = (list, valid) => {
+  for(const item of list) {
+    for(const prop in item.properties) {
+      if(!valid.includes(prop)) {
+        delete item.properties[prop];
+      }
+    }
+  }
+}
+
 const getProject = (req, res) => {
+
+  const wayProps = [
+    "edge_uid",
+    "source",
+    "target",
+  ];
+
+  const intProps = [
+    "node_id",
+  ];
+
+  const userWayProps = [
+    "id",
+    "one_way_ca",
+  ];
+
+  const userIntProps = [
+    "id",
+    "parent",
+  ];
+
+  // limit props to what's needed by the frontend
+  stripProps(req.locals.project.scope.segments, wayProps);
+  stripProps(req.locals.project.scope.intersections, intProps);
+  stripProps(req.locals.project.scope.userSegments, userWayProps);
+  stripProps(req.locals.project.scope.userIntersections, userIntProps);
+
   return res.json(req.locals.project);
 };
 

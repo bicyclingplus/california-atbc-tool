@@ -14,105 +14,17 @@
 			"type": "object",
 			"additionalProperties": false,
 			"properties": {
-				"alpha_bike_int3_crash": {
-					"type": "number"
-				},
-				"alpha_bike_int3_death": {
-					"type": "number"
-				},
-				"alpha_bike_int3_injury": {
-					"type": "number"
-				},
-				"alpha_bike_int4_crash": {
-					"type": "number"
-				},
-				"alpha_bike_int4_death": {
-					"type": "number"
-				},
-				"alpha_bike_int4_injury": {
-					"type": "number"
-				},
-				"alpha_bike_link_crash": {
-					"type": "number"
-				},
-				"alpha_bike_link_death": {
-					"type": "number"
-				},
-				"alpha_bike_link_injury": {
-					"type": "number"
-				},
-				"alpha_ped_int3_crash": {
-					"type": "number"
-				},
-				"alpha_ped_int3_death": {
-					"type": "number"
-				},
-				"alpha_ped_int3_injury": {
-					"type": "number"
-				},
-				"alpha_ped_int4_crash": {
-					"type": "number"
-				},
-				"alpha_ped_int4_death": {
-					"type": "number"
-				},
-				"alpha_ped_int4_injury": {
-					"type": "number"
-				},
-				"alpha_ped_link_crash": {
-					"type": "number"
-				},
-				"alpha_ped_link_death": {
-					"type": "number"
-				},
-				"alpha_ped_link_injury": {
-					"type": "number"
-				},
 				"id": {
 					"type": "string"
 				},
 				"parent": {
 					"type": "string",
 					"nullable": true
-				},
-				"pred_bike_vol": {
-					"type": "number"
-				},
-				"pred_bike_vol_newpath": {
-					"type": "number"
-				},
-				"pred_ped_vol": {
-					"type": "number"
-				},
-				"pred_ped_vol_newpath": {
-					"type": "number"
 				}
 			},
 			"required": [
-				"alpha_bike_int3_crash",
-				"alpha_bike_int3_death",
-				"alpha_bike_int3_injury",
-				"alpha_bike_int4_crash",
-				"alpha_bike_int4_death",
-				"alpha_bike_int4_injury",
-				"alpha_bike_link_crash",
-				"alpha_bike_link_death",
-				"alpha_bike_link_injury",
-				"alpha_ped_int3_crash",
-				"alpha_ped_int3_death",
-				"alpha_ped_int3_injury",
-				"alpha_ped_int4_crash",
-				"alpha_ped_int4_death",
-				"alpha_ped_int4_injury",
-				"alpha_ped_link_crash",
-				"alpha_ped_link_death",
-				"alpha_ped_link_injury",
 				"id",
-				"parent",
-				"pred_bike_vol",
-				"pred_bike_vol_newpath",
-				"pred_ped_vol",
-				"pred_ped_vol_newpath"
+				"parent"
 			]
 		}
 	},
