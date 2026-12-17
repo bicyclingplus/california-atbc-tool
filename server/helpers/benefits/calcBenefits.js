@@ -65,10 +65,6 @@ const calcBenefits = (
       	selectedInfrastructure,
       	project_length,
       	num_intersections,
-      	safety,
-      	userWays,
-				userIntersections,
-				benefits.population,
       );
 	  }
 

@@ -1,13 +1,13 @@
 import util from 'util';
 
-import calcEO from "./safety/calcEO";
-import calcCRF from "./safety/calcCRF";
-import calcNO from "./safety/calcNO";
-import calcV_a from './safety/calcV_a';
-import calcV_b from './safety/calcV_b';
-import calcOC from './safety/calcOC';
-import calcARR from './safety/calcARR';
-import calcRRR from './safety/calcRRR';
+import calcEO from "./safety/calcEO.js";
+import calcCRF from "./safety/calcCRF.js";
+import calcNO from "./safety/calcNO.js";
+import calcV_a from './safety/calcV_a.js';
+import calcV_b from './safety/calcV_b.js';
+import calcOC from './safety/calcOC.js';
+import calcARR from './safety/calcARR.js';
+import calcRRR from './safety/calcRRR.js';
 
 const calc = (
   ways,
