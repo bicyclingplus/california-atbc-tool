@@ -30,4 +30,20 @@ generates benefits for some project definitions using an updated network
 
 create various reports for projects
 
+# Local dev
 
+## pre
+
+node/npm
+
+## bootstrap
+
+cp .env.example .env
+fill out .env
+npm i --allow-remote=root
+npm i -g nodemon
+nodemon
+
+## tests
+
+npx vitest

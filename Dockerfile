@@ -7,7 +7,7 @@ RUN mkdir -p /usr/src/app /usr/src/app/server /usr/src/app/client
 WORKDIR /usr/src/app/server
 COPY server/package.json .
 COPY server/package-lock.json .
-RUN npm install
+RUN npm install --allow-remote=root
 
 WORKDIR /usr/src/app/client
 COPY client/package.json .
