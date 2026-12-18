@@ -3,21 +3,21 @@
     "@turf/turf": "^7.4.0",
     "ajv": "^8.12.0",
     "archiver": "^8.0.0",
-    "body-parser": "^1.20.2",
+    "body-parser": "^2.4.0",
     "compression": "^1.7.4",
     "csv": "^6.3.11",
-    "dotenv": "^16.3.1",
+    "dotenv": "^18.0.10",
     "express": "^5.2.1",
-    "helmet": "^8.0.0",
+    "helmet": "^9.0.0",
     "jsts": "^2.12.1",
-    "mongodb": "^6.10.0",
+    "mongodb": "^7.10.1",
     "morgan": "^1.10.0",
-    "pdfkit": "^0.19.1",
+    "pdfkit": "^0.21.0",
     "tqdm": "^2.0.3",
     "xlsx": "^0.18.5"
   },
   "devDependencies": {
-    "vitest": "^4.0.18"
+    "vitest": "^5.1.2"
   },
   "type": "module",
   "scripts": {
