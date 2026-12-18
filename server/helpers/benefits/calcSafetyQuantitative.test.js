@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 
 import calcReach from './calcReach';
-import calcSafety from './calcSafetyNew';
+import calcSafety from './calcSafetyQuantitative';
 
 const selectedWayIds = [
   "356424595",
