@@ -64,18 +64,18 @@ function Header(props) {
         <div className="container-fluid">
           <ul className="navbar-nav me-auto mb-2 mb-lg-0 flex-wrap">
             <li className="nav-item ms-3">
-              <NavLink className="dropdown-item" to="tool">Tool</NavLink>
+              <NavLink className="dropdown-item" to="/tool">Tool</NavLink>
             </li>
            <li className="nav-item dropdown ms-5">
             <button className="btn dropdown-toggle btn-link nav-link btn-borderless" id="resourcesDropdown" data-bs-toggle="dropdown" aria-expanded="false">
               Resources
             </button>
             <ul className="dropdown-menu" aria-labelledby="resourcesDropdown">
-              <li><NavLink className="dropdown-item" to="technicaldocs">Technical Documentation</NavLink></li>
-              <li><NavLink className="dropdown-item" to="litreview">Literature Review</NavLink></li>
-              <li><NavLink className="dropdown-item" to="about">About</NavLink></li>
-              <li><NavLink className="dropdown-item" to="userguide">User Guide</NavLink></li>
-              <li><NavLink className="dropdown-item" to="training">Training</NavLink></li>
+              <li><NavLink className="dropdown-item" to="/technicaldocs">Technical Documentation</NavLink></li>
+              <li><NavLink className="dropdown-item" to="/litreview">Literature Review</NavLink></li>
+              <li><NavLink className="dropdown-item" to="/about">About</NavLink></li>
+              <li><NavLink className="dropdown-item" to="/userguide">User Guide</NavLink></li>
+              <li><NavLink className="dropdown-item" to="/training">Training</NavLink></li>
             </ul>
             </li>
           </ul>

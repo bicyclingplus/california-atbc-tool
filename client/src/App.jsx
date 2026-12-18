@@ -42,7 +42,7 @@ function App() {
 
       <main role="main" className="main">
         <Routes>
-          <Route index element={<Navigate to="tool" replace />} />
+          <Route index element={<Navigate to="/tool" replace />} />
           <Route path="tool" element={tool} />
           <Route path="technicaldocs" element={<TechnicalDocumentation />} />
           <Route path="litreview" element={<LiteratureReview />} />
