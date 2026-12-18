@@ -1,6 +1,6 @@
-FROM node:22.12.0
+FROM node:26.15
 
-RUN npm install -g npm@10.9.2
+RUN npm install -g npm@12.2.3
 
 RUN mkdir -p /usr/src/app /usr/src/app/server /usr/src/app/client
 
