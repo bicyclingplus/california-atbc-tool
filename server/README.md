@@ -30,19 +30,19 @@ generates benefits for some project definitions using an updated network
 
 create various reports for projects
 
-# Local dev
+## local dev
 
-## pre
+### pre
 
-node/npm
+* node/npm
 
-## bootstrap
+### bootstrap
 
-cp .env.example .env
-fill out .env
-npm i --allow-remote=root
-npm i -g nodemon
-nodemon
+* cp .env.example .env
+* fill out .env
+* npm i --allow-remote=root
+* npm i -g nodemon
+* nodemon
 
 ## tests
 
